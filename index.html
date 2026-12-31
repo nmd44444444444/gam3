@@ -6,436 +6,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101012">
 <title>juegos en sala</title>
-
 <style>
-:root {
-  font-family: system-ui, sans-serif;
-  color: #f1f1f1;
-  background: #101012;
-  color-scheme: dark;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #101012;
-}
-
-button, input {
-  font: inherit;
-}
-
-button {
-  min-height: 48px;
-  padding: 0 20px;
-  border: 1px solid #44444b;
-  border-radius: 9px;
-  background: #eeeeef;
-  color: #111;
-  cursor: pointer;
-  transition: .15s;
-}
-
-button:hover {
-  background: #fff;
-}
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: .5;
-}
-
-input {
-  width: 100%;
-  min-height: 48px;
-  padding: 0 14px;
-  border: 1px solid #36363d;
-  border-radius: 9px;
-  outline: none;
-  background: #202024;
-  color: #fff;
-}
-
-input:focus {
-  border-color: #aaa;
-}
-
-.app {
-  width: min(100% - 32px, 1120px);
-  margin: auto;
-  padding: 38px 0;
-}
-
-.brand {
-  margin-bottom: 35px;
-  color: #85858e;
-  font-size: 12px;
-  letter-spacing: 3px;
-}
-
-.screen {
-  display: block;
-}
-
-.hidden {
-  display: none !important;
-}
-
-.panel {
-  padding: 32px;
-  border: 1px solid #2c2c32;
-  border-radius: 16px;
-  background: #19191d;
-}
-
-h1 {
-  margin: 0 0 10px;
-  font-size: clamp(30px, 5vw, 48px);
-  line-height: 1.1;
-  letter-spacing: -2px;
-}
-
-h2 {
-  margin: 0 0 9px;
-  font-size: 25px;
-  letter-spacing: -.7px;
-}
-
-h3 {
-  margin: 0;
-  font-size: 16px;
-}
-
-p {
-  line-height: 1.55;
-}
-
-.muted {
-  color: #92929b;
-  font-size: 14px;
-}
-
-.status-line {
-  margin-top: 12px;
-  color: #85858e;
-  font-size: 12px;
-}
-
-.choice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
-  margin-top: 30px;
-}
-
-.choice {
-  display: flex;
-  min-height: 135px;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 8px;
-  padding: 24px;
-  border: 1px solid #38383f;
-  background: #222226;
-  color: #fff;
-  text-align: left;
-}
-
-.choice:hover {
-  background: #2b2b31;
-}
-
-.choice strong {
-  font-size: 21px;
-}
-
-.choice span {
-  color: #9999a2;
-  font-size: 13px;
-}
-
-.form-panel {
-  max-width: 480px;
-  margin: auto;
-}
-
-.field {
-  display: grid;
-  gap: 9px;
-  margin: 23px 0 16px;
-}
-
-.field label {
-  color: #c6c6cc;
-  font-size: 13px;
-}
-
-.actions {
-  display: flex;
-  gap: 10px;
-}
-
-.actions button {
-  flex: 1;
-}
-
-.secondary {
-  border-color: #393940;
-  background: #252529;
-  color: #eee;
-}
-
-.secondary:hover {
-  background: #303036;
-}
-
-.error {
-  min-height: 20px;
-  margin: 12px 0 0;
-  color: #e78282;
-  font-size: 13px;
-}
-
-.lobby-header {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 25px;
-}
-
-.room-code {
-  display: inline-block;
-  margin-top: 9px;
-  padding: 8px 13px;
-  border: 1px solid #393940;
-  border-radius: 7px;
-  background: #232327;
-  color: #fff;
-  font-size: 13px;
-  letter-spacing: 2px;
-}
-
-.lobby-grid {
-  display: grid;
-  grid-template-columns: 330px minmax(0, 1fr);
-  gap: 16px;
-}
-
-.subpanel {
-  min-width: 0;
-  padding: 22px;
-  border: 1px solid #303036;
-  border-radius: 12px;
-  background: #202024;
-}
-
-.qr-area {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 13px;
-  text-align: center;
-}
-
-#qr-container {
-  display: grid;
-  width: 224px;
-  min-height: 224px;
-  padding: 10px;
-  place-items: center;
-  border-radius: 9px;
-  background: #fff;
-}
-
-#qr-container img,
-#qr-container canvas {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-.player-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.player-count {
-  color: #888891;
-  font-size: 12px;
-}
-
-.player-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 9px;
-}
-
-.player-row {
-  display: flex;
-  min-height: 55px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 0 13px;
-  border: 1px solid #36363c;
-  border-radius: 8px;
-  background: #29292e;
-}
-
-.player-name {
-  overflow-wrap: anywhere;
-  font-size: 14px;
-}
-
-.player-status {
-  color: #85858e;
-  font-size: 11px;
-  white-space: nowrap;
-}
-
-.player-status.ready {
-  color: #fff;
-  font-weight: 700;
-}
-
-.lobby-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.lobby-message {
-  margin: 0;
-  color: #9999a1;
-  font-size: 13px;
-}
-
-.ready-button {
-  min-width: 160px;
-}
-
-.ready-button.is-ready {
-  border-color: #696970;
-  background: #29292e;
-  color: #fff;
-}
-
-.games-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin-top: 25px;
-}
-
-.game-card {
-  display: flex;
-  min-height: 145px;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 22px;
-  border: 1px solid #36363c;
-  border-radius: 11px;
-  background: #222226;
-}
-
-.game-number {
-  color: #81818a;
-  font-size: 11px;
-}
-
-.game-card h3 {
-  font-size: 19px;
-}
-
-.game-card p {
-  margin: 10px 0 0;
-  color: #9999a1;
-  font-size: 13px;
-}
-
-.closed-panel {
-  max-width: 520px;
-  margin: auto;
-  text-align: center;
-}
-
-@media (min-width: 1100px) {
-  .app {
-    padding-top: 55px;
-  }
-
-  .panel {
-    padding: 40px;
-  }
-
-  .brand {
-    font-size: 14px;
-  }
-
-  .lobby-grid {
-    grid-template-columns: 360px minmax(0, 1fr);
-  }
-
-  .player-row {
-    min-height: 62px;
-  }
-
-  .player-name {
-    font-size: 16px;
-  }
-}
-
-@media (max-width: 700px) {
-  .app {
-    width: min(100% - 22px, 520px);
-    padding: 24px 0;
-  }
-
-  .panel {
-    padding: 21px;
-  }
-
-  .choice-grid,
-  .lobby-grid,
-  .games-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .choice {
-    min-height: 100px;
-  }
-
-  .player-list {
-    grid-template-columns: 1fr;
-  }
-
-  .lobby-footer {
-    align-items: stretch;
-    flex-direction: column;
-  }
-
-  .ready-button {
-    width: 100%;
-  }
-
-  #qr-container {
-    width: 210px;
-    min-height: 210px;
-  }
-}
+:root{font-family:system-ui,sans-serif;color:#f1f1f1;background:#101012;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#101012}
+button,input{font:inherit}
+button{min-height:48px;padding:0 20px;border:1px solid #44444b;border-radius:9px;background:#eeeeef;color:#111;cursor:pointer;transition:.15s}
+button:hover{background:#fff}
+button:disabled{cursor:not-allowed;opacity:.5}
+input{width:100%;min-height:48px;padding:0 14px;border:1px solid #36363d;border-radius:9px;outline:none;background:#202024;color:#fff}
+input:focus{border-color:#aaa}
+.app{width:min(100% - 32px,1120px);margin:auto;padding:38px 0}
+.brand{margin-bottom:35px;color:#85858e;font-size:12px;letter-spacing:3px}
+.screen{display:block}
+.hidden{display:none!important}
+.panel{padding:32px;border:1px solid #2c2c32;border-radius:16px;background:#19191d}
+h1{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.1;letter-spacing:-2px}
+h2{margin:0 0 9px;font-size:25px;letter-spacing:-.7px}
+h3{margin:0;font-size:16px}
+p{line-height:1.55}
+.muted{color:#92929b;font-size:14px}
+.status-line{margin-top:12px;color:#85858e;font-size:12px}
+.choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:30px}
+.choice{display:flex;min-height:135px;flex-direction:column;align-items:flex-start;justify-content:center;gap:8px;padding:24px;border:1px solid #38383f;background:#222226;color:#fff;text-align:left}
+.choice:hover{background:#2b2b31}
+.choice strong{font-size:21px}
+.choice span{color:#9999a2;font-size:13px}
+.form-panel{max-width:480px;margin:auto}
+.field{display:grid;gap:9px;margin:23px 0 16px}
+.field label{color:#c6c6cc;font-size:13px}
+.actions{display:flex;gap:10px}
+.actions button{flex:1}
+.secondary{border-color:#393940;background:#252529;color:#eee}
+.secondary:hover{background:#303036}
+.error{min-height:20px;margin:12px 0 0;color:#e78282;font-size:13px}
+.lobby-header{display:flex;justify-content:space-between;gap:20px;margin-bottom:25px}
+.room-code{display:inline-block;margin-top:9px;padding:8px 13px;border:1px solid #393940;border-radius:7px;background:#232327;color:#fff;font-size:13px;letter-spacing:2px}
+.lobby-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px}
+.subpanel{min-width:0;padding:22px;border:1px solid #303036;border-radius:12px;background:#202024}
+.qr-area{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+#qr-container{display:grid;width:224px;min-height:224px;padding:10px;place-items:center;border-radius:9px;background:#fff}
+#qr-container img,#qr-container canvas{display:block;max-width:100%;height:auto}
+.player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.player-count{color:#888891;font-size:12px}
+.player-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.player-row{display:flex;min-height:55px;align-items:center;justify-content:space-between;gap:12px;padding:0 13px;border:1px solid #36363c;border-radius:8px;background:#29292e}
+.player-name{overflow-wrap:anywhere;font-size:14px}
+.player-status{color:#85858e;font-size:11px;white-space:nowrap}
+.player-status.ready{color:#fff;font-weight:700}
+.lobby-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.lobby-message{margin:0;color:#9999a1;font-size:13px}
+.ready-button{min-width:160px}
+.ready-button.is-ready{border-color:#696970;background:#29292e;color:#fff}
+.starting-panel{min-height:330px;display:grid;place-items:center;text-align:center}
+.starting-copy{animation:startingPulse .7s ease-in-out infinite alternate}
+.starting-copy h1{font-size:clamp(32px,6vw,58px);letter-spacing:-1.8px}
+.starting-copy p{margin:12px 0 0;color:#92929b}
+@keyframes startingPulse{from{opacity:.62;transform:scale(.99)}to{opacity:1;transform:scale(1.01)}}
+.games-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+.game-card{display:flex;min-height:160px;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid #36363c;border-radius:11px;background:#222226}
+.game-number{color:#81818a;font-size:11px}
+.game-card h3{font-size:clamp(22px,3vw,27px);letter-spacing:-.6px}
+.game-card p{margin:10px 0 0;color:#9999a1;font-size:13px}
+.game-state{display:inline-flex;align-self:flex-start;margin-top:14px;padding:5px 9px;border:1px solid #3c3c43;border-radius:6px;color:#bdbdc4;font-size:11px}
+.game-state.available{border-color:#64646c;color:#fff}
+.selection-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
+.selection-footer p{margin:0;color:#92929b;font-size:13px}
+.character-lineup{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:18px;margin:24px 0 10px}
+.character-card{display:flex;width:112px;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.character-name{max-width:112px;overflow-wrap:anywhere;color:#f1f1f1;font-size:13px;font-weight:650;line-height:1.25}
+.character-role{color:#8f8f99;font-size:10px}
+.character-art{display:block;width:82px;height:82px;overflow:visible}
+.character-card.small{width:76px;gap:4px}
+.character-card.small .character-art{width:58px;height:58px}
+.character-card.small .character-name{max-width:76px;font-size:11px}
+.closed-panel{max-width:520px;margin:auto;text-align:center}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.game-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#92929b;font-size:13px}
+.game-heading{text-align:center;margin:16px 0 10px}
+.game-heading h1{font-size:clamp(34px,6vw,58px);letter-spacing:-1.8px}
+.target-box{width:min(100%,540px);margin:22px auto;padding:28px 20px;border:1px solid #494950;border-radius:16px;background:#222226;text-align:center}
+.target-label{color:#a4a4ad;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
+.target-value{margin-top:8px;font-size:clamp(48px,9vw,82px);font-weight:750;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
+.target-unit{margin-top:7px;color:#aaaab2;font-size:16px}
+.tv-status{text-align:center;color:#b1b1b9;font-size:14px}
+.tv-status strong{color:#fff}
+.results-panel{margin-top:24px;padding:20px;border:1px solid #33333a;border-radius:12px;background:#202024}
+.results-panel h3{margin-bottom:14px}
+.result-list,.score-list{display:grid;gap:9px}
+.result-row{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid #36363d;border-radius:8px;background:#29292e}
+.result-rank{color:#c4c4cb;font-size:13px;font-weight:700}
+.result-name{min-width:0;overflow-wrap:anywhere;font-size:14px}
+.result-detail{color:#9999a2;font-size:12px}
+.result-points{font-size:14px;font-weight:700;white-space:nowrap}
+.phone-game{max-width:520px;margin:0 auto;text-align:center}
+.phone-game .character-lineup{margin:10px 0 20px}
+.phone-instruction{margin:20px 0;color:#b2b2ba;font-size:14px}
+.hold-button{width:min(100%,360px);min-height:150px;margin:12px auto;border:1px solid #6a6a73;border-radius:20px;background:#e9e9eb;color:#111;font-size:25px;font-weight:750;touch-action:none;user-select:none;-webkit-user-select:none}
+.hold-button:active,.hold-button.pressed{background:#c9c9ce;transform:scale(.99)}
+.hold-button:disabled{opacity:.45}
+.phone-status{min-height:44px;margin:18px 0;color:#bdbdc5;font-size:14px}
+.phone-small{color:#85858e;font-size:12px}
+.final-score{margin-top:24px}
+@media(min-width:1100px){.app{padding-top:55px}.panel{padding:40px}.brand{font-size:14px}.lobby-grid{grid-template-columns:360px minmax(0,1fr)}.player-row{min-height:62px}.player-name{font-size:16px}}
+@media(max-width:700px){.app{width:min(100% - 22px,520px);padding:24px 0}.panel{padding:21px}.choice-grid,.lobby-grid,.games-grid{grid-template-columns:1fr}.choice{min-height:100px}.player-list{grid-template-columns:1fr}.lobby-footer{align-items:stretch;flex-direction:column}.ready-button{width:100%}#qr-container{width:210px;min-height:210px}.games-intro,.selection-footer{align-items:stretch;flex-direction:column}.selection-footer button{width:100%}.character-lineup{gap:12px}.character-card{width:88px}.character-name{max-width:88px}.game-card{min-height:140px}.target-box{padding:24px 14px}.result-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.hold-button{min-height:140px}}
 </style>
 </head>
-
 <body>
 <main class="app">
   <div class="brand">juegos en sala</div>
@@ -443,37 +120,19 @@ p {
   <section id="home-screen" class="screen panel">
     <h1>¿cómo quieres jugar?</h1>
     <p class="muted">crea una sala o únete a una partida existente.</p>
-
     <div class="choice-grid">
-      <button class="choice" id="host-choice">
-        <strong>ser host</strong>
-        <span>crear una nueva partida</span>
-      </button>
-
-      <button class="choice" id="player-choice">
-        <strong>ser jugador</strong>
-        <span>unirse a una partida</span>
-      </button>
+      <button class="choice" id="host-choice"><strong>ser host</strong><span>crear una nueva partida</span></button>
+      <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a una partida</span></button>
     </div>
-
     <p id="connection-status" class="status-line">inicializando conexión...</p>
   </section>
 
   <section id="host-form-screen" class="screen panel form-panel hidden">
     <h2>crear una partida</h2>
     <p class="muted">elige el nombre que verán los demás.</p>
-
     <form id="host-form">
-      <div class="field">
-        <label for="host-name">tu nombre</label>
-        <input id="host-name" maxlength="20" placeholder="escribe tu nombre" required>
-      </div>
-
-      <div class="actions">
-        <button class="secondary" type="button" data-home>volver</button>
-        <button type="submit">crear sala</button>
-      </div>
-
+      <div class="field"><label for="host-name">tu nombre</label><input id="host-name" maxlength="20" placeholder="escribe tu nombre" required></div>
+      <div class="actions"><button class="secondary" type="button" data-home>volver</button><button type="submit">crear sala</button></div>
       <p id="host-error" class="error" aria-live="polite"></p>
     </form>
   </section>
@@ -481,97 +140,67 @@ p {
   <section id="player-form-screen" class="screen panel form-panel hidden">
     <h2>unirse a una partida</h2>
     <p class="muted">introduce el código de la sala y tu nombre.</p>
-
     <form id="player-form">
-      <div class="field">
-        <label for="room-code-input">código de sala</label>
-        <input id="room-code-input" maxlength="6" placeholder="ej. a8k2p4" required>
-      </div>
-
-      <div class="field">
-        <label for="player-name">tu nombre</label>
-        <input id="player-name" maxlength="20" placeholder="escribe tu nombre" required>
-      </div>
-
-      <div class="actions">
-        <button class="secondary" type="button" data-home>volver</button>
-        <button type="submit">entrar a la sala</button>
-      </div>
-
+      <div class="field"><label for="room-code-input">código de sala</label><input id="room-code-input" maxlength="6" placeholder="ej. a8k2p4" required></div>
+      <div class="field"><label for="player-name">tu nombre</label><input id="player-name" maxlength="20" placeholder="escribe tu nombre" required></div>
+      <div class="actions"><button class="secondary" type="button" data-home>volver</button><button type="submit">entrar a la sala</button></div>
       <p id="player-error" class="error" aria-live="polite"></p>
     </form>
   </section>
 
   <section id="lobby-screen" class="screen panel hidden">
-    <div class="lobby-header">
-      <div>
-        <h2>esperando jugadores</h2>
-        <p class="muted">escanea el qr o comparte el código para invitar.</p>
-        <span id="room-code-label" class="room-code"></span>
-      </div>
-    </div>
-
+    <div class="lobby-header"><div><h2>esperando jugadores</h2><p class="muted">escanea el qr o comparte el código para invitar.</p><span id="room-code-label" class="room-code"></span></div></div>
     <div class="lobby-grid">
-      <div class="subpanel qr-area">
-        <h3>qr de la sala</h3>
-        <div id="qr-container"></div>
-        <p class="muted">escanea para entrar a esta partida.</p>
-        <button class="secondary" id="copy-link" type="button">copiar enlace</button>
-      </div>
-
-      <div class="subpanel">
-        <div class="player-heading">
-          <h3>jugadores</h3>
-          <span id="player-count" class="player-count">0 jugadores</span>
-        </div>
-
-        <div id="player-list" class="player-list"></div>
-      </div>
+      <div class="subpanel qr-area"><h3>qr de la sala</h3><div id="qr-container"></div><p class="muted">escanea para entrar a esta partida.</p><button class="secondary" id="copy-link" type="button">copiar enlace</button></div>
+      <div class="subpanel"><div class="player-heading"><h3>jugadores</h3><span id="player-count" class="player-count">0 jugadores</span></div><div id="player-list" class="player-list"></div></div>
     </div>
-
-    <div class="lobby-footer">
-      <p id="lobby-message" class="lobby-message">esperando jugadores...</p>
-      <button id="ready-button" class="ready-button" type="button">listo</button>
-    </div>
-
+    <div class="lobby-footer"><p id="lobby-message" class="lobby-message">esperando jugadores...</p><button id="ready-button" class="ready-button" type="button">listo</button></div>
     <p id="lobby-error" class="error" aria-live="polite"></p>
   </section>
 
+  <section id="starting-screen" class="screen panel starting-panel hidden">
+    <div class="starting-copy"><h1>empezando partida...</h1><p>preparando los juegos</p></div>
+  </section>
+
   <section id="games-screen" class="screen panel hidden">
-    <h2>la partida está lista</h2>
-    <p class="muted">estas son las cuatro opciones seleccionadas al azar.</p>
+    <div class="games-intro"><div><h2>juegos seleccionados</h2><p class="muted">cuatro juegos para esta partida. el cronómetro ya está disponible.</p></div></div>
+    <div id="selection-characters" class="character-lineup"></div>
     <div id="games-grid" class="games-grid"></div>
+    <div class="selection-footer"><p id="selection-message">esperando al host para comenzar.</p><button id="start-chronometer" type="button" class="hidden">iniciar cronómetro</button></div>
+    <p id="games-error" class="error" aria-live="polite"></p>
+  </section>
+
+  <section id="game-screen" class="screen panel hidden">
+    <div id="game-tv-view" class="game-layout hidden">
+      <div class="game-topline"><span id="tv-round-label">ronda 1 de 5</span><span id="tv-player-progress">0 de 0 respuestas</span></div>
+      <div class="game-heading"><h1>cronómetro</h1><p class="muted">cuenta mentalmente y calcula cuándo soltar.</p></div>
+      <div id="target-box" class="target-box"><div class="target-label">objetivo de esta ronda</div><div id="target-value" class="target-value">0,00</div><div class="target-unit">segundos</div></div>
+      <div id="tv-status" class="tv-status">esperando respuestas...</div>
+      <div id="game-characters" class="character-lineup"></div>
+      <div id="round-results-panel" class="results-panel hidden"><h3>resultado de la ronda</h3><div id="round-results" class="result-list"></div></div>
+      <div id="final-score-panel" class="results-panel final-score hidden"><h3>puntuación acumulada</h3><div id="final-score-list" class="score-list"></div></div>
+    </div>
+
+    <div id="game-phone-view" class="phone-game hidden">
+      <div class="game-topline"><span id="phone-round-label">ronda 1 de 5</span><span>cronómetro</span></div>
+      <div class="game-heading"><h1>cronómetro</h1><p class="muted">mira la pantalla principal.</p></div>
+      <div id="phone-character" class="character-lineup"></div>
+      <p id="phone-instruction" class="phone-instruction">cuando aparezca el objetivo en la tv, mantén pulsado y suelta cuando creas que ha pasado ese tiempo.</p>
+      <button id="hold-button" class="hold-button" type="button">mantén pulsado</button>
+      <p id="phone-status" class="phone-status">esperando a que comience la ronda.</p>
+      <p id="phone-round-result" class="phone-small"></p>
+    </div>
   </section>
 
   <section id="closed-screen" class="screen panel closed-panel hidden">
-    <h2>la sala se ha cerrado</h2>
-    <p class="muted">el host ha salido de la partida.</p>
-    <button id="return-home" type="button">volver al inicio</button>
+    <h2>la sala se ha cerrado</h2><p class="muted">el host ha salido de la partida.</p><button id="return-home" type="button">volver al inicio</button>
   </section>
 </main>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-
-import {
-  getAuth,
-  onAuthStateChanged,
-  signInAnonymously
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-
-import {
-  getDatabase,
-  ref,
-  get,
-  set,
-  update,
-  remove,
-  onValue,
-  onDisconnect,
-  runTransaction
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getDatabase, ref, get, set, update, onValue, onDisconnect, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCLkEL9efULMiiMasM5OW0UkT6lBR4ls6E",
@@ -584,54 +213,43 @@ const firebaseConfig = {
 };
 
 const gameList = [
-  { name: "pregunta relámpago", description: "responde preguntas de cultura general antes que los demás." },
-  { name: "dibujo secreto", description: "dibuja una palabra para que los demás la adivinen." },
-  { name: "dos verdades y una mentira", description: "descubre cuál de las tres afirmaciones es falsa." },
-  { name: "palabra encadenada", description: "continúa la cadena usando la última letra." },
-  { name: "¿quién soy?", description: "adivina el personaje haciendo preguntas." },
-  { name: "memoria colectiva", description: "recuerda y repite una secuencia de palabras." },
-  { name: "categorías", description: "encuentra respuestas para distintas categorías." },
-  { name: "historia compartida", description: "crea una historia entre todos." },
-  { name: "mímica", description: "representa una palabra sin hablar." },
-  { name: "el intruso", description: "encuentra la palabra que no pertenece al grupo." },
-  { name: "definición inventada", description: "elige la definición correcta entre varias opciones." },
-  { name: "orden secreto", description: "ordena los elementos según una pista." },
-  { name: "código oculto", description: "descifra un mensaje secreto." },
-  { name: "trivia visual", description: "identifica objetos y lugares a partir de pistas." },
-  { name: "la encuesta", description: "adivina cuál será la respuesta más popular." },
-  { name: "frase incompleta", description: "completa una frase y compara las respuestas." },
-  { name: "detective", description: "resuelve un misterio reuniendo pistas." },
-  { name: "asociación rápida", description: "di una palabra relacionada con la anterior." },
-  { name: "mayor o menor", description: "predice cuál de dos datos es mayor." },
-  { name: "reto de pistas", description: "adivina una palabra con pocas pistas." },
-  { name: "anagrama", description: "ordena letras mezcladas para formar una palabra." },
-  { name: "sonidos misteriosos", description: "reconoce qué objeto describe un sonido." },
-  { name: "conexión", description: "encuentra qué tienen en común varias palabras." },
-  { name: "la lista", description: "recuerda los elementos y añade uno nuevo." },
-  { name: "respuesta prohibida", description: "contesta evitando determinadas palabras." },
-  { name: "mini debate", description: "defiende una postura con argumentos breves." },
-  { name: "palabra infiltrada", description: "descubre quién recibió una palabra diferente." },
-  { name: "estimación", description: "acércate lo máximo posible a una cantidad." },
-  { name: "orden de eventos", description: "ordena acontecimientos y objetos." },
-  { name: "acertijo grupal", description: "resuelve un acertijo entre todos." }
+  { id: "chronometer", name: "cronómetro", description: "calcula mentalmente el tiempo y suelta el botón lo más cerca posible del objetivo.", available: true },
+  { id: "quick-question", name: "pregunta relámpago", description: "responde preguntas de cultura general antes que los demás." },
+  { id: "secret-drawing", name: "dibujo secreto", description: "dibuja una palabra para que los demás la adivinen." },
+  { id: "two-truths", name: "dos verdades y una mentira", description: "descubre cuál de las tres afirmaciones es falsa." },
+  { id: "word-chain", name: "palabra encadenada", description: "continúa la cadena usando la última letra." },
+  { id: "who-am-i", name: "¿quién soy?", description: "adivina el personaje haciendo preguntas." },
+  { id: "group-memory", name: "memoria colectiva", description: "recuerda y repite una secuencia de palabras." },
+  { id: "categories", name: "categorías", description: "encuentra respuestas para distintas categorías." },
+  { id: "shared-story", name: "historia compartida", description: "crea una historia entre todos." },
+  { id: "charades", name: "mímica", description: "representa una palabra sin hablar." },
+  { id: "odd-one-out", name: "el intruso", description: "encuentra la palabra que no pertenece al grupo." },
+  { id: "invented-definition", name: "definición inventada", description: "elige la definición correcta entre varias opciones." },
+  { id: "secret-order", name: "orden secreto", description: "ordena los elementos según una pista." },
+  { id: "hidden-code", name: "código oculto", description: "descifra un mensaje secreto." },
+  { id: "visual-trivia", name: "trivia visual", description: "identifica objetos y lugares a partir de pistas." },
+  { id: "survey", name: "la encuesta", description: "adivina cuál será la respuesta más popular." },
+  { id: "incomplete-phrase", name: "frase incompleta", description: "completa una frase y compara las respuestas." },
+  { id: "detective", name: "detective", description: "resuelve un misterio reuniendo pistas." },
+  { id: "quick-association", name: "asociación rápida", description: "di una palabra relacionada con la anterior." },
+  { id: "higher-lower", name: "mayor o menor", description: "predice cuál de dos datos es mayor." },
+  { id: "clue-challenge", name: "reto de pistas", description: "adivina una palabra con pocas pistas." },
+  { id: "anagram", name: "anagrama", description: "ordena letras mezcladas para formar una palabra." },
+  { id: "mystery-sounds", name: "sonidos misteriosos", description: "reconoce qué objeto describe un sonido." },
+  { id: "connection", name: "conexión", description: "encuentra qué tienen en común varias palabras." },
+  { id: "the-list", name: "la lista", description: "recuerda los elementos y añade uno nuevo." },
+  { id: "forbidden-answer", name: "respuesta prohibida", description: "contesta evitando determinadas palabras." },
+  { id: "mini-debate", name: "mini debate", description: "defiende una postura con argumentos breves." },
+  { id: "hidden-word", name: "palabra infiltrada", description: "descubre quién recibió una palabra diferente." },
+  { id: "estimation", name: "estimación", description: "acércate lo máximo posible a una cantidad." },
+  { id: "event-order", name: "orden de eventos", description: "ordena acontecimientos y objetos." },
+  { id: "group-riddle", name: "acertijo grupal", description: "resuelve un acertijo entre todos." }
 ];
 
-const screenIds = [
-  "home-screen",
-  "host-form-screen",
-  "player-form-screen",
-  "lobby-screen",
-  "games-screen",
-  "closed-screen"
-];
-
+const screenIds = ["home-screen", "host-form-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "game-screen", "closed-screen"];
 const $ = id => document.getElementById(id);
-
-const isConfigured = Object.values(firebaseConfig).every(value =>
-  typeof value === "string" &&
-  value.length > 0 &&
-  !value.includes("TU_")
-);
+const palette = ["#ee7979", "#72a9e8", "#e7bd68", "#9a83d7", "#68b99b", "#df8bc2", "#83b7bd", "#c18b68", "#a4b86e", "#d58a73"];
+const isConfigured = Object.values(firebaseConfig).every(value => typeof value === "string" && value.length > 0 && !value.includes("TU_"));
 
 let database = null;
 let authUser = null;
@@ -640,11 +258,14 @@ let currentRoom = null;
 let roomUnsubscribe = null;
 let currentJoinUrl = "";
 let startingGame = false;
+let startTimer = null;
+let advanceTimer = null;
+let pressStartedAt = null;
+let submittedRound = null;
+let activePointerId = null;
 
 function showScreen(id) {
-  screenIds.forEach(screenId => {
-    $(screenId).classList.toggle("hidden", screenId !== id);
-  });
+  screenIds.forEach(screenId => $(screenId).classList.toggle("hidden", screenId !== id));
 }
 
 function setError(id, message) {
@@ -654,81 +275,70 @@ function setError(id, message) {
 function friendlyError(error) {
   const messages = {
     "auth/operation-not-allowed": "activa el inicio de sesión anónimo en firebase.",
+    "auth/admin-restricted-operation": "firebase ha bloqueado el acceso. verifica que el inicio de sesión anónimo esté habilitado.",
     "auth/network-request-failed": "revisa tu conexión a internet.",
     "PERMISSION_DENIED": "firebase ha rechazado la operación. revisa las reglas de seguridad.",
     "permission-denied": "firebase ha rechazado la operación. revisa las reglas de seguridad."
   };
-
   return messages[error?.code] || error?.message || "ha ocurrido un error.";
 }
 
 let authReady = Promise.reject(new Error("firebase no está configurado."));
-
 authReady.catch(() => {});
 
 if (isConfigured) {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   database = getDatabase(app);
-
   authReady = new Promise((resolve, reject) => {
     let unsubscribe = () => {};
-
     unsubscribe = onAuthStateChanged(auth, async user => {
       unsubscribe();
-
       try {
-        if (user) {
-          authUser = user;
-        } else {
-          const credential = await signInAnonymously(auth);
-          authUser = credential.user;
-        }
-
+        if (user) authUser = user;
+        else authUser = (await signInAnonymously(auth)).user;
         $("connection-status").textContent = "conectado";
         resolve(authUser);
       } catch (error) {
-        $("connection-status").textContent = "no se pudo conectar con firebase";
+        $("connection-status").textContent = friendlyError(error);
         reject(error);
       }
     }, reject);
   });
-
-  authReady.catch(error => {
-    $("connection-status").textContent = friendlyError(error);
-  });
+  authReady.catch(error => { $("connection-status").textContent = friendlyError(error); });
 } else {
   $("connection-status").textContent = "falta configurar firebase en el código";
 }
 
 async function ensureConnection() {
-  if (!isConfigured) {
-    throw new Error("primero completa la configuración de firebase en index.html.");
-  }
-
+  if (!isConfigured) throw new Error("primero completa la configuración de firebase en index.html.");
   return await authReady;
 }
 
 function generateCode() {
   const characters = "abcdefghjkmnpqrstuvwxyz23456789";
   let code = "";
-
-  for (let i = 0; i < 6; i++) {
-    code += characters[Math.floor(Math.random() * characters.length)];
-  }
-
+  for (let i = 0; i < 6; i++) code += characters[Math.floor(Math.random() * characters.length)];
   return code.toUpperCase();
 }
 
-function chooseFourGames() {
-  const shuffled = [...gameList];
-
+function shuffle(items) {
+  const shuffled = [...items];
   for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
+  return shuffled;
+}
 
-  return shuffled.slice(0, 4);
+function chooseFourGames() {
+  const chronometer = gameList.find(game => game.id === "chronometer");
+  const others = shuffle(gameList.filter(game => game.id !== "chronometer")).slice(0, 3);
+  return shuffle([chronometer, ...others]);
+}
+
+function randomTarget() {
+  return (Math.floor(Math.random() * 1101) + 200) / 100;
 }
 
 function roomReference(code) {
@@ -743,113 +353,50 @@ function makeJoinUrl(code) {
 
 async function createRoom(name) {
   await ensureConnection();
-
   let code = "";
   let roomCreated = false;
-
   for (let attempt = 0; attempt < 8; attempt++) {
     code = generateCode();
-
-    const transaction = await runTransaction(
-      roomReference(code),
-      current => {
-        if (current !== null) return;
-        return {
-          hostUid: authUser.uid,
-          status: "lobby",
-          games: [],
-          createdAt: Date.now(),
-          players: {}
-        };
-      },
-      { applyLocally: false }
-    );
-
+    const transaction = await runTransaction(roomReference(code), current => {
+      if (current !== null) return;
+      return { hostUid: authUser.uid, status: "lobby", games: [], createdAt: Date.now(), players: {} };
+    }, { applyLocally: false });
     if (transaction.committed) {
       roomCreated = true;
       break;
     }
   }
-
-  if (!roomCreated) {
-    throw new Error("no se pudo generar un código. inténtalo otra vez.");
-  }
-
-  const playerReference = ref(
-    database,
-    `rooms/${code}/players/${authUser.uid}`
-  );
-
+  if (!roomCreated) throw new Error("no se pudo generar un código. inténtalo otra vez.");
+  const playerReference = ref(database, `rooms/${code}/players/${authUser.uid}`);
   await onDisconnect(roomReference(code)).remove();
   await onDisconnect(playerReference).remove();
-
-  await set(playerReference, {
-    name,
-    isHost: true,
-    ready: false,
-    joinedAt: Date.now()
-  });
-
+  await set(playerReference, { name, isHost: true, ready: false, joinedAt: Date.now() });
   await openRoom(code);
 }
 
 async function joinRoom(code, name) {
   await ensureConnection();
-
   const normalizedCode = code.trim().toUpperCase();
-
-  if (!/^[A-Z2-9]{6}$/.test(normalizedCode)) {
-    throw new Error("el código debe tener seis caracteres.");
-  }
-
+  if (!/^[A-Z2-9]{6}$/.test(normalizedCode)) throw new Error("el código debe tener seis caracteres.");
   const roomRef = roomReference(normalizedCode);
   const snapshot = await get(roomRef);
-
-  if (!snapshot.exists()) {
-    throw new Error("no existe una sala con ese código.");
-  }
-
+  if (!snapshot.exists()) throw new Error("no existe una sala con ese código.");
   const room = snapshot.val();
-
-  if (room.status !== "lobby") {
-    throw new Error("esta partida ya ha comenzado.");
-  }
-
-  const playerRef = ref(
-    database,
-    `rooms/${normalizedCode}/players/${authUser.uid}`
-  );
-
+  if (room.status !== "lobby") throw new Error("esta partida ya ha comenzado.");
+  const playerRef = ref(database, `rooms/${normalizedCode}/players/${authUser.uid}`);
   await onDisconnect(playerRef).remove();
-
-  await set(playerRef, {
-    name,
-    isHost: false,
-    ready: false,
-    joinedAt: Date.now()
-  });
-
+  await set(playerRef, { name, isHost: false, ready: false, joinedAt: Date.now() });
   await openRoom(normalizedCode);
 }
 
 async function openRoom(code) {
   currentRoomCode = code;
   currentJoinUrl = makeJoinUrl(code);
-
   $("room-code-label").textContent = `código: ${code}`;
-
   const qrContainer = $("qr-container");
   qrContainer.replaceChildren();
-
   if (window.QRCode) {
-    new QRCode(qrContainer, {
-      text: currentJoinUrl,
-      width: 200,
-      height: 200,
-      colorDark: "#111111",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M
-    });
+    new QRCode(qrContainer, { text: currentJoinUrl, width: 200, height: 200, colorDark: "#111111", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M });
   } else {
     const link = document.createElement("a");
     link.href = currentJoinUrl;
@@ -858,77 +405,48 @@ async function openRoom(code) {
     link.style.overflowWrap = "anywhere";
     qrContainer.append(link);
   }
-
   setError("lobby-error", "");
   showScreen("lobby-screen");
-
-  if (roomUnsubscribe) {
-    roomUnsubscribe();
-    roomUnsubscribe = null;
-  }
-
-  roomUnsubscribe = onValue(
-    roomReference(code),
-    snapshot => {
-      if (!snapshot.exists()) {
-        currentRoom = null;
-        currentRoomCode = null;
-        showScreen("closed-screen");
-        return;
-      }
-
-      currentRoom = snapshot.val();
-      renderLobby(currentRoom);
-
-      if (currentRoom.status === "games") {
-        renderGames(currentRoom.games || []);
-      } else {
-        showScreen("lobby-screen");
-        tryStartGame(currentRoom);
-      }
-    },
-    error => {
-      setError("lobby-error", friendlyError(error));
+  if (roomUnsubscribe) roomUnsubscribe();
+  roomUnsubscribe = onValue(roomReference(code), snapshot => {
+    if (!snapshot.exists()) {
+      currentRoom = null;
+      currentRoomCode = null;
+      showScreen("closed-screen");
+      return;
     }
-  );
+    currentRoom = snapshot.val();
+    handleRoomState(currentRoom);
+  }, error => setError("lobby-error", friendlyError(error)));
+}
+
+function sortedPlayers(room, includeHost = true) {
+  return Object.entries(room.players || {})
+    .map(([uid, player]) => ({ uid, ...player }))
+    .filter(player => includeHost || !player.isHost)
+    .sort((a, b) => Number(b.isHost) - Number(a.isHost) || (a.joinedAt || 0) - (b.joinedAt || 0) || a.uid.localeCompare(b.uid));
 }
 
 function renderLobby(room) {
-  const players = Object.entries(room.players || {})
-    .map(([uid, player]) => ({ uid, ...player }))
-    .sort((a, b) => Number(b.isHost) - Number(a.isHost));
-
+  const players = sortedPlayers(room);
   const list = $("player-list");
   list.replaceChildren();
-
   players.forEach(player => {
     const row = document.createElement("div");
     row.className = "player-row";
-
     const name = document.createElement("span");
     name.className = "player-name";
-    name.textContent = player.isHost
-      ? `${player.name} (host)`
-      : player.name;
-
+    name.textContent = player.isHost ? `${player.name} (host)` : player.name;
     const status = document.createElement("span");
     status.className = `player-status${player.ready ? " ready" : ""}`;
     status.textContent = player.ready ? "listo" : "esperando";
-
     row.append(name, status);
     list.append(row);
   });
-
-  $("player-count").textContent =
-    `${players.length} ${players.length === 1 ? "jugador" : "jugadores"}`;
-
+  $("player-count").textContent = `${players.length} ${players.length === 1 ? "jugador" : "jugadores"}`;
   const readyCount = players.filter(player => player.ready).length;
-
-  $("lobby-message").textContent =
-    `${readyCount} de ${players.length} jugadores listos.`;
-
+  $("lobby-message").textContent = `${readyCount} de ${players.length} jugadores listos.`;
   const ownPlayer = room.players?.[authUser.uid];
-
   if (ownPlayer) {
     const readyButton = $("ready-button");
     readyButton.textContent = ownPlayer.ready ? "quitar listo" : "listo";
@@ -936,43 +454,50 @@ function renderLobby(room) {
   }
 }
 
-async function tryStartGame(room) {
-  if (startingGame || !authUser) return;
-  if (room.hostUid !== authUser.uid) return;
-  if (room.status !== "lobby") return;
-
-  const players = Object.values(room.players || {});
-
-  if (!players.length || !players.every(player => player.ready)) {
+function handleRoomState(room) {
+  if (room.status === "lobby") {
+    renderLobby(room);
+    showScreen("lobby-screen");
+    tryStartGame(room);
     return;
   }
+  if (room.status === "starting") {
+    handleStarting(room);
+    return;
+  }
+  if (room.status === "games") {
+    if (startTimer) clearTimeout(startTimer);
+    startTimer = null;
+    renderGames(room);
+    showScreen("games-screen");
+    return;
+  }
+  if (room.status === "playing" || room.status === "finished") {
+    if (startTimer) clearTimeout(startTimer);
+    startTimer = null;
+    renderGame(room);
+    showScreen("game-screen");
+  }
+}
 
+async function tryStartGame(room) {
+  if (startingGame || !authUser || room.hostUid !== authUser.uid || room.status !== "lobby") return;
+  const players = Object.values(room.players || {});
+  const participants = players.filter(player => !player.isHost);
+  if (!participants.length || !players.length || !players.every(player => player.ready)) return;
   startingGame = true;
-
   try {
-    await runTransaction(
-      roomReference(currentRoomCode),
-      current => {
-        if (!current || current.status !== "lobby") return;
-
-        const currentPlayers = Object.values(current.players || {});
-
-        if (
-          currentPlayers.length === 0 ||
-          !currentPlayers.every(player => player.ready)
-        ) {
-          return;
-        }
-
-        return {
-          ...current,
-          status: "games",
-          games: chooseFourGames(),
-          startedAt: Date.now()
-        };
-      },
-      { applyLocally: false }
-    );
+    await runTransaction(roomReference(currentRoomCode), current => {
+      if (!current || current.status !== "lobby") return;
+      const currentPlayers = Object.values(current.players || {});
+      const currentParticipants = currentPlayers.filter(player => !player.isHost);
+      if (!currentParticipants.length || !currentPlayers.length || !currentPlayers.every(player => player.ready)) return;
+      const scores = { ...(current.scores || {}) };
+      Object.entries(current.players || {}).forEach(([uid, player]) => {
+        if (!player.isHost && typeof scores[uid] !== "number") scores[uid] = 0;
+      });
+      return { ...current, status: "starting", games: chooseFourGames(), startedAt: Date.now(), scores };
+    }, { applyLocally: false });
   } catch (error) {
     setError("lobby-error", friendlyError(error));
   } finally {
@@ -980,101 +505,399 @@ async function tryStartGame(room) {
   }
 }
 
-function renderGames(games) {
+function handleStarting(room) {
+  showScreen("starting-screen");
+  if (!authUser || room.hostUid !== authUser.uid || startTimer) return;
+  const elapsed = Math.max(0, Date.now() - (room.startedAt || Date.now()));
+  const remaining = Math.max(0, 3500 - elapsed);
+  startTimer = setTimeout(async () => {
+    startTimer = null;
+    try {
+      await runTransaction(roomReference(currentRoomCode), current => {
+        if (!current || current.status !== "starting") return;
+        return { ...current, status: "games", selectionReadyAt: Date.now() };
+      }, { applyLocally: false });
+    } catch (error) {
+      setError("lobby-error", friendlyError(error));
+    }
+  }, remaining);
+}
+
+function characterColor(index) {
+  return palette[index % palette.length];
+}
+
+function characterSvg(index, color) {
+  const ears = [
+    '<path d="M26 32 15 12 38 23M74 32 85 12 62 23" fill="COLOR" stroke="#24242a" stroke-width="3" stroke-linejoin="round"/>',
+    '<circle cx="22" cy="29" r="10" fill="COLOR" stroke="#24242a" stroke-width="3"/><circle cx="78" cy="29" r="10" fill="COLOR" stroke="#24242a" stroke-width="3"/>',
+    '<path d="M40 19 50 4 60 19" fill="COLOR" stroke="#24242a" stroke-width="3" stroke-linejoin="round"/>',
+    '<path d="M25 26 Q15 4 40 18M75 26 Q85 4 60 18" fill="COLOR" stroke="#24242a" stroke-width="3"/>',
+    '<path d="M28 28 18 15 34 19M72 28 82 15 66 19" fill="COLOR" stroke="#24242a" stroke-width="3"/>',
+    '<path d="M50 17 Q40 1 32 13 Q42 20 50 17 Q58 1 68 13 Q58 20 50 17" fill="COLOR" stroke="#24242a" stroke-width="3"/>'
+  ][index % 6].replaceAll("COLOR", color);
+  return `<svg class="character-art" viewBox="0 0 100 100" role="img" aria-label="personaje de color"><ellipse cx="50" cy="91" rx="28" ry="5" fill="#08080a" opacity=".35"/><path d="M20 83 Q20 58 35 53 L35 47 Q27 40 28 29 Q29 12 50 12 Q71 12 72 29 Q73 40 65 47 L65 53 Q80 58 80 83 Q80 91 71 91 L29 91 Q20 91 20 83Z" fill="${color}" stroke="#24242a" stroke-width="3"/>${ears}<ellipse cx="42" cy="34" rx="3.5" ry="5" fill="#18181c"/><ellipse cx="58" cy="34" rx="3.5" ry="5" fill="#18181c"/><path d="M44 43 Q50 48 56 43" fill="none" stroke="#18181c" stroke-width="3" stroke-linecap="round"/><circle cx="35" cy="42" r="3" fill="#fff" opacity=".35"/><circle cx="65" cy="42" r="3" fill="#fff" opacity=".35"/></svg>`;
+}
+
+function renderCharacterLineup(containerId, players, small = false, colorPlayers = players) {
+  const container = $(containerId);
+  container.replaceChildren();
+  players.forEach(player => {
+    const index = Math.max(0, colorPlayers.findIndex(item => item.uid === player.uid));
+    const card = document.createElement("div");
+    card.className = `character-card${small ? " small" : ""}`;
+    const name = document.createElement("div");
+    name.className = "character-name";
+    name.textContent = player.name || "jugador";
+    const art = document.createElement("div");
+    art.innerHTML = characterSvg(index, characterColor(index));
+    const role = document.createElement("div");
+    role.className = "character-role";
+    role.textContent = player.isHost ? "host" : "";
+    card.append(name, art.firstElementChild);
+    if (player.isHost) card.append(role);
+    container.append(card);
+  });
+}
+
+function renderGames(room) {
+  const games = room.games || [];
   const grid = $("games-grid");
   grid.replaceChildren();
-
   games.forEach((game, index) => {
     const card = document.createElement("article");
     card.className = "game-card";
-
     const number = document.createElement("span");
     number.className = "game-number";
-    number.textContent = `opción ${index + 1}`;
-
+    number.textContent = `juego ${index + 1}`;
     const title = document.createElement("h3");
     title.textContent = game.name;
-
     const description = document.createElement("p");
     description.textContent = game.description;
-
-    card.append(number, title, description);
+    const state = document.createElement("span");
+    state.className = `game-state${game.id === "chronometer" ? " available" : ""}`;
+    state.textContent = game.id === "chronometer" ? "disponible" : "próximamente";
+    card.append(number, title, description, state);
     grid.append(card);
   });
-
-  showScreen("games-screen");
+  renderCharacterLineup("selection-characters", sortedPlayers(room));
+  const isHost = room.hostUid === authUser.uid;
+  $("start-chronometer").classList.toggle("hidden", !isHost);
+  $("start-chronometer").disabled = !games.some(game => game.id === "chronometer");
+  $("selection-message").textContent = isHost
+    ? "el cronómetro es el primer juego disponible. los demás se activarán al desarrollarlos."
+    : "esperando al host para comenzar el cronómetro.";
+  setError("games-error", "");
 }
 
-$("host-choice").addEventListener("click", () => {
-  setError("host-error", "");
-  showScreen("host-form-screen");
-});
+function formatSeconds(value, digits = 2) {
+  return Number(value).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
 
-$("player-choice").addEventListener("click", () => {
-  setError("player-error", "");
-  showScreen("player-form-screen");
-});
-
-document.querySelectorAll("[data-home]").forEach(button => {
-  button.addEventListener("click", () => showScreen("home-screen"));
-});
-
-$("host-form").addEventListener("submit", async event => {
-  event.preventDefault();
-
-  const button = event.submitter;
-  const name = $("host-name").value.trim();
-
-  if (!name) return;
-
+async function startChronometer() {
+  if (!currentRoomCode || !currentRoom || currentRoom.hostUid !== authUser.uid) return;
+  const button = $("start-chronometer");
   button.disabled = true;
-  setError("host-error", "");
-
   try {
-    await createRoom(name);
+    const transaction = await runTransaction(roomReference(currentRoomCode), current => {
+      if (!current || current.status !== "games" || current.hostUid !== authUser.uid) return;
+      const participants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost);
+      if (!participants.length) return;
+      const scores = { ...(current.scores || {}) };
+      participants.forEach(([uid]) => { if (typeof scores[uid] !== "number") scores[uid] = 0; });
+      return {
+        ...current,
+        status: "playing",
+        scores,
+        gameSession: {
+          id: "chronometer",
+          phase: "playing",
+          round: 1,
+          totalRounds: 5,
+          targetSeconds: randomTarget(),
+          roundStartedAt: Date.now(),
+          results: []
+        }
+      };
+    }, { applyLocally: false });
+    if (!transaction.committed) setError("games-error", "no hay jugadores disponibles para comenzar.");
   } catch (error) {
-    setError("host-error", friendlyError(error));
+    setError("games-error", friendlyError(error));
   } finally {
     button.disabled = false;
   }
+}
+
+function renderGame(room) {
+  const session = room.gameSession;
+  if (!session || session.id !== "chronometer") return;
+  const isHost = room.hostUid === authUser.uid;
+  $("game-tv-view").classList.toggle("hidden", !isHost);
+  $("game-phone-view").classList.toggle("hidden", isHost);
+  const allPlayers = sortedPlayers(room);
+  const participants = sortedPlayers(room, false);
+  const round = session.round || 1;
+  const attempts = participants.filter(player => Boolean(player.attempts?.[round]));
+  $("tv-round-label").textContent = `ronda ${round} de 5`;
+  $("tv-player-progress").textContent = `${attempts.length} de ${participants.length} respuestas`;
+  $("target-value").textContent = formatSeconds(session.targetSeconds, 2);
+  renderCharacterLineup("game-characters", allPlayers);
+  $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
+  $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
+  if (session.phase === "playing") {
+    $("tv-status").innerHTML = `<strong>${attempts.length} de ${participants.length}</strong> jugadores han respondido. espera a que todos suelten el botón.`;
+  } else if (session.phase === "results") {
+    $("tv-status").textContent = "ronda completada. preparando la siguiente...";
+    renderRoundResults(session.results || [], "round-results");
+  } else if (session.phase === "finished") {
+    $("tv-status").textContent = "cronómetro terminado. estos son los puntos acumulados.";
+    renderScoreboard(room, "final-score-list");
+  }
+  const ownPlayer = room.players?.[authUser.uid];
+  if (!isHost && ownPlayer) {
+    $("phone-round-label").textContent = `ronda ${round} de 5`;
+    renderCharacterLineup("phone-character", [{ ...ownPlayer, uid: authUser.uid }], false, allPlayers);
+    const alreadySubmitted = Boolean(ownPlayer.attempts?.[round]) || submittedRound === round;
+    const isHolding = pressStartedAt !== null;
+    const holdButton = $("hold-button");
+    holdButton.disabled = session.phase !== "playing" || alreadySubmitted;
+    if (!isHolding) holdButton.classList.remove("pressed");
+    if (session.phase === "playing" && isHolding) {
+      $("phone-instruction").textContent = "mantén el botón pulsado y suelta cuando creas que ha pasado el tiempo.";
+      $("phone-status").textContent = "contando...";
+      holdButton.textContent = "suelta para registrar";
+    } else if (session.phase === "playing" && alreadySubmitted) {
+      $("phone-instruction").textContent = "respuesta registrada. espera a que termine la ronda.";
+      $("phone-status").textContent = "ya registraste tu tiempo.";
+      holdButton.textContent = "respuesta registrada";
+    } else if (session.phase === "playing") {
+      $("phone-round-result").textContent = "";
+      $("phone-instruction").textContent = "mira el objetivo en la tv. mantén pulsado y suelta cuando creas que ha pasado ese tiempo.";
+      $("phone-status").textContent = "mantén pulsado el botón para empezar a contar.";
+      holdButton.textContent = "mantén pulsado";
+    } else if (session.phase === "results") {
+      $("phone-instruction").textContent = "ronda completada.";
+      $("phone-status").textContent = "revisa el resultado y prepárate para la siguiente ronda.";
+      holdButton.textContent = "ronda completada";
+      const ownResult = (session.results || []).find(result => result.uid === authUser.uid);
+      $("phone-round-result").textContent = ownResult ? `tu tiempo: ${formatSeconds(ownResult.elapsedSeconds, 3)} s · diferencia: ${formatSeconds(ownResult.difference, 3)} s · +${ownResult.points} puntos` : "";
+    } else {
+      $("phone-instruction").textContent = "las cinco rondas han terminado.";
+      $("phone-status").textContent = `puntuación acumulada: ${Number(room.scores?.[authUser.uid] || 0)} puntos.`;
+      holdButton.textContent = "partida terminada";
+      const ownResult = (session.results || []).find(result => result.uid === authUser.uid);
+      $("phone-round-result").textContent = ownResult ? `última ronda: +${ownResult.points} puntos` : "";
+    }
+  }
+  if (isHost && session.phase === "playing") checkRoundCompletion(room);
+  if (isHost && session.phase === "results") scheduleNextRound(room);
+}
+
+function renderRoundResults(results, containerId) {
+  const container = $(containerId);
+  container.replaceChildren();
+  results.forEach((result, index) => {
+    const row = document.createElement("div");
+    row.className = "result-row";
+    const rank = document.createElement("span");
+    rank.className = "result-rank";
+    rank.textContent = `${result.rank || index + 1}.º`;
+    const detail = document.createElement("div");
+    const name = document.createElement("div");
+    name.className = "result-name";
+    name.textContent = result.name;
+    const times = document.createElement("div");
+    times.className = "result-detail";
+    times.textContent = `${formatSeconds(result.elapsedSeconds, 3)} s · diferencia ${formatSeconds(result.difference, 3)} s`;
+    detail.append(name, times);
+    const points = document.createElement("span");
+    points.className = "result-points";
+    points.textContent = `+${result.points} pts`;
+    row.append(rank, detail, points);
+    container.append(row);
+  });
+}
+
+function renderScoreboard(room, containerId) {
+  const container = $(containerId);
+  container.replaceChildren();
+  const entries = sortedPlayers(room, false).map(player => ({
+    uid: player.uid,
+    name: player.name,
+    score: Number(room.scores?.[player.uid] || 0)
+  })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  entries.forEach((entry, index) => {
+    const row = document.createElement("div");
+    row.className = "result-row";
+    const rank = document.createElement("span");
+    rank.className = "result-rank";
+    rank.textContent = `${index + 1}.º`;
+    const name = document.createElement("div");
+    name.className = "result-name";
+    name.textContent = entry.name;
+    const points = document.createElement("span");
+    points.className = "result-points";
+    points.textContent = `${entry.score} pts`;
+    row.append(rank, name, points);
+    container.append(row);
+  });
+}
+
+async function checkRoundCompletion(room) {
+  if (!currentRoomCode || room.hostUid !== authUser.uid || room.gameSession?.phase !== "playing") return;
+  const round = room.gameSession.round;
+  const participants = Object.entries(room.players || {}).filter(([, player]) => !player.isHost);
+  if (!participants.length || !participants.every(([, player]) => Boolean(player.attempts?.[round]))) return;
+  try {
+    await runTransaction(roomReference(currentRoomCode), current => {
+      const session = current?.gameSession;
+      if (!current || current.status !== "playing" || session?.phase !== "playing" || session.round !== round) return;
+      const currentParticipants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost && player.attempts?.[round]);
+      const totalParticipants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost);
+      if (!totalParticipants.length || currentParticipants.length !== totalParticipants.length) return;
+      const results = currentParticipants.map(([uid, player]) => {
+        const elapsedSeconds = Number(player.attempts[round].elapsedSeconds);
+        return { uid, name: player.name, elapsedSeconds, difference: Math.abs(elapsedSeconds - session.targetSeconds) };
+      }).sort((a, b) => a.difference - b.difference);
+      let lastDifference = null;
+      let rankIndex = -1;
+      const scores = { ...(current.scores || {}) };
+      results.forEach((result, index) => {
+        if (lastDifference === null || Math.abs(result.difference - lastDifference) > 0.0005) rankIndex = index;
+        lastDifference = result.difference;
+        const points = rankIndex === 0 ? 5 : rankIndex === 1 ? 3 : rankIndex === 2 ? 2 : 1;
+        result.rank = rankIndex + 1;
+        result.points = points;
+        scores[result.uid] = Number(scores[result.uid] || 0) + points;
+      });
+      return {
+        ...current,
+        scores,
+        gameSession: { ...session, phase: "results", results, resultsAt: Date.now() }
+      };
+    }, { applyLocally: false });
+  } catch (error) {
+    setError("games-error", friendlyError(error));
+  }
+}
+
+function scheduleNextRound(room) {
+  if (advanceTimer || !authUser || room.hostUid !== authUser.uid) return;
+  const session = room.gameSession;
+  const elapsed = Math.max(0, Date.now() - (session.resultsAt || Date.now()));
+  const remaining = Math.max(0, 4000 - elapsed);
+  advanceTimer = setTimeout(async () => {
+    advanceTimer = null;
+    try {
+      await runTransaction(roomReference(currentRoomCode), current => {
+        const currentSession = current?.gameSession;
+        if (!current || current.status !== "playing" || currentSession?.phase !== "results") return;
+        if (currentSession.round >= currentSession.totalRounds) {
+          return { ...current, status: "finished", gameSession: { ...currentSession, phase: "finished", finishedAt: Date.now() } };
+        }
+        return {
+          ...current,
+          gameSession: {
+            ...currentSession,
+            phase: "playing",
+            round: currentSession.round + 1,
+            targetSeconds: randomTarget(),
+            roundStartedAt: Date.now(),
+            results: [],
+            resultsAt: null
+          }
+        };
+      }, { applyLocally: false });
+    } catch (error) {
+      setError("games-error", friendlyError(error));
+    }
+  }, remaining);
+}
+
+async function submitAttempt(elapsedSeconds) {
+  if (!currentRoomCode || !authUser || !currentRoom || currentRoom.hostUid === authUser.uid) return;
+  const session = currentRoom.gameSession;
+  const round = session?.round;
+  if (currentRoom.status !== "playing" || session?.phase !== "playing" || !round) return;
+  const player = currentRoom.players?.[authUser.uid];
+  if (!player || player.attempts?.[round]) return;
+  submittedRound = round;
+  $("hold-button").disabled = true;
+  $("phone-status").textContent = "registrando tu tiempo...";
+  try {
+    await set(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}/attempts/${round}`), {
+      elapsedSeconds: Number(elapsedSeconds.toFixed(3)),
+      submittedAt: Date.now()
+    });
+    $("phone-status").textContent = "respuesta registrada. espera al resto.";
+    $("hold-button").textContent = "respuesta registrada";
+  } catch (error) {
+    submittedRound = null;
+    $("phone-status").textContent = friendlyError(error);
+    $("hold-button").disabled = false;
+  }
+}
+
+function holdStart(event) {
+  if ($("hold-button").disabled || !currentRoom || currentRoom.hostUid === authUser.uid) return;
+  const session = currentRoom.gameSession;
+  const player = currentRoom.players?.[authUser.uid];
+  if (session?.phase !== "playing" || player?.attempts?.[session.round]) return;
+  event.preventDefault();
+  pressStartedAt = performance.now();
+  activePointerId = event.pointerId;
+  $("hold-button").classList.add("pressed");
+  $("hold-button").textContent = "suelta para registrar";
+  $("phone-status").textContent = "contando...";
+  try { $("hold-button").setPointerCapture(event.pointerId); } catch {}
+}
+
+function holdEnd(event) {
+  if (pressStartedAt === null || (activePointerId !== null && event.pointerId !== activePointerId)) return;
+  const elapsedSeconds = (performance.now() - pressStartedAt) / 1000;
+  pressStartedAt = null;
+  activePointerId = null;
+  $("hold-button").classList.remove("pressed");
+  submitAttempt(elapsedSeconds);
+}
+
+$("host-choice").addEventListener("click", () => { setError("host-error", ""); showScreen("host-form-screen"); });
+$("player-choice").addEventListener("click", () => { setError("player-error", ""); showScreen("player-form-screen"); });
+document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => showScreen("home-screen")));
+
+$("host-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  const button = event.submitter;
+  const name = $("host-name").value.trim();
+  if (!name) return;
+  button.disabled = true;
+  setError("host-error", "");
+  try { await createRoom(name); }
+  catch (error) { setError("host-error", friendlyError(error)); }
+  finally { button.disabled = false; }
 });
 
 $("player-form").addEventListener("submit", async event => {
   event.preventDefault();
-
   const button = event.submitter;
   const name = $("player-name").value.trim();
   const code = $("room-code-input").value.trim();
-
   if (!name || !code) return;
-
   button.disabled = true;
   setError("player-error", "");
-
-  try {
-    await joinRoom(code, name);
-  } catch (error) {
-    setError("player-error", friendlyError(error));
-  } finally {
-    button.disabled = false;
-  }
+  try { await joinRoom(code, name); }
+  catch (error) { setError("player-error", friendlyError(error)); }
+  finally { button.disabled = false; }
 });
 
 $("ready-button").addEventListener("click", async () => {
   if (!currentRoomCode || !authUser || !currentRoom) return;
-
   const player = currentRoom.players?.[authUser.uid];
-
   if (!player || currentRoom.status !== "lobby") return;
-
   const button = $("ready-button");
   button.disabled = true;
-
   try {
-    await update(
-      ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}`),
-      { ready: !player.ready }
-    );
+    await update(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}`), { ready: !player.ready });
   } catch (error) {
     setError("lobby-error", friendlyError(error));
   } finally {
@@ -1089,27 +912,28 @@ $("copy-link").addEventListener("click", async () => {
   } catch {
     $("copy-link").textContent = "no se pudo copiar";
   }
-
-  setTimeout(() => {
-    $("copy-link").textContent = "copiar enlace";
-  }, 1800);
+  setTimeout(() => { $("copy-link").textContent = "copiar enlace"; }, 1800);
 });
 
-$("return-home").addEventListener("click", () => {
-  if (roomUnsubscribe) {
-    roomUnsubscribe();
-    roomUnsubscribe = null;
-  }
+$("start-chronometer").addEventListener("click", startChronometer);
+$("hold-button").addEventListener("pointerdown", holdStart);
+$("hold-button").addEventListener("pointerup", holdEnd);
+$("hold-button").addEventListener("pointercancel", holdEnd);
+$("hold-button").addEventListener("contextmenu", event => event.preventDefault());
 
+$("return-home").addEventListener("click", () => {
+  if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+  if (startTimer) clearTimeout(startTimer);
+  if (advanceTimer) clearTimeout(advanceTimer);
+  startTimer = null;
+  advanceTimer = null;
   currentRoom = null;
   currentRoomCode = null;
-
   window.history.replaceState({}, "", window.location.pathname);
   showScreen("home-screen");
 });
 
 const initialRoom = new URLSearchParams(window.location.search).get("room");
-
 if (initialRoom) {
   $("room-code-input").value = initialRoom.toUpperCase();
   showScreen("player-form-screen");
