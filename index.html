@@ -209,6 +209,84 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
 .player-ball .character-art,body[data-device-mode] .player-ball .character-art{width:100%;height:100%}
 #back-to-games{display:block;margin:16px auto 0}
 .hold-button{-webkit-touch-callout:none}
+.vote-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:150px;padding:18px;border:2px solid #36363c;background:#222226;color:#f1f1f1;text-align:left}
+.vote-card:hover{background:#2a2a30}
+.vote-card:disabled{opacity:1;cursor:default}
+.vote-card strong{font-size:clamp(18px,2.6vw,30px);line-height:1.1}
+.vote-summary{color:#a4a4ad;font-size:13px}
+.vote-card.mine{border-color:#4dabf7;background:#1d2b3a}
+.vote-card.winner{border-color:#ffd43b;box-shadow:0 0 0 4px #ffd43b55}
+.vote-card.loser{opacity:.35}
+.voters{display:flex;flex-wrap:wrap;gap:8px;min-height:44px;margin-top:auto}
+.voter{display:flex;flex-direction:column;align-items:center;font-size:10px;color:#ddd}
+body[data-device-mode] .voter .character-art{width:30px;height:30px}
+.intro-panel{text-align:center}
+.intro-panel ul{max-width:640px;margin:18px auto;padding:0;list-style:none;font-size:clamp(14px,1.8vw,24px);line-height:1.5}
+.intro-panel li{margin:8px 0;padding:10px 14px;border-radius:9px;background:#222226}
+body[data-device-mode] #intro-players .character-art{width:52px;height:52px}
+#intro-ready{width:min(100%,320px);margin-top:12px}
+.game-title{margin:6px 0;text-align:center;font-size:clamp(28px,5vw,56px)}
+.stage{display:flex;flex-direction:column;align-items:center;gap:12px;width:100%}
+#phone-stage{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#phone-stage button{touch-action:none;-webkit-tap-highlight-color:transparent}
+.countdown{font-size:clamp(90px,22vw,200px);font-weight:800;line-height:1.2}
+.game-timer{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
+.game-score{font-size:22px;font-weight:700}
+.game-hint{margin:0;color:#c6c6cc}
+.tv-big{font-size:clamp(20px,3vw,44px)}
+.mash-button,.mash-button:hover{width:min(100%,360px);min-height:150px;border-radius:24px;border:0;background:#ffd43b;color:#111;font-size:44px;font-weight:800}
+.mash-button:active{transform:scale(.97);background:#fab005}
+.bank-button,.bank-button:hover{width:min(100%,360px);min-height:60px;border:0;background:#2f9e44;color:#fff;font-weight:800;font-size:20px}
+.lamp,.lamp:hover{display:grid;place-items:center;width:min(100%,360px);min-height:260px;border:0;border-radius:24px;background:#c92a2a;color:#fff;font-size:36px;font-weight:800}
+.lamp.go,.lamp.go:hover{background:#2f9e44}
+.mole-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,330px,48vh)}
+.mole-cell,.mole-cell:hover{aspect-ratio:1;min-height:0;padding:12%;border:2px solid #36363c;border-radius:14px;background:#111118}
+.mole-cell.good{background:#2f9e44}.mole-cell.bad{background:#c92a2a}
+#phone-stage .mole-cell .character-art,#phone-stage .mole-cell .pixel-art{display:block;width:100%;height:100%;pointer-events:none}
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,320px)}
+.pad,.pad:hover{min-height:clamp(90px,16vh,140px);border:0;border-radius:18px;opacity:.35}
+.pad.lit{opacity:1;box-shadow:0 0 0 4px #fff}
+.aim-bar{position:relative;width:min(100%,340px);height:60px;margin:14px 0;border-radius:10px;background:#111118;border:2px solid #36363c}
+.aim-center{position:absolute;left:50%;top:0;bottom:0;width:18%;transform:translateX(-50%);background:#2f9e44aa}
+.aim-cursor{position:absolute;top:-8px;bottom:-8px;width:6px;transform:translateX(-50%);border-radius:3px;background:#ffd43b}
+.game-canvas{display:block;max-width:100%;max-height:52vh;border:2px solid #36363c;border-radius:14px;touch-action:none}
+.cup-choices{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
+.cup-choice,.cup-choice:hover{min-height:130px;padding:0 4px;background:#e8590c;border:0;color:#fff;font-weight:800;font-size:14px}
+.cups{position:relative;width:min(100%,720px);height:290px}
+.cup{position:absolute;top:110px;width:22%;max-width:140px;height:125px;background:linear-gradient(#ff7a2f,#a8390a);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%)}
+.cup-ball{position:absolute;top:172px;z-index:1;transform:translateX(-50%)}
+body[data-device-mode] .cup-ball .character-art{width:60px;height:60px}
+.cup-label{position:absolute;bottom:4px;transform:translateX(-50%);color:#92929b}
+.balloon-holder{display:grid;place-items:center;height:130px}
+.balloon{width:52px;height:62px;border-radius:50% 50% 48% 48%;transition:transform .12s}
+.race{display:grid;gap:10px;width:100%}
+.race-lane{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:8px}
+.race-name{overflow-wrap:anywhere;text-align:right;font-weight:700}
+.race-path{position:relative;height:56px;margin-right:56px;border-bottom:3px dashed #495057}
+.race-runner{position:absolute;left:0;top:0;transition:left .25s linear}
+body[data-device-mode] .race-runner .character-art{width:52px;height:52px}
+.done-card{display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;padding:34px 16px;border:1px solid #36363c;border-radius:16px;background:#222226}
+.done-card strong{font-size:24px}.done-card span{color:#a4a4ad}
+.score-tag{min-height:22px;font-size:18px;font-weight:800;color:#69df9a}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px}
+.podium-column{display:flex;flex-direction:column;align-items:center;gap:6px;width:120px}
+.podium-step{display:grid;place-items:center;width:100%;border-radius:8px 8px 0 0;background:#36363c;font-weight:800;font-size:14px}
+.step-1{height:120px;background:#e8a800;color:#111}.step-2{height:85px;background:#adb5bd;color:#111}.step-3{height:60px;background:#b5713a}
+.phone-game{width:100%}
+.phone-game .character-lineup{margin:2px 0 6px}
+body[data-device-mode] #phone-character .character-art{width:44px;height:44px}
+body[data-device-mode] h1.game-title{margin:4px 0;font-size:clamp(28px,3.5vw,60px)}
+#game-characters{margin:4px 0 0}
+body[data-device-mode] #game-characters .character-art{width:clamp(44px,4.5vw,80px);height:clamp(44px,4.5vw,80px)}
+#tv-stage .target-box{margin:4px auto}
+body[data-device-mode="tv"] #tv-stage .target-value{font-size:clamp(80px,8vw,160px)}
+.balloon-holder+.game-score+.mash-button{min-height:105px}
+#game-tv-view{gap:10px}
+#game-tv-view .results-panel{margin-top:0;padding:14px}
+#game-tv-view .result-row{padding:6px 12px}
+body[data-device-mode="tv"] #game-tv-view .result-name,body[data-device-mode="tv"] #game-tv-view .result-points{font-size:clamp(16px,1.3vw,26px)}
+body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1vw,20px)}
+@media(min-width:900px){#game-tv-view .result-list,#game-tv-view .score-list{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -262,33 +340,37 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
   </section>
 
   <section id="games-screen" class="screen panel hidden">
-    <div class="games-intro"><div><h2>juegos seleccionados</h2><p class="muted">cuatro juegos para esta partida. el cronómetro ya está disponible.</p></div></div>
-    <div id="selection-characters" class="character-lineup"></div>
+    <div class="games-intro"><div><h2>vota el próximo juego</h2><p class="muted">si hay empate, se sortea entre los más votados.</p></div></div>
     <div id="games-grid" class="games-grid"></div>
-    <div class="selection-footer"><p id="selection-message">esperando al host para comenzar.</p><button id="start-chronometer" type="button" class="hidden">iniciar cronómetro</button></div>
+    <div class="selection-footer"><p id="selection-message"></p></div>
     <p id="games-error" class="error" aria-live="polite"></p>
+  </section>
+
+  <section id="intro-screen" class="screen panel intro-panel hidden">
+    <p id="intro-rounds" class="muted"></p>
+    <h1 id="intro-title"></h1>
+    <ul id="intro-how"></ul>
+    <div id="intro-players" class="character-lineup"></div>
+    <button id="intro-ready" class="ready-button" type="button">listo</button>
   </section>
 
   <section id="game-screen" class="screen panel hidden">
     <div id="game-tv-view" class="game-layout hidden">
-      <div class="game-topline"><span id="tv-round-label">ronda 1 de 5</span><span id="tv-player-progress">0 de 0 respuestas</span></div>
-      <div class="game-heading"><h1>cronómetro</h1><p class="muted">cuenta mentalmente y calcula cuándo soltar.</p></div>
-      <div id="target-box" class="target-box"><div class="target-label">objetivo de esta ronda</div><div id="target-value" class="target-value">0,00</div><div class="target-unit">segundos</div></div>
-      <div id="tv-status" class="tv-status">esperando respuestas...</div>
+      <div class="game-topline"><span id="tv-round-label"></span><span id="tv-player-progress"></span></div>
+      <h1 id="tv-game-name" class="game-title"></h1>
+      <div id="tv-stage" class="stage"></div>
+      <div id="tv-status" class="tv-status"></div>
       <div id="game-characters" class="character-lineup"></div>
       <div id="round-results-panel" class="results-panel hidden"><h3>resultado de la ronda</h3><div id="round-results" class="result-list"></div></div>
       <div id="final-score-panel" class="results-panel final-score hidden"><h3>puntuación acumulada</h3><div id="final-score-list" class="score-list"></div></div>
-      <button id="back-to-games" type="button" class="hidden">volver a los juegos</button>
+      <button id="back-to-games" type="button" class="hidden">votar otro juego</button>
     </div>
 
     <div id="game-phone-view" class="phone-game hidden">
-      <div class="game-topline"><span id="phone-round-label">ronda 1 de 5</span><span>cronómetro</span></div>
-      <div class="game-heading"><h1>cronómetro</h1><p class="muted">mira la pantalla principal.</p></div>
+      <div class="game-topline"><span id="phone-round-label"></span><span id="phone-game-name"></span></div>
       <div id="phone-character" class="character-lineup"></div>
-      <p id="phone-instruction" class="phone-instruction">cuando aparezca el objetivo en la tv, mantén pulsado y suelta cuando creas que ha pasado ese tiempo.</p>
-      <button id="hold-button" class="hold-button" type="button">mantén pulsado</button>
-      <p id="phone-status" class="phone-status">esperando a que comience la ronda.</p>
-      <p id="phone-round-result" class="phone-small"></p>
+      <div id="phone-stage" class="stage"></div>
+      <p id="phone-status" class="phone-status" aria-live="polite"></p>
     </div>
   </section>
 
@@ -316,41 +398,7 @@ const firebaseConfig = {
   measurementId: "G-W0NDKZVEWN"
 };
 
-const gameList = [
-  { id: "chronometer", name: "cronómetro", description: "calcula mentalmente el tiempo y suelta el botón lo más cerca posible del objetivo.", available: true },
-  { id: "quick-question", name: "pregunta relámpago", description: "responde preguntas de cultura general antes que los demás." },
-  { id: "secret-drawing", name: "dibujo secreto", description: "dibuja una palabra para que los demás la adivinen." },
-  { id: "two-truths", name: "dos verdades y una mentira", description: "descubre cuál de las tres afirmaciones es falsa." },
-  { id: "word-chain", name: "palabra encadenada", description: "continúa la cadena usando la última letra." },
-  { id: "who-am-i", name: "¿quién soy?", description: "adivina el personaje haciendo preguntas." },
-  { id: "group-memory", name: "memoria colectiva", description: "recuerda y repite una secuencia de palabras." },
-  { id: "categories", name: "categorías", description: "encuentra respuestas para distintas categorías." },
-  { id: "shared-story", name: "historia compartida", description: "crea una historia entre todos." },
-  { id: "charades", name: "mímica", description: "representa una palabra sin hablar." },
-  { id: "odd-one-out", name: "el intruso", description: "encuentra la palabra que no pertenece al grupo." },
-  { id: "invented-definition", name: "definición inventada", description: "elige la definición correcta entre varias opciones." },
-  { id: "secret-order", name: "orden secreto", description: "ordena los elementos según una pista." },
-  { id: "hidden-code", name: "código oculto", description: "descifra un mensaje secreto." },
-  { id: "visual-trivia", name: "trivia visual", description: "identifica objetos y lugares a partir de pistas." },
-  { id: "survey", name: "la encuesta", description: "adivina cuál será la respuesta más popular." },
-  { id: "incomplete-phrase", name: "frase incompleta", description: "completa una frase y compara las respuestas." },
-  { id: "detective", name: "detective", description: "resuelve un misterio reuniendo pistas." },
-  { id: "quick-association", name: "asociación rápida", description: "di una palabra relacionada con la anterior." },
-  { id: "higher-lower", name: "mayor o menor", description: "predice cuál de dos datos es mayor." },
-  { id: "clue-challenge", name: "reto de pistas", description: "adivina una palabra con pocas pistas." },
-  { id: "anagram", name: "anagrama", description: "ordena letras mezcladas para formar una palabra." },
-  { id: "mystery-sounds", name: "sonidos misteriosos", description: "reconoce qué objeto describe un sonido." },
-  { id: "connection", name: "conexión", description: "encuentra qué tienen en común varias palabras." },
-  { id: "the-list", name: "la lista", description: "recuerda los elementos y añade uno nuevo." },
-  { id: "forbidden-answer", name: "respuesta prohibida", description: "contesta evitando determinadas palabras." },
-  { id: "mini-debate", name: "mini debate", description: "defiende una postura con argumentos breves." },
-  { id: "hidden-word", name: "palabra infiltrada", description: "descubre quién recibió una palabra diferente." },
-  { id: "estimation", name: "estimación", description: "acércate lo máximo posible a una cantidad." },
-  { id: "event-order", name: "orden de eventos", description: "ordena acontecimientos y objetos." },
-  { id: "group-riddle", name: "acertijo grupal", description: "resuelve un acertijo entre todos." }
-];
-
-const screenIds = ["home-screen", "host-form-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "game-screen", "closed-screen"];
+const screenIds = ["home-screen", "host-form-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "intro-screen", "game-screen", "closed-screen"];
 const $ = id => document.getElementById(id);
 const palette = ["#ff6b6b", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ff922b", "#f783ac", "#3bc9db", "#a9e34b", "#d0a17a", "#91a7ff", "#e9ecef"];
 const RECONNECT_GRACE_MS = 20000;
@@ -363,16 +411,12 @@ let currentRoomCode = null;
 let currentRoom = null;
 let roomUnsubscribe = null;
 let currentJoinUrl = "";
-let startingGame = false;
-let startTimer = null;
-let advanceTimer = null;
-let pressStartedAt = null;
-let submittedRound = null;
-let activePointerId = null;
-let pressedRoundKey = null;
+let hostBusy = false;
+let phoneStage = null;
+let tvStage = null;
+let doneKey = null;
 let presenceUnsubscribe = null;
 let presenceRefs = [];
-let graceTimer = null;
 let serverOffset = 0;
 let isOnline = true;
 
@@ -466,16 +510,6 @@ function shuffle(items) {
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
   return shuffled;
-}
-
-function chooseFourGames() {
-  const chronometer = gameList.find(game => game.id === "chronometer");
-  const others = shuffle(gameList.filter(game => game.id !== "chronometer")).slice(0, 3);
-  return shuffle([chronometer, ...others]);
-}
-
-function randomTarget() {
-  return (Math.floor(Math.random() * 1101) + 200) / 100;
 }
 
 function roomReference(code) {
@@ -599,16 +633,12 @@ function resetLocalState() {
   if (roomUnsubscribe) roomUnsubscribe();
   roomUnsubscribe = null;
   stopPresence();
-  clearTimeout(startTimer);
-  clearTimeout(advanceTimer);
-  clearTimeout(graceTimer);
-  startTimer = advanceTimer = graceTimer = null;
+  destroyStages();
+  hostBusy = false;
   currentRoom = null;
   currentRoomCode = null;
-  submittedRound = null;
-  pressStartedAt = null;
-  pressedRoundKey = null;
-  activePointerId = null;
+  doneKey = null;
+  ["games-grid", "game-characters", "phone-character"].forEach(id => { delete $(id).dataset.key; });
   $("leave-button").classList.add("hidden");
   updateNotice();
 }
@@ -718,76 +748,6 @@ function renderLobby(room) {
   }
 }
 
-function handleRoomState(room) {
-  if (room.status === "lobby") {
-    renderLobby(room);
-    showScreen("lobby-screen");
-    tryStartGame(room);
-    return;
-  }
-  if (room.status === "starting") {
-    handleStarting(room);
-    return;
-  }
-  if (room.status === "games") {
-    if (startTimer) clearTimeout(startTimer);
-    startTimer = null;
-    renderGames(room);
-    showScreen("games-screen");
-    return;
-  }
-  if (room.status === "playing" || room.status === "finished") {
-    if (startTimer) clearTimeout(startTimer);
-    startTimer = null;
-    renderGame(room);
-    showScreen("game-screen");
-  }
-}
-
-function canStart(room) {
-  const active = Object.values(room.players || {}).filter(player => player.connected !== false);
-  return active.some(player => !player.isHost) && active.every(player => player.ready);
-}
-
-async function tryStartGame(room) {
-  if (startingGame || !authUser || room.hostUid !== authUser.uid || room.status !== "lobby" || !canStart(room)) return;
-  startingGame = true;
-  try {
-    await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current) return current;
-      if (current.status !== "lobby" || !canStart(current)) return;
-      const scores = { ...(current.scores || {}) };
-      Object.entries(current.players || {}).forEach(([uid, player]) => {
-        if (!player.isHost && typeof scores[uid] !== "number") scores[uid] = 0;
-      });
-      return { ...current, status: "starting", games: chooseFourGames(), startedAt: Date.now(), scores };
-    }, { applyLocally: false });
-  } catch (error) {
-    setError("lobby-error", friendlyError(error));
-  } finally {
-    startingGame = false;
-  }
-}
-
-function handleStarting(room) {
-  showScreen("starting-screen");
-  if (!authUser || room.hostUid !== authUser.uid || startTimer) return;
-  const elapsed = Math.max(0, Date.now() - (room.startedAt || Date.now()));
-  const remaining = Math.max(0, 3500 - elapsed);
-  startTimer = setTimeout(async () => {
-    startTimer = null;
-    try {
-      await runTransaction(roomReference(currentRoomCode), current => {
-        if (!current) return current;
-        if (current.status !== "starting") return;
-        return { ...current, status: "games", selectionReadyAt: Date.now() };
-      }, { applyLocally: false });
-    } catch (error) {
-      setError("lobby-error", friendlyError(error));
-    }
-  }, remaining);
-}
-
 function shiftColor(hex, amount) {
   const value = hex.replace("#", "");
   const channels = [0, 2, 4].map(offset => Math.max(0, Math.min(255, parseInt(value.slice(offset, offset + 2), 16) + amount)));
@@ -805,7 +765,7 @@ const FACE = [
   "...##.##..."
 ];
 
-function characterSvg(color) {
+function ballPixels(color) {
   const size = 19;
   const center = size / 2;
   const light = shiftColor(color, 40);
@@ -822,10 +782,15 @@ function characterSvg(color) {
       if (dx + dy > 8.5) fill = shade;
       if (distance > 8.5) fill = "#17171d";
       if (FACE[y - 6]?.[x - 4] === "#") fill = "#000000";
-      pixels.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`);
+      pixels.push([x, y, fill]);
     }
   }
-  return `<svg class="character-art" viewBox="0 0 ${size} ${size}" role="img" aria-label="bolita pixelada" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${pixels.join("")}</svg>`;
+  return pixels;
+}
+
+function characterSvg(color) {
+  const rects = ballPixels(color).map(([x, y, fill]) => `<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`);
+  return `<svg class="character-art" viewBox="0 0 19 19" role="img" aria-label="bolita pixelada" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${rects.join("")}</svg>`;
 }
 
 function renderCharacterLineup(containerId, players, colors) {
@@ -846,369 +811,6 @@ function renderCharacterLineup(containerId, players, colors) {
     }
     container.append(card);
   });
-}
-
-function renderGames(room) {
-  const games = room.games || [];
-  const grid = $("games-grid");
-  grid.replaceChildren();
-  games.forEach((game, index) => {
-    const card = document.createElement("article");
-    card.className = "game-card";
-    const number = document.createElement("span");
-    number.className = "game-number";
-    number.textContent = `juego ${index + 1}`;
-    const title = document.createElement("h3");
-    title.textContent = game.name;
-    const description = document.createElement("p");
-    description.textContent = game.description;
-    const state = document.createElement("span");
-    state.className = `game-state${game.id === "chronometer" ? " available" : ""}`;
-    state.textContent = game.id === "chronometer" ? "disponible" : "próximamente";
-    card.append(number, title, description, state);
-    grid.append(card);
-  });
-  renderCharacterLineup("selection-characters", sortedPlayers(room), playerColors(room));
-  const isHost = room.hostUid === authUser.uid;
-  $("start-chronometer").classList.toggle("hidden", !isHost);
-  $("start-chronometer").disabled = !games.some(game => game.id === "chronometer");
-  $("selection-message").textContent = isHost
-    ? "el cronómetro es el primer juego disponible. los demás se activarán al desarrollarlos."
-    : "esperando al host para comenzar el cronómetro.";
-  setError("games-error", "");
-}
-
-function formatSeconds(value, digits = 2) {
-  return Number(value).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits });
-}
-
-function withoutAttempts(players) {
-  return Object.fromEntries(Object.entries(players || {}).map(([uid, player]) => {
-    const { attempts, ...rest } = player;
-    return [uid, rest];
-  }));
-}
-
-async function backToGames() {
-  if (!currentRoomCode) return;
-  try {
-    await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current) return current;
-      if (current.status !== "finished" || current.hostUid !== authUser.uid) return;
-      return { ...current, status: "games", players: withoutAttempts(current.players), gameSession: null };
-    }, { applyLocally: false });
-  } catch (error) {
-    setError("games-error", friendlyError(error));
-  }
-}
-
-function roundKey(session) {
-  return `${currentRoomCode}:${session?.startedAt}:${session?.round}`;
-}
-
-async function startChronometer() {
-  if (!currentRoomCode || !currentRoom || currentRoom.hostUid !== authUser.uid) return;
-  const button = $("start-chronometer");
-  button.disabled = true;
-  try {
-    const transaction = await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current) return current;
-      if (current.status !== "games" || current.hostUid !== authUser.uid) return;
-      const participants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost);
-      if (!participants.length) return;
-      const scores = { ...(current.scores || {}) };
-      participants.forEach(([uid]) => { if (typeof scores[uid] !== "number") scores[uid] = 0; });
-      return {
-        ...current,
-        status: "playing",
-        players: withoutAttempts(current.players),
-        scores,
-        gameSession: {
-          id: "chronometer",
-          startedAt: Date.now(),
-          phase: "playing",
-          round: 1,
-          totalRounds: 5,
-          targetSeconds: randomTarget(),
-          roundStartedAt: Date.now(),
-          results: []
-        }
-      };
-    }, { applyLocally: false });
-    if (!transaction.committed) setError("games-error", "no hay jugadores disponibles para comenzar.");
-  } catch (error) {
-    setError("games-error", friendlyError(error));
-  } finally {
-    button.disabled = false;
-  }
-}
-
-function renderGame(room) {
-  const session = room.gameSession;
-  if (!session || session.id !== "chronometer") return;
-  const isHost = room.hostUid === authUser.uid;
-  $("game-tv-view").classList.toggle("hidden", !isHost);
-  $("game-phone-view").classList.toggle("hidden", isHost);
-  const participants = sortedPlayers(room, false);
-  const round = session.round || 1;
-  const attempts = participants.filter(player => Boolean(player.attempts?.[round]));
-  $("tv-round-label").textContent = `ronda ${round} de 5`;
-  $("tv-player-progress").textContent = `${attempts.length} de ${participants.length} respuestas`;
-  $("target-value").textContent = formatSeconds(session.targetSeconds, 2);
-  const colors = playerColors(room);
-  renderCharacterLineup("game-characters", participants, colors);
-  $("back-to-games").classList.toggle("hidden", session.phase !== "finished");
-  $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
-  $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
-  if (session.phase === "playing") {
-    $("tv-status").innerHTML = `<strong>${attempts.length} de ${participants.length}</strong> jugadores han respondido. espera a que todos suelten el botón.`;
-  } else if (session.phase === "results") {
-    $("tv-status").textContent = "ronda completada. preparando la siguiente...";
-    renderRoundResults(session.results || [], "round-results", colors);
-  } else if (session.phase === "finished") {
-    $("tv-status").textContent = "cronómetro terminado. estos son los puntos acumulados.";
-    renderScoreboard(room, "final-score-list");
-  }
-  const ownPlayer = room.players?.[authUser.uid];
-  if (!isHost && ownPlayer) {
-    $("phone-round-label").textContent = `ronda ${round} de 5`;
-    renderCharacterLineup("phone-character", [{ ...ownPlayer, uid: authUser.uid, isHost: false }], colors);
-    const alreadySubmitted = Boolean(ownPlayer.attempts?.[round]) || submittedRound === roundKey(session);
-    if (pressStartedAt !== null && (session.phase !== "playing" || pressedRoundKey !== roundKey(session))) cancelHold();
-    const isHolding = pressStartedAt !== null;
-    const holdButton = $("hold-button");
-    holdButton.disabled = session.phase !== "playing" || alreadySubmitted;
-    if (!isHolding) holdButton.classList.remove("pressed");
-    if (session.phase === "playing" && isHolding) {
-      $("phone-instruction").textContent = "mantén el botón pulsado y suelta cuando creas que ha pasado el tiempo.";
-      $("phone-status").textContent = "contando...";
-      holdButton.textContent = "suelta para registrar";
-    } else if (session.phase === "playing" && alreadySubmitted) {
-      $("phone-instruction").textContent = "respuesta registrada. espera a que termine la ronda.";
-      $("phone-status").textContent = "ya registraste tu tiempo.";
-      holdButton.textContent = "respuesta registrada";
-    } else if (session.phase === "playing") {
-      $("phone-round-result").textContent = "";
-      $("phone-instruction").textContent = "mira el objetivo en la tv. mantén pulsado y suelta cuando creas que ha pasado ese tiempo.";
-      $("phone-status").textContent = "mantén pulsado el botón para empezar a contar.";
-      holdButton.textContent = "mantén pulsado";
-    } else if (session.phase === "results") {
-      $("phone-instruction").textContent = "ronda completada.";
-      $("phone-status").textContent = "revisa el resultado y prepárate para la siguiente ronda.";
-      holdButton.textContent = "ronda completada";
-      const ownResult = (session.results || []).find(result => result.uid === authUser.uid);
-      $("phone-round-result").textContent = ownResult ? `tu tiempo: ${formatSeconds(ownResult.elapsedSeconds, 3)} s · diferencia: ${formatSeconds(ownResult.difference, 3)} s · +${ownResult.points} puntos` : "";
-    } else {
-      $("phone-instruction").textContent = "las cinco rondas han terminado.";
-      $("phone-status").textContent = `puntuación acumulada: ${Number(room.scores?.[authUser.uid] || 0)} puntos.`;
-      holdButton.textContent = "partida terminada";
-      const ownResult = (session.results || []).find(result => result.uid === authUser.uid);
-      $("phone-round-result").textContent = ownResult ? `última ronda: +${ownResult.points} puntos` : "";
-    }
-  }
-  if (isHost && session.phase === "playing") checkRoundCompletion(room);
-  if (isHost && session.phase === "results") scheduleNextRound(room);
-}
-
-function resultRow(rankText, color, nameText, detailText, pointsText) {
-  const row = document.createElement("div");
-  row.className = "result-row";
-  const rank = document.createElement("span");
-  rank.className = "result-rank";
-  rank.textContent = rankText;
-  const who = document.createElement("div");
-  who.className = "result-who";
-  const text = document.createElement("div");
-  const name = document.createElement("div");
-  name.className = "result-name";
-  name.textContent = nameText;
-  text.append(name);
-  if (detailText) {
-    const detail = document.createElement("div");
-    detail.className = "result-detail";
-    detail.textContent = detailText;
-    text.append(detail);
-  }
-  if (color) who.append(ballElement(color));
-  who.append(text);
-  const points = document.createElement("span");
-  points.className = "result-points";
-  points.textContent = pointsText;
-  row.append(rank, who, points);
-  return row;
-}
-
-function renderRoundResults(results, containerId, colors) {
-  $(containerId).replaceChildren(...results.map((result, index) => resultRow(
-    `${result.rank || index + 1}.º`,
-    colors[result.uid],
-    result.name,
-    `${formatSeconds(result.elapsedSeconds, 3)} s · diferencia ${formatSeconds(result.difference, 3)} s`,
-    `+${result.points} pts`
-  )));
-}
-
-function renderScoreboard(room, containerId) {
-  const colors = playerColors(room);
-  const entries = sortedPlayers(room, false).map(player => ({
-    uid: player.uid,
-    name: player.name,
-    score: Number(room.scores?.[player.uid] || 0)
-  })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  $(containerId).replaceChildren(...entries.map((entry, index) => resultRow(`${index + 1}.º`, colors[entry.uid], entry.name, "", `${entry.score} pts`)));
-}
-
-// a quién falta esperar: conectados sin respuesta, o desconectados hace poco.
-function pendingPlayers(room, round) {
-  const now = Date.now() + serverOffset;
-  return Object.values(room.players || {}).filter(player => !player.isHost && !player.attempts?.[round]
-    && (player.connected !== false || now - (player.disconnectedAt || now) < RECONNECT_GRACE_MS));
-}
-
-function hasAttempts(room, round) {
-  return Object.values(room.players || {}).some(player => !player.isHost && player.attempts?.[round]);
-}
-
-async function checkRoundCompletion(room) {
-  if (!currentRoomCode || room.hostUid !== authUser.uid || room.gameSession?.phase !== "playing") return;
-  const round = room.gameSession.round;
-  clearTimeout(graceTimer);
-  const pending = pendingPlayers(room, round);
-  if (pending.length) {
-    if (pending.every(player => player.connected === false)) {
-      const now = Date.now() + serverOffset;
-      const wait = Math.max(...pending.map(player => RECONNECT_GRACE_MS - (now - (player.disconnectedAt || now))));
-      graceTimer = setTimeout(() => currentRoom && checkRoundCompletion(currentRoom), Math.max(250, wait + 250));
-    }
-    return;
-  }
-  if (!hasAttempts(room, round)) return;
-  try {
-    await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current) return current;
-      const session = current.gameSession;
-      if (current.status !== "playing" || session?.phase !== "playing" || session.round !== round) return;
-      const currentParticipants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost && player.attempts?.[round]);
-      if (!currentParticipants.length || pendingPlayers(current, round).length) return;
-      const results = currentParticipants.map(([uid, player]) => {
-        const elapsedSeconds = Number(player.attempts[round].elapsedSeconds);
-        return { uid, name: player.name, elapsedSeconds, difference: Math.abs(elapsedSeconds - session.targetSeconds) };
-      }).sort((a, b) => a.difference - b.difference);
-      let lastDifference = null;
-      let rankIndex = -1;
-      const scores = { ...(current.scores || {}) };
-      results.forEach((result, index) => {
-        if (lastDifference === null || Math.abs(result.difference - lastDifference) > 0.0005) rankIndex = index;
-        lastDifference = result.difference;
-        const points = rankIndex === 0 ? 5 : rankIndex === 1 ? 3 : rankIndex === 2 ? 2 : 1;
-        result.rank = rankIndex + 1;
-        result.points = points;
-        scores[result.uid] = Number(scores[result.uid] || 0) + points;
-      });
-      return {
-        ...current,
-        scores,
-        gameSession: { ...session, phase: "results", results, resultsAt: Date.now() }
-      };
-    }, { applyLocally: false });
-  } catch (error) {
-    setError("games-error", friendlyError(error));
-  }
-}
-
-function scheduleNextRound(room) {
-  if (advanceTimer || !authUser || room.hostUid !== authUser.uid) return;
-  const session = room.gameSession;
-  const elapsed = Math.max(0, Date.now() - (session.resultsAt || Date.now()));
-  const remaining = Math.max(0, 4000 - elapsed);
-  advanceTimer = setTimeout(async () => {
-    advanceTimer = null;
-    try {
-      await runTransaction(roomReference(currentRoomCode), current => {
-        if (!current) return current;
-        const currentSession = current.gameSession;
-        if (current.status !== "playing" || currentSession?.phase !== "results") return;
-        if (currentSession.round >= currentSession.totalRounds) {
-          return { ...current, status: "finished", gameSession: { ...currentSession, phase: "finished", finishedAt: Date.now() } };
-        }
-        return {
-          ...current,
-          gameSession: {
-            ...currentSession,
-            phase: "playing",
-            round: currentSession.round + 1,
-            targetSeconds: randomTarget(),
-            roundStartedAt: Date.now(),
-            results: [],
-            resultsAt: null
-          }
-        };
-      }, { applyLocally: false });
-    } catch (error) {
-      setError("games-error", friendlyError(error));
-    }
-  }, remaining);
-}
-
-async function submitAttempt(elapsedSeconds) {
-  if (!currentRoomCode || !authUser || !currentRoom || currentRoom.hostUid === authUser.uid) return;
-  const session = currentRoom.gameSession;
-  const round = session?.round;
-  if (currentRoom.status !== "playing" || session?.phase !== "playing" || !round) return;
-  const player = currentRoom.players?.[authUser.uid];
-  if (!player || player.attempts?.[round]) return;
-  submittedRound = roundKey(session);
-  $("hold-button").disabled = true;
-  $("phone-status").textContent = "registrando tu tiempo...";
-  try {
-    await set(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}/attempts/${round}`), {
-      elapsedSeconds: Number(elapsedSeconds.toFixed(3)),
-      submittedAt: Date.now()
-    });
-    $("phone-status").textContent = "respuesta registrada. espera al resto.";
-    $("hold-button").textContent = "respuesta registrada";
-  } catch (error) {
-    submittedRound = null;
-    $("phone-status").textContent = friendlyError(error);
-    $("hold-button").disabled = false;
-  }
-}
-
-function holdStart(event) {
-  if ($("hold-button").disabled || !currentRoom || currentRoom.hostUid === authUser.uid) return;
-  const session = currentRoom.gameSession;
-  const player = currentRoom.players?.[authUser.uid];
-  if (session?.phase !== "playing" || player?.attempts?.[session.round]) return;
-  event.preventDefault();
-  pressStartedAt = performance.now();
-  pressedRoundKey = roundKey(session);
-  activePointerId = event.pointerId;
-  $("hold-button").classList.add("pressed");
-  $("hold-button").textContent = "suelta para registrar";
-  $("phone-status").textContent = "contando...";
-  try { $("hold-button").setPointerCapture(event.pointerId); } catch {}
-}
-
-// si el sistema interrumpe la pulsación (llamada, bloqueo), no cuenta.
-function cancelHold() {
-  pressStartedAt = null;
-  activePointerId = null;
-  $("hold-button").classList.remove("pressed");
-}
-
-function holdCancel() {
-  if (pressStartedAt === null) return;
-  cancelHold();
-  if (currentRoom) renderGame(currentRoom);
-}
-
-function holdEnd(event) {
-  if (pressStartedAt === null || (activePointerId !== null && event.pointerId !== activePointerId)) return;
-  const elapsedSeconds = (performance.now() - pressStartedAt) / 1000;
-  pressStartedAt = null;
-  activePointerId = null;
-  $("hold-button").classList.remove("pressed");
-  submitAttempt(elapsedSeconds);
 }
 
 $("host-choice").addEventListener("click", () => { setError("host-error", ""); showScreen("host-form-screen"); });
@@ -1248,20 +850,22 @@ $("player-form").addEventListener("submit", async event => {
   }
 });
 
-$("ready-button").addEventListener("click", async () => {
-  if (!currentRoomCode || !authUser || !currentRoom) return;
-  const player = currentRoom.players?.[authUser.uid];
-  if (!player || currentRoom.status !== "lobby") return;
-  const button = $("ready-button");
+async function toggleReady(event) {
+  const player = currentRoom?.players?.[authUser.uid];
+  if (!player || (currentRoom.status !== "lobby" && currentRoom.status !== "intro")) return;
+  const button = event.currentTarget;
   button.disabled = true;
   try {
-    await update(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}`), { ready: !player.ready });
+    await update(playerReference(currentRoomCode), { ready: !player.ready });
   } catch (error) {
     setError("lobby-error", friendlyError(error));
   } finally {
     button.disabled = false;
   }
-});
+}
+
+$("ready-button").addEventListener("click", toggleReady);
+$("intro-ready").addEventListener("click", toggleReady);
 
 $("copy-link").addEventListener("click", async () => {
   try {
@@ -1275,12 +879,1115 @@ $("copy-link").addEventListener("click", async () => {
   }, 1800);
 });
 
-$("start-chronometer").addEventListener("click", startChronometer);
-$("hold-button").addEventListener("pointerdown", holdStart);
-$("hold-button").addEventListener("pointerup", holdEnd);
-$("hold-button").addEventListener("pointercancel", holdCancel);
-$("back-to-games").addEventListener("click", backToGames);
-$("hold-button").addEventListener("contextmenu", event => event.preventDefault());
+$("back-to-games").addEventListener("click", backToVote);
+setInterval(hostTick, 300);
+
+// ---------- utilidades de los juegos ----------
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  if (tag === "button") node.type = "button";
+  return node;
+}
+
+// generador con semilla: todos los celulares reciben exactamente el mismo desafío.
+function randomFrom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6D2B79F5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function hashText(text) {
+  return [...text].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 7);
+}
+
+// agrupa temporizadores y eventos para apagarlos de una vez al terminar la ronda.
+function createScope() {
+  const cleanups = [];
+  let alive = true;
+  return {
+    isAlive: () => alive,
+    after(ms, fn) {
+      const id = setTimeout(() => alive && fn(), Math.max(0, ms));
+      cleanups.push(() => clearTimeout(id));
+    },
+    frame(fn) {
+      let id;
+      const loop = () => {
+        if (!alive || fn() === false) return;
+        id = requestAnimationFrame(loop);
+      };
+      id = requestAnimationFrame(loop);
+      cleanups.push(() => cancelAnimationFrame(id));
+    },
+    on(target, type, fn) {
+      target.addEventListener(type, fn);
+      cleanups.push(() => target.removeEventListener(type, fn));
+    },
+    destroy() {
+      alive = false;
+      cleanups.splice(0).forEach(fn => fn());
+    }
+  };
+}
+
+function decimals(value, digits = 1) {
+  return Number(value).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+}
+
+function amount(value, one, many) {
+  return `${value} ${value === 1 ? one : many}`;
+}
+
+function timerLabel(g, limitMs, onEnd) {
+  const label = el("div", "game-timer");
+  const left = () => Math.max(0, limitMs - g.elapsed());
+  label.textContent = `${decimals(left() / 1000)} s`;
+  g.frame(() => {
+    label.textContent = `${decimals(left() / 1000)} s`;
+    if (left() > 0) return true;
+    onEnd?.();
+    return false;
+  });
+  return label;
+}
+
+// dibujos pixelados para los canvas y las casillas.
+const STAR = ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", ".#...#."];
+const BOMB = ["....#o.", "...#...", ".####..", "######.", "######.", "######.", ".####.."];
+
+function pixelSvg(rows, colors) {
+  const pixels = [];
+  rows.forEach((row, y) => [...row].forEach((char, x) => {
+    if (colors[char]) pixels.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${colors[char]}"/>`);
+  }));
+  return `<svg class="pixel-art" viewBox="0 0 ${rows[0].length} ${rows.length}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${pixels.join("")}</svg>`;
+}
+
+const BOMB_COLORS = { "#": "#868e96", o: "#ff922b" };
+
+function drawRows(context, rows, colors, x, y, pixel) {
+  rows.forEach((row, rowIndex) => [...row].forEach((char, column) => {
+    if (!colors[char]) return;
+    context.fillStyle = colors[char];
+    context.fillRect(Math.round(x + column * pixel), Math.round(y + rowIndex * pixel), pixel, pixel);
+  }));
+}
+
+function drawBall(context, color, x, y, pixel) {
+  ballPixels(color).forEach(([column, row, fill]) => {
+    context.fillStyle = fill;
+    context.fillRect(Math.round(x + column * pixel), Math.round(y + row * pixel), pixel, pixel);
+  });
+}
+
+function gameCanvas(width, height) {
+  const canvas = el("canvas", "game-canvas");
+  canvas.width = width * 2;
+  canvas.height = height * 2;
+  const context = canvas.getContext("2d");
+  context.scale(2, 2);
+  return { canvas, context };
+}
+
+function cupsPlan(rng, round) {
+  const ballCup = Math.floor(rng() * 3);
+  const count = [6, 9, 12][round - 1] || 12;
+  const duration = [560, 430, 330][round - 1] || 330;
+  const slots = [0, 1, 2];
+  const swaps = [];
+  for (let i = 0; i < count; i++) {
+    const first = Math.floor(rng() * 3);
+    const second = (first + 1 + Math.floor(rng() * 2)) % 3;
+    swaps.push([first, second]);
+  }
+  swaps.forEach(swap => applySwap(slots, swap));
+  return { ballCup, swaps, duration, showMs: 1600, endMs: 1600 + count * duration, answer: slots[ballCup] };
+}
+
+function applySwap(slots, [first, second]) {
+  slots.forEach((slot, cup) => {
+    if (slot === first) slots[cup] = second;
+    else if (slot === second) slots[cup] = first;
+  });
+}
+
+// ---------- los diez juegos ----------
+// cada juego entrega: puntaje (más alto es mejor), texto para mostrar y "out" (sin puntos).
+const GAMES = {
+  chronometer: {
+    name: "cronómetro",
+    summary: "suelta el botón justo a tiempo.",
+    how: ["en la tele aparece un tiempo objetivo.", "mantén pulsado el botón y cuenta en tu cabeza.", "suelta cuando creas que pasó ese tiempo. gana el más cercano."],
+    rounds: 5, countdown: 0, limitMs: 60000,
+    target: rng => Math.round((2 + rng() * 11) * 100) / 100,
+    play(g) {
+      const target = this.target(g.rng);
+      const button = el("button", "hold-button", "mantén pulsado");
+      let startedAt = null;
+      let pointer = null;
+      const reset = () => {
+        startedAt = pointer = null;
+        button.classList.remove("pressed");
+        button.textContent = "mantén pulsado";
+      };
+      g.on(button, "pointerdown", event => {
+        event.preventDefault();
+        if (startedAt !== null) return;
+        startedAt = performance.now();
+        pointer = event.pointerId;
+        button.classList.add("pressed");
+        button.textContent = "suelta para registrar";
+        try { button.setPointerCapture(pointer); } catch {}
+      });
+      g.on(button, "pointerup", event => {
+        if (startedAt === null || event.pointerId !== pointer) return;
+        const elapsed = (performance.now() - startedAt) / 1000;
+        const difference = Math.abs(elapsed - target);
+        g.finish({ score: -difference, text: `${decimals(elapsed, 3)} s · diferencia ${decimals(difference, 3)} s` });
+      });
+      // si el sistema interrumpe la pulsación (llamada, bloqueo), no cuenta.
+      g.on(button, "pointercancel", reset);
+      g.stage.append(el("p", "game-hint", "mira el objetivo en la tele."), button);
+    },
+    tv(stage, g) {
+      const box = el("div", "target-box");
+      box.append(el("div", "target-label", "objetivo de esta ronda"), el("div", "target-value", decimals(this.target(g.rng), 2)), el("div", "target-unit", "segundos"));
+      stage.append(box);
+    }
+  },
+
+  race: {
+    name: "carrera de bolitas",
+    summary: "toca como loco para avanzar.",
+    how: ["cuando empiece, toca el botón lo más rápido que puedas.", "cada toque hace avanzar tu bolita en la tele.", "tienes 8 segundos. vale usar los dos pulgares."],
+    rounds: 1, countdown: 3000, limitMs: 8000,
+    play(g) {
+      let count = 0;
+      const button = el("button", "mash-button", "¡toca!");
+      g.on(button, "pointerdown", event => {
+        event.preventDefault();
+        if (g.elapsed() >= this.limitMs) return;
+        count++;
+        button.textContent = count;
+        g.progress(count);
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => g.finish({ score: count, text: amount(count, "toque", "toques"), out: count === 0 })), button);
+    },
+    tv(stage, g) {
+      const track = el("div", "race");
+      const runners = g.participants.map(player => {
+        const lane = el("div", "race-lane");
+        const runner = el("div", "race-runner");
+        runner.append(ballElement(g.colors[player.uid]));
+        const path = el("div", "race-path");
+        path.append(runner);
+        lane.append(el("span", "race-name", player.name), path);
+        track.append(lane);
+        return { uid: player.uid, runner };
+      });
+      stage.append(timerLabel(g, this.limitMs), track);
+      return {
+        update(values) {
+          const goal = Math.max(80, ...Object.values(values));
+          runners.forEach(({ uid, runner }) => { runner.style.left = `${100 * (values[uid] || 0) / goal}%`; });
+        }
+      };
+    }
+  },
+
+  light: {
+    name: "semáforo",
+    summary: "reacciona apenas se ponga verde.",
+    how: ["tu pantalla empieza en rojo.", "apenas se ponga verde, tócala.", "si tocas antes de tiempo, pierdes la ronda."],
+    rounds: 3, countdown: 3000, limitMs: 12000,
+    delay: rng => 2000 + rng() * 4000,
+    play(g) {
+      const delay = this.delay(g.rng);
+      const lamp = el("button", "lamp", "espera...");
+      let greenAt = null;
+      g.frame(() => {
+        if (g.elapsed() < delay) return true;
+        greenAt = performance.now();
+        lamp.classList.add("go");
+        lamp.textContent = "¡ya!";
+        return false;
+      });
+      g.on(lamp, "pointerdown", event => {
+        event.preventDefault();
+        if (greenAt === null) return g.finish({ score: 0, text: "te adelantaste", out: true });
+        const ms = Math.round(performance.now() - greenAt);
+        g.finish({ score: -ms, text: `${ms} ms` });
+      });
+      g.after(delay + 4000 - g.elapsed(), () => g.finish({ score: 0, text: "no reaccionaste", out: true }));
+      g.stage.append(lamp);
+    },
+    tv(stage, g) {
+      const delay = this.delay(g.rng);
+      const lamp = el("div", "lamp", "espera...");
+      g.frame(() => {
+        if (g.elapsed() < delay) return true;
+        lamp.classList.add("go");
+        lamp.textContent = "¡ya!";
+        return false;
+      });
+      stage.append(lamp);
+    }
+  },
+
+  moles: {
+    name: "caza bolitas",
+    summary: "atrapa bolitas, esquiva bombas.",
+    how: ["van a aparecer cosas en las casillas.", "toca las bolitas: suman 1 punto.", "no toques las bombas: restan 2."],
+    rounds: 1, countdown: 3000, limitMs: 15000,
+    play(g) {
+      const plan = [];
+      let cell = 0;
+      for (let at = 200; at < 14300; at += 520) {
+        cell = (cell + 1 + Math.floor(g.rng() * 8)) % 9;
+        plan.push({ at, cell, bomb: g.rng() < 0.25, hit: false });
+      }
+      let score = 0;
+      const label = el("div", "game-score", "0 puntos");
+      const grid = el("div", "mole-grid");
+      const active = index => plan.find(item => item.cell === index && !item.hit && g.elapsed() >= item.at && g.elapsed() < item.at + 950);
+      const cells = Array.from({ length: 9 }, (_, index) => {
+        const button = el("button", "mole-cell");
+        g.on(button, "pointerdown", event => {
+          event.preventDefault();
+          const item = active(index);
+          if (!item) return;
+          item.hit = true;
+          score = Math.max(0, score + (item.bomb ? -2 : 1));
+          label.textContent = amount(score, "punto", "puntos");
+          button.classList.add(item.bomb ? "bad" : "good");
+          g.after(180, () => button.classList.remove("bad", "good"));
+          g.progress(score);
+        });
+        grid.append(button);
+        return button;
+      });
+      const ball = characterSvg(g.color);
+      const bomb = pixelSvg(BOMB, BOMB_COLORS);
+      g.frame(() => {
+        cells.forEach((button, index) => {
+          const item = active(index);
+          const kind = item ? (item.bomb ? "bomb" : "ball") : "";
+          if ((button.dataset.kind || "") === kind) return;
+          button.dataset.kind = kind;
+          button.innerHTML = kind === "bomb" ? bomb : kind === "ball" ? ball : "";
+        });
+        return true;
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => g.finish({ score, text: amount(score, "punto", "puntos"), out: score === 0 })), label, grid);
+    }
+  },
+
+  memory: {
+    name: "memoria de colores",
+    summary: "repite la secuencia sin equivocarte.",
+    how: ["mira qué colores se encienden en tu celular.", "después tócalos en el mismo orden.", "cada vez se suma un color. un error y quedas fuera."],
+    rounds: 1, countdown: 3000, limitMs: 45000,
+    play(g) {
+      const sequence = Array.from({ length: 60 }, () => Math.floor(g.rng() * 4));
+      let level = 0;
+      let position = 0;
+      let accepting = false;
+      const done = () => g.finish({ score: level, text: amount(level, "secuencia", "secuencias"), out: level === 0 });
+      const hint = el("p", "game-hint", "mira...");
+      const board = el("div", "pads");
+      const light = (pad, ms) => {
+        pad.classList.add("lit");
+        g.after(ms, () => pad.classList.remove("lit"));
+      };
+      const pads = ["#e03131", "#1c7ed6", "#f08c00", "#2f9e44"].map((color, index) => {
+        const pad = el("button", "pad");
+        pad.style.background = color;
+        pad.setAttribute("aria-label", ["rojo", "azul", "naranja", "verde"][index]);
+        g.on(pad, "pointerdown", event => {
+          event.preventDefault();
+          if (!accepting) return;
+          light(pad, 180);
+          if (sequence[position] !== index) return done();
+          if (++position < level + 2) return;
+          accepting = false;
+          level++;
+          g.progress(level);
+          hint.textContent = "¡bien!";
+          g.after(600, show);
+        });
+        board.append(pad);
+        return pad;
+      });
+      const show = () => {
+        position = 0;
+        hint.textContent = "mira...";
+        const step = Math.max(320, 600 - level * 35);
+        const length = level + 2;
+        for (let i = 0; i < length; i++) g.after(400 + i * step, () => light(pads[sequence[i]], step * 0.65));
+        g.after(400 + length * step, () => {
+          accepting = true;
+          hint.textContent = "tu turno";
+        });
+      };
+      g.stage.append(timerLabel(g, this.limitMs, done), hint, board);
+      show();
+    }
+  },
+
+  target: {
+    name: "tiro al centro",
+    summary: "frena la marca justo en el medio.",
+    how: ["una marca va y viene por la barra.", "toca el botón para frenarla.", "cuanto más cerca del centro, mejor. cada ronda va más rápido."],
+    rounds: 3, countdown: 3000, limitMs: 10000,
+    play(g) {
+      const speed = [0.7, 1, 1.35][g.round - 1] || 1.35;
+      const offset = g.rng() * 2;
+      const bar = el("div", "aim-bar");
+      const cursor = el("div", "aim-cursor");
+      bar.append(el("div", "aim-center"), cursor);
+      const button = el("button", "mash-button", "¡frenar!");
+      let position = 0;
+      const move = () => {
+        const phase = (g.elapsed() / 1000 * speed + offset) % 2;
+        position = phase <= 1 ? phase : 2 - phase;
+        cursor.style.left = `${position * 100}%`;
+        return true;
+      };
+      move();
+      g.frame(move);
+      g.on(button, "pointerdown", event => {
+        event.preventDefault();
+        const accuracy = 100 - Math.abs(position - 0.5) * 200;
+        g.finish({ score: accuracy, text: `precisión ${decimals(accuracy)} %` });
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => g.finish({ score: 0, text: "no frenaste", out: true })), bar, button);
+    }
+  },
+
+  stars: {
+    name: "lluvia de estrellas",
+    summary: "junta estrellas sin tocar bombas.",
+    how: ["desliza el dedo para mover tu bolita.", "cada estrella suma 1 punto.", "cada bomba resta 2. tienes 20 segundos."],
+    rounds: 1, countdown: 3000, limitMs: 20000,
+    play(g) {
+      const plan = [];
+      for (let at = 0; at < 19000; at += 380) {
+        plan.push({ at, x: 20 + g.rng() * 260, speed: 140 + g.rng() * 110 + at * 0.004, bomb: g.rng() < 0.25, taken: false });
+      }
+      const { canvas, context } = gameCanvas(300, 380);
+      let ballX = 150;
+      let score = 0;
+      const move = event => {
+        event.preventDefault();
+        const box = canvas.getBoundingClientRect();
+        ballX = Math.max(19, Math.min(281, (event.clientX - box.left) / box.width * 300));
+      };
+      g.on(canvas, "pointerdown", event => {
+        try { canvas.setPointerCapture(event.pointerId); } catch {}
+        move(event);
+      });
+      g.on(canvas, "pointermove", move);
+      const draw = () => {
+        context.fillStyle = "#111118";
+        context.fillRect(0, 0, 300, 380);
+        plan.forEach(item => {
+          const age = (g.elapsed() - item.at) / 1000;
+          if (item.taken || age < 0) return;
+          const y = -20 + item.speed * age;
+          if (y > 400) return;
+          if (Math.abs(item.x - ballX) < 27 && Math.abs(y - 340) < 24) {
+            item.taken = true;
+            score = Math.max(0, score + (item.bomb ? -2 : 1));
+            g.progress(score);
+            return;
+          }
+          drawRows(context, item.bomb ? BOMB : STAR, item.bomb ? BOMB_COLORS : { "#": "#ffd43b" }, item.x - 10, y - 10, 3);
+        });
+        drawBall(context, g.color, ballX - 19, 321, 2);
+        context.fillStyle = "#ffffff";
+        context.font = "bold 20px system-ui";
+        context.fillText(`★ ${score}`, 10, 26);
+        return true;
+      };
+      draw();
+      g.frame(draw);
+      g.stage.append(timerLabel(g, this.limitMs, () => g.finish({ score, text: amount(score, "estrella", "estrellas"), out: score === 0 })), canvas);
+    }
+  },
+
+  jump: {
+    name: "salta o pierde",
+    summary: "esquiva los obstáculos saltando.",
+    how: ["toca la pantalla para saltar.", "si chocas un obstáculo, quedas fuera.", "cada vez va más rápido. gana quien aguante más."],
+    rounds: 1, countdown: 3000, limitMs: 30000,
+    play(g) {
+      // distancia recorrida: la velocidad sube de 170 a 350 píxeles por segundo.
+      const distance = seconds => 170 * seconds + 3 * seconds * seconds;
+      const obstacles = [];
+      for (let at = 1.2; at < 30; at += 0.95 + g.rng() * 0.65) {
+        obstacles.push({ at, width: 14 + g.rng() * 10, height: 22 + g.rng() * 18 });
+      }
+      const { canvas, context } = gameCanvas(320, 200);
+      const step = 1 / 120;
+      let time = 0;
+      let height = 0;
+      let velocity = 0;
+      let wanted = -1;
+      const end = seconds => g.finish({ score: Math.round(seconds * 10) / 10, text: seconds >= 30 ? "¡llegaste al final!" : `aguantaste ${decimals(seconds)} s` });
+      g.on(g.stage, "pointerdown", event => {
+        event.preventDefault();
+        wanted = time;
+      });
+      const draw = () => {
+        context.fillStyle = "#111118";
+        context.fillRect(0, 0, 320, 200);
+        context.fillStyle = "#495057";
+        context.fillRect(0, 170, 320, 4);
+        context.fillStyle = "#ff922b";
+        obstacles.forEach(obstacle => {
+          const x = 330 - (distance(time) - distance(obstacle.at));
+          if (time >= obstacle.at && x > -40) context.fillRect(x, 170 - obstacle.height, obstacle.width, obstacle.height);
+        });
+        drawBall(context, g.color, 40, 132 - height, 2);
+        context.fillStyle = "#ffffff";
+        context.font = "bold 18px system-ui";
+        context.fillText(`${decimals(time)} s`, 10, 26);
+      };
+      const run = () => {
+        const now = Math.min(30, g.elapsed() / 1000);
+        while (time < now) {
+          time += step;
+          // admite el toque un instante antes de aterrizar.
+          if (height === 0 && wanted >= 0 && time - wanted < 0.13) {
+            velocity = 520;
+            wanted = -1;
+          }
+          velocity -= 1600 * step;
+          height = Math.max(0, height + velocity * step);
+          if (height === 0) velocity = 0;
+          const crashed = obstacles.some(obstacle => {
+            if (time < obstacle.at) return false;
+            const x = 330 - (distance(time) - distance(obstacle.at));
+            return x < 72 && x + obstacle.width > 46 && height < obstacle.height - 5;
+          });
+          if (crashed) {
+            draw();
+            end(time);
+            return false;
+          }
+        }
+        draw();
+        if (time < 30) return true;
+        end(30);
+        return false;
+      };
+      draw();
+      g.stage.append(el("p", "game-hint", "toca para saltar"), canvas);
+      g.frame(run);
+    }
+  },
+
+  cups: {
+    name: "¿dónde está la bolita?",
+    summary: "no pierdas de vista el vaso.",
+    how: ["mira la tele: una bolita se esconde en un vaso.", "los vasos se mezclan.", "elige en tu celular dónde quedó. el más rápido gana más."],
+    rounds: 3, countdown: 3000, limitMs: 16000,
+    play(g) {
+      const plan = cupsPlan(g.rng, g.round);
+      const hint = el("p", "game-hint", "mira la tele...");
+      const choices = el("div", "cup-choices");
+      let openedAt = null;
+      const buttons = ["izquierda", "centro", "derecha"].map((label, slot) => {
+        const button = el("button", "cup-choice", label);
+        button.disabled = true;
+        g.on(button, "pointerdown", event => {
+          event.preventDefault();
+          if (openedAt === null) return;
+          if (slot !== plan.answer) return g.finish({ score: 0, text: "vaso equivocado", out: true });
+          const seconds = (performance.now() - openedAt) / 1000;
+          g.finish({ score: -seconds, text: `acertaste en ${decimals(seconds, 2)} s` });
+        });
+        choices.append(button);
+        return button;
+      });
+      g.frame(() => {
+        if (g.elapsed() < plan.endMs) return true;
+        openedAt = performance.now();
+        hint.textContent = "¿dónde quedó?";
+        buttons.forEach(button => { button.disabled = false; });
+        return false;
+      });
+      g.after(plan.endMs + 8000 - g.elapsed(), () => g.finish({ score: 0, text: "no elegiste", out: true }));
+      g.stage.append(hint, choices);
+    },
+    tv(stage, g) {
+      const plan = cupsPlan(g.rng, g.round);
+      const table = el("div", "cups");
+      const ball = el("div", "cup-ball");
+      ball.append(ballElement("#ff6b6b"));
+      const cups = [0, 1, 2].map(() => el("div", "cup"));
+      const places = [18, 50, 82];
+      ["izquierda", "centro", "derecha"].forEach((label, slot) => {
+        const name = el("span", "cup-label", label);
+        name.style.left = `${places[slot]}%`;
+        table.append(name);
+      });
+      table.append(ball, ...cups);
+      stage.append(table);
+      let revealed = false;
+      g.frame(() => {
+        const time = g.elapsed() - plan.showMs;
+        const current = Math.floor(time / plan.duration);
+        const progress = Math.max(0, time / plan.duration - current);
+        const slots = [0, 1, 2];
+        plan.swaps.slice(0, Math.max(0, current)).forEach(swap => applySwap(slots, swap));
+        const next = [...slots];
+        const moving = current >= 0 && current < plan.swaps.length;
+        if (moving) applySwap(next, plan.swaps[current]);
+        const eased = progress * progress * (3 - 2 * progress);
+        cups.forEach((cup, index) => {
+          const from = places[slots[index]];
+          const to = places[next[index]];
+          // uno pasa por delante y el otro por detrás, para poder seguirlos.
+          const depth = from === to ? 0 : Math.sin(Math.PI * progress) * (to > from ? 34 : -34);
+          const x = from + (to - from) * eased;
+          const lifted = index === plan.ballCup && (g.elapsed() < plan.showMs - 400 || revealed);
+          cup.style.left = `${x}%`;
+          cup.style.transform = `translate(-50%, ${depth - (lifted ? 80 : 0)}px)`;
+          cup.style.zIndex = depth > 0 ? 4 : 2;
+          if (index === plan.ballCup) {
+            ball.style.left = `${x}%`;
+            ball.style.visibility = lifted ? "visible" : "hidden";
+          }
+        });
+        return true;
+      });
+      return { reveal() { revealed = true; } };
+    }
+  },
+
+  balloon: {
+    name: "el globo",
+    summary: "infla todo lo que te animes.",
+    how: ["cada toque en «inflar» suma 1 punto.", "el globo revienta en un momento secreto y pierdes todo.", "toca «plantarse» para guardar tus puntos."],
+    rounds: 3, countdown: 3000, limitMs: 15000,
+    play(g) {
+      const limit = 6 + Math.floor(g.ownRng() * 22);
+      let pumps = 0;
+      const balloon = el("div", "balloon");
+      balloon.style.background = g.color;
+      const count = el("div", "game-score", "0 infladas");
+      const pump = el("button", "mash-button", "inflar");
+      const bank = el("button", "bank-button", "plantarse");
+      const keep = () => g.finish({ score: pumps, text: amount(pumps, "inflada", "infladas"), out: pumps === 0 });
+      g.on(pump, "pointerdown", event => {
+        event.preventDefault();
+        pumps++;
+        if (pumps >= limit) return g.finish({ score: 0, text: `¡pum! reventó en ${pumps}`, out: true });
+        balloon.style.transform = `scale(${1 + pumps * 0.045})`;
+        count.textContent = amount(pumps, "inflada", "infladas");
+        g.progress(pumps);
+      });
+      g.on(bank, "pointerdown", event => {
+        event.preventDefault();
+        keep();
+      });
+      const holder = el("div", "balloon-holder");
+      holder.append(balloon);
+      g.stage.append(timerLabel(g, this.limitMs, keep), holder, count, pump, bank);
+    }
+  }
+};
+
+// ---------- flujo de la partida ----------
+function serverNow() {
+  return Date.now() + serverOffset;
+}
+
+function chooseGames(previous) {
+  return shuffle(Object.keys(GAMES).filter(id => id !== previous)).slice(0, 4);
+}
+
+function participantsOf(room) {
+  return Object.entries(room.players || {}).filter(([, player]) => !player.isHost);
+}
+
+// a quién falta esperar: conectados que no hicieron la acción, o desconectados hace poco.
+function waitingFor(room, done) {
+  const now = serverNow();
+  return participantsOf(room).filter(([, player]) => !done(player)
+    && (player.connected !== false || now - (player.disconnectedAt || now) < RECONNECT_GRACE_MS));
+}
+
+function everyoneReady(room) {
+  const active = Object.values(room.players || {}).filter(player => player.connected !== false);
+  return active.some(player => !player.isHost) && active.every(player => player.ready);
+}
+
+function cleanPlayers(players) {
+  return Object.fromEntries(Object.entries(players || {}).map(([uid, player]) => {
+    const { attempts, live, vote, ...rest } = player;
+    return [uid, { ...rest, ready: false }];
+  }));
+}
+
+function newRound(session, round) {
+  const game = GAMES[session.id];
+  const startAt = serverNow() + (game.countdown ? game.countdown + 300 : 0);
+  return { ...session, round, phase: "playing", startAt, deadlineAt: startAt + game.limitMs + 4000, results: null, resultsAt: null };
+}
+
+function closeRound(room) {
+  const session = room.gameSession;
+  const results = participantsOf(room)
+    .filter(([, player]) => player.attempts?.[session.round])
+    .map(([uid, player]) => {
+      const attempt = player.attempts[session.round];
+      return { uid, name: player.name, score: Number(attempt.score) || 0, text: attempt.text || "", out: Boolean(attempt.out) };
+    })
+    .sort((a, b) => Number(a.out) - Number(b.out) || b.score - a.score);
+  const scores = { ...(room.scores || {}) };
+  const totals = { ...(session.totals || {}) };
+  let rank = 0;
+  results.forEach((result, index) => {
+    const previous = results[index - 1];
+    if (!previous || previous.out !== result.out || Math.abs(previous.score - result.score) > 0.0005) rank = index;
+    result.rank = rank + 1;
+    result.points = result.out ? 0 : rank === 0 ? 5 : rank === 1 ? 3 : rank === 2 ? 2 : 1;
+    scores[result.uid] = Number(scores[result.uid] || 0) + result.points;
+    totals[result.uid] = Number(totals[result.uid] || 0) + result.points;
+  });
+  return { ...room, scores, gameSession: { ...session, phase: "results", results, totals, resultsAt: serverNow() } };
+}
+
+// devuelve el siguiente estado de la sala, o nada si todavía hay que esperar.
+function advance(room) {
+  const now = serverNow();
+  if (room.status === "lobby") {
+    if (!everyoneReady(room)) return;
+    const scores = { ...(room.scores || {}) };
+    participantsOf(room).forEach(([uid]) => { scores[uid] = Number(scores[uid] || 0); });
+    return { ...room, status: "starting", scores, startedAt: now };
+  }
+  if (room.status === "starting") {
+    if (now - room.startedAt < 3000) return;
+    return { ...room, status: "games", games: chooseGames(), players: cleanPlayers(room.players) };
+  }
+  if (room.status === "games") {
+    if (waitingFor(room, player => player.vote).length) return;
+    const counts = {};
+    participantsOf(room).forEach(([, player]) => {
+      if (room.games.includes(player.vote)) counts[player.vote] = (counts[player.vote] || 0) + 1;
+    });
+    const most = Math.max(0, ...Object.values(counts));
+    if (!most) return;
+    const tied = room.games.filter(id => counts[id] === most);
+    return { ...room, status: "voted", winner: tied[Math.floor(Math.random() * tied.length)], tie: tied.length > 1, votedAt: now };
+  }
+  if (room.status === "voted") {
+    if (now - room.votedAt < 3500) return;
+    const players = Object.fromEntries(Object.entries(room.players || {}).map(([uid, player]) => [uid, { ...player, ready: false }]));
+    return { ...room, status: "intro", players };
+  }
+  if (room.status === "intro") {
+    // a quien se le bloquea el celular leyendo las reglas también se le espera un momento.
+    const host = Object.values(room.players || {}).find(player => player.isHost);
+    if (!host?.ready || waitingFor(room, player => player.ready).length) return;
+    if (!participantsOf(room).some(([, player]) => player.ready)) return;
+    const session = { id: room.winner, startedAt: now, seed: Math.floor(Math.random() * 1e9), totalRounds: GAMES[room.winner].rounds };
+    return { ...room, status: "playing", players: cleanPlayers(room.players), gameSession: newRound(session, 1) };
+  }
+  if (room.status !== "playing") return;
+  const session = room.gameSession;
+  if (session.phase === "playing") {
+    if (now < session.deadlineAt) {
+      if (waitingFor(room, player => player.attempts?.[session.round]).length) return;
+      if (!participantsOf(room).some(([, player]) => player.attempts?.[session.round])) return;
+    }
+    return closeRound(room);
+  }
+  if (session.phase === "results") {
+    if (now - session.resultsAt < 5000) return;
+    if (session.round >= session.totalRounds) return { ...room, status: "finished", gameSession: { ...session, phase: "finished" } };
+    const players = Object.fromEntries(Object.entries(room.players || {}).map(([uid, player]) => {
+      const { live, ...rest } = player;
+      return [uid, rest];
+    }));
+    return { ...room, players, gameSession: newRound(session, session.round + 1) };
+  }
+}
+
+async function hostTransaction(change) {
+  if (hostBusy || !currentRoomCode) return;
+  hostBusy = true;
+  try {
+    await runTransaction(roomReference(currentRoomCode), current => {
+      if (!current) return current;
+      if (current.hostUid !== authUser.uid) return;
+      return change(current);
+    }, { applyLocally: false });
+  } catch (error) {
+    // si el propio host escribió a la vez, se reintenta en el siguiente ciclo.
+    if (/permission/i.test(error?.message || "")) setError("lobby-error", friendlyError(error));
+  } finally {
+    hostBusy = false;
+  }
+}
+
+// solo el dispositivo del host mueve la partida de un paso al siguiente.
+function hostTick() {
+  if (!currentRoom || !authUser || currentRoom.hostUid !== authUser.uid || !isOnline) return;
+  if (advance(currentRoom)) hostTransaction(advance);
+}
+
+function backToVote() {
+  hostTransaction(room => {
+    if (room.status !== "finished") return;
+    return { ...room, status: "games", games: chooseGames(room.gameSession.id), winner: null, gameSession: null, players: cleanPlayers(room.players) };
+  });
+}
+
+function handleRoomState(room) {
+  if (room.status !== "playing" && room.status !== "finished") destroyStages();
+  if (room.status === "lobby") {
+    renderLobby(room);
+    showScreen("lobby-screen");
+  } else if (room.status === "starting") {
+    showScreen("starting-screen");
+  } else if (room.status === "games" || room.status === "voted") {
+    renderVote(room);
+    showScreen("games-screen");
+  } else if (room.status === "intro") {
+    renderIntro(room);
+    showScreen("intro-screen");
+  } else if (room.status === "playing" || room.status === "finished") {
+    showScreen("game-screen");
+    renderGame(room);
+  }
+  hostTick();
+}
+
+// ---------- votación y reglas ----------
+function renderVote(room) {
+  const isHost = room.hostUid === authUser.uid;
+  const colors = playerColors(room);
+  const own = room.players?.[authUser.uid];
+  const voted = room.status === "voted";
+  const grid = $("games-grid");
+  const key = (room.games || []).join();
+  if (grid.dataset.key !== key) {
+    grid.dataset.key = key;
+    grid.replaceChildren(...room.games.map(id => {
+      const card = el("button", "vote-card");
+      card.dataset.game = id;
+      card.append(el("strong", "", GAMES[id].name), el("span", "vote-summary", GAMES[id].summary), el("span", "voters"));
+      card.addEventListener("click", () => castVote(id));
+      return card;
+    }));
+  }
+  [...grid.children].forEach(card => {
+    const id = card.dataset.game;
+    card.disabled = isHost || voted;
+    card.classList.toggle("mine", own?.vote === id);
+    card.classList.toggle("winner", voted && room.winner === id);
+    card.classList.toggle("loser", voted && room.winner !== id);
+    card.querySelector(".voters").replaceChildren(...sortedPlayers(room, false)
+      .filter(player => player.vote === id)
+      .map(player => {
+        const ball = ballElement(colors[player.uid]);
+        const chip = el("span", "voter");
+        chip.append(ball, el("span", "", player.name));
+        return chip;
+      }));
+  });
+  const missing = waitingFor(room, player => player.vote).map(([, player]) => player.name);
+  $("selection-message").textContent = voted
+    ? `${room.tie ? "¡empate! salió sorteado" : "ganó"}: ${GAMES[room.winner].name}`
+    : missing.length ? `faltan votar: ${missing.join(", ")}` : "contando votos...";
+}
+
+async function castVote(id) {
+  if (currentRoom?.status !== "games" || currentRoom.hostUid === authUser.uid) return;
+  try {
+    await update(playerReference(currentRoomCode), { vote: id });
+  } catch (error) {
+    setError("games-error", friendlyError(error));
+  }
+}
+
+function renderIntro(room) {
+  const game = GAMES[room.winner];
+  const colors = playerColors(room);
+  $("intro-title").textContent = game.name;
+  $("intro-how").replaceChildren(...game.how.map(line => el("li", "", line)));
+  $("intro-rounds").textContent = game.rounds === 1 ? "1 ronda" : `${game.rounds} rondas`;
+  $("intro-players").replaceChildren(...sortedPlayers(room).map(player => {
+    const offline = player.connected === false;
+    const card = el("div", `character-card${offline ? " offline" : ""}`);
+    card.append(el("div", "character-name", player.isHost ? `${player.name} (host)` : player.name), ballElement(colors[player.uid]),
+      el("div", `player-status${player.ready ? " ready" : ""}`, offline ? "desconectado" : player.ready ? "listo" : "esperando"));
+    return card;
+  }));
+  updateReadyButton($("intro-ready"), room);
+}
+
+function updateReadyButton(button, room) {
+  const own = room.players?.[authUser.uid];
+  if (!own) return;
+  button.textContent = own.ready ? "quitar listo" : "listo";
+  button.classList.toggle("is-ready", Boolean(own.ready));
+}
+
+// ---------- pantalla de juego ----------
+function destroyStages() {
+  [phoneStage, tvStage].forEach(stage => stage?.scope.destroy());
+  phoneStage = tvStage = null;
+  $("phone-stage").replaceChildren();
+  $("tv-stage").replaceChildren();
+}
+
+function roundKey(session) {
+  return `${currentRoomCode}:${session.startedAt}:${session.round}`;
+}
+
+function gameContext(scope, stage, room) {
+  const session = room.gameSession;
+  const seed = session.seed + session.round * 7919;
+  return {
+    ...scope,
+    stage,
+    round: session.round,
+    rng: randomFrom(seed),
+    ownRng: randomFrom(seed + hashText(authUser.uid)),
+    elapsed: () => serverNow() - session.startAt,
+    colors: playerColors(room),
+    color: playerColors(room)[authUser.uid],
+    participants: sortedPlayers(room, false)
+  };
+}
+
+function afterCountdown(scope, stage, startAt, run) {
+  const number = el("div", "countdown");
+  const tick = () => {
+    const left = startAt - serverNow();
+    if (left > 0) {
+      number.textContent = Math.min(3, Math.ceil(left / 1000));
+      return true;
+    }
+    stage.replaceChildren();
+    run();
+    return false;
+  };
+  stage.replaceChildren(number);
+  if (tick()) scope.frame(tick);
+}
+
+function mountPhone(room) {
+  const session = room.gameSession;
+  const key = roundKey(session);
+  const code = currentRoomCode;
+  const scope = createScope();
+  const stage = $("phone-stage");
+  const view = { key, scope };
+  phoneStage = view;
+  const context = gameContext(scope, stage, room);
+  let latest = null;
+  let scheduled = false;
+  context.progress = value => {
+    latest = value;
+    if (scheduled) return;
+    scheduled = true;
+    scope.after(250, () => {
+      scheduled = false;
+      update(playerReference(code), { live: latest }).catch(() => {});
+    });
+  };
+  context.finish = result => submitResult(key, session.round, result);
+  afterCountdown(scope, stage, session.startAt, () => GAMES[session.id].play(context));
+}
+
+async function submitResult(key, round, { score, text, out = false }) {
+  if (doneKey === key || phoneStage?.key !== key) return;
+  doneKey = key;
+  phoneStage.scope.destroy();
+  $("phone-stage").replaceChildren(doneCard(text, "esperando al resto..."));
+  try {
+    await set(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}/attempts/${round}`), { score, text, out });
+  } catch (error) {
+    doneKey = null;
+    phoneStage = null;
+    $("phone-status").textContent = friendlyError(error);
+  }
+}
+
+function doneCard(title, detail) {
+  const card = el("div", "done-card");
+  card.append(el("strong", "", title), el("span", "", detail));
+  return card;
+}
+
+function showPhoneMessage(title, detail) {
+  phoneStage?.scope.destroy();
+  phoneStage = null;
+  $("phone-stage").replaceChildren(doneCard(title, detail));
+}
+
+function renderGame(room) {
+  const session = room.gameSession;
+  const game = GAMES[session?.id];
+  if (!game) return;
+  const isHost = room.hostUid === authUser.uid;
+  $("game-tv-view").classList.toggle("hidden", !isHost);
+  $("game-phone-view").classList.toggle("hidden", isHost);
+  const label = `ronda ${session.round} de ${session.totalRounds}`;
+  if (isHost) renderTv(room, game, label);
+  else renderPhone(room, game, label);
+}
+
+function renderPhone(room, game, label) {
+  const session = room.gameSession;
+  const own = room.players?.[authUser.uid];
+  if (!own) return;
+  $("phone-round-label").textContent = label;
+  $("phone-game-name").textContent = game.name;
+  $("phone-status").textContent = "";
+  const color = playerColors(room)[authUser.uid];
+  const identity = `${own.name}:${color}`;
+  if ($("phone-character").dataset.key !== identity) {
+    $("phone-character").dataset.key = identity;
+    renderCharacterLineup("phone-character", [{ ...own, uid: authUser.uid, connected: true }], { [authUser.uid]: color });
+  }
+  if (session.phase === "playing") {
+    const key = roundKey(session);
+    const attempt = own.attempts?.[session.round];
+    if (attempt) showPhoneMessage(attempt.text, "esperando al resto...");
+    else if (doneKey !== key && phoneStage?.key !== key) mountPhone(room);
+  } else if (session.phase === "results") {
+    const result = (session.results || []).find(item => item.uid === authUser.uid);
+    showPhoneMessage(result ? `+${result.points} puntos` : "sin respuesta", result ? `${result.text} · puesto ${result.rank}.º` : "esta ronda no sumas.");
+  } else {
+    showPhoneMessage(`sumaste ${Number(session.totals?.[authUser.uid] || 0)} puntos`, `total de la noche: ${Number(room.scores?.[authUser.uid] || 0)}. mira la tele.`);
+  }
+}
+
+function renderTv(room, game, label) {
+  const session = room.gameSession;
+  const participants = sortedPlayers(room, false);
+  const colors = playerColors(room);
+  const round = session.round;
+  const answered = participants.filter(player => player.attempts?.[round]);
+  $("tv-round-label").textContent = label;
+  $("tv-player-progress").textContent = `${answered.length} de ${participants.length} respuestas`;
+  $("tv-game-name").textContent = game.name;
+
+  const stage = $("tv-stage");
+  const key = session.phase === "finished" ? "finished" : roundKey(session);
+  if (tvStage?.key !== key) {
+    tvStage?.scope.destroy();
+    stage.replaceChildren();
+    const scope = createScope();
+    const view = { key, scope, api: null };
+    tvStage = view;
+    if (session.phase === "finished") {
+      stage.append(podium(room, participants, colors));
+    } else {
+      afterCountdown(scope, stage, session.startAt, () => {
+        const context = gameContext(scope, stage, currentRoom);
+        if (game.tv) view.api = game.tv(stage, context);
+        else stage.append(el("p", "tv-big", "¡a jugar! miren sus celulares."), timerLabel(context, game.limitMs));
+        updateTvStage(currentRoom);
+      });
+    }
+  }
+  updateTvStage(room);
+  // en los resultados solo se mantiene el escenario que revela la respuesta.
+  stage.classList.toggle("hidden", session.phase === "results" && session.id !== "cups" && session.id !== "chronometer");
+  $("game-characters").classList.toggle("hidden", session.phase !== "playing");
+
+  // bolitas con el nombre arriba y el marcador en vivo debajo.
+  const signature = participants.map(player => `${player.uid}:${player.name}:${colors[player.uid]}:${player.connected !== false}`).join();
+  const lineup = $("game-characters");
+  if (lineup.dataset.key !== signature) {
+    lineup.dataset.key = signature;
+    renderCharacterLineup("game-characters", participants, colors);
+    [...lineup.children].forEach(card => card.append(el("div", "score-tag")));
+  }
+  participants.forEach((player, index) => {
+    const tag = lineup.children[index].querySelector(".score-tag");
+    const attempt = player.attempts?.[round];
+    tag.textContent = session.phase !== "playing" ? "" : attempt ? "✓" : player.live !== undefined ? player.live : "";
+  });
+
+  $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
+  $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
+  $("back-to-games").classList.toggle("hidden", session.phase !== "finished");
+  if (session.phase === "playing") {
+    $("tv-status").textContent = "";
+  } else if (session.phase === "results") {
+    $("tv-status").textContent = session.round < session.totalRounds ? "preparando la siguiente ronda..." : "calculando el podio...";
+    $("round-results").replaceChildren(...(session.results || []).map(result =>
+      resultRow(`${result.rank}.º`, colors[result.uid], result.name, result.text, `+${result.points} pts`)));
+  } else {
+    $("tv-status").textContent = `${game.name}: terminado.`;
+    renderScoreboard(room, "final-score-list");
+  }
+}
+
+function updateTvStage(room) {
+  const session = room?.gameSession;
+  if (!tvStage?.api || !session) return;
+  if (session.phase !== "playing") tvStage.api.reveal?.();
+  const values = {};
+  participantsOf(room).forEach(([uid, player]) => {
+    values[uid] = Number(player.live || 0);
+    if (session.id === "race" && player.attempts?.[session.round]) values[uid] = player.attempts[session.round].score;
+  });
+  tvStage.api.update?.(values);
+}
+
+function podium(room, participants, colors) {
+  const totals = room.gameSession.totals || {};
+  const ranking = [...participants].sort((a, b) => (totals[b.uid] || 0) - (totals[a.uid] || 0)).slice(0, 3);
+  const node = el("div", "podium");
+  [1, 0, 2].filter(place => ranking[place]).forEach(place => {
+    const player = ranking[place];
+    const points = totals[player.uid] || 0;
+    // con empate, ambos comparten puesto y altura.
+    const rank = 1 + participants.filter(other => (totals[other.uid] || 0) > points).length;
+    const column = el("div", "podium-column");
+    column.append(el("div", "character-name", player.name), ballElement(colors[player.uid]),
+      el("div", `podium-step step-${Math.min(rank, 3)}`, `${rank}.º · ${points} pts`));
+    node.append(column);
+  });
+  return node;
+}
+
+function resultRow(rankText, color, nameText, detailText, pointsText) {
+  const row = el("div", "result-row");
+  const who = el("div", "result-who");
+  const text = el("div");
+  text.append(el("div", "result-name", nameText));
+  if (detailText) text.append(el("div", "result-detail", detailText));
+  if (color) who.append(ballElement(color));
+  who.append(text);
+  row.append(el("span", "result-rank", rankText), who, el("span", "result-points", pointsText));
+  return row;
+}
+
+function renderScoreboard(room, containerId) {
+  const colors = playerColors(room);
+  const entries = sortedPlayers(room, false)
+    .map(player => ({ uid: player.uid, name: player.name, score: Number(room.scores?.[player.uid] || 0) }))
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  $(containerId).replaceChildren(...entries.map((entry, index) => resultRow(`${index + 1}.º`, colors[entry.uid], entry.name, "", `${entry.score} pts`)));
+}
 
 function goHome() {
   resetLocalState();
