@@ -115,10 +115,10 @@ p{line-height:1.55}
 .final-score{margin-top:24px}
 @media(min-width:1100px){.app{padding-top:55px}.panel{padding:40px}.brand{font-size:14px}.lobby-grid{grid-template-columns:360px minmax(0,1fr)}.player-row{min-height:62px}.player-name{font-size:16px}}
 @media(max-width:700px){.app{width:min(100% - 22px,520px);padding:24px 0}.panel{padding:21px}.choice-grid,.lobby-grid,.games-grid{grid-template-columns:1fr}.choice{min-height:100px}.player-list{grid-template-columns:1fr}.lobby-footer{align-items:stretch;flex-direction:column}.ready-button{width:100%}#qr-container{width:210px;min-height:210px}.games-intro,.selection-footer{align-items:stretch;flex-direction:column}.selection-footer button{width:100%}.character-lineup{gap:12px}.character-card{width:88px}.character-name{max-width:88px}.game-card{min-height:140px}.target-box{padding:24px 14px}.result-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.hold-button{min-height:140px}}
-body[data-device-mode="mobile"]{width:100%;height:100vh;height:100dvh;min-height:0;overflow:hidden}
-body[data-device-mode="mobile"] .app{display:flex;width:100%;height:100vh;height:100dvh;min-height:0;flex-direction:column;margin:0;padding:max(env(safe-area-inset-top),7px) 9px max(env(safe-area-inset-bottom),7px)}
+body[data-device-mode="mobile"]{width:100%;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
+body[data-device-mode="mobile"] .app{display:flex;width:100%;min-height:100vh;min-height:100dvh;flex-direction:column;margin:0;padding:max(env(safe-area-inset-top),7px) 9px max(env(safe-area-inset-bottom),7px)}
 body[data-device-mode="mobile"] .brand{flex:0 0 auto;margin:0 0 7px 3px;font-size:9px;letter-spacing:1.8px}
-body[data-device-mode="mobile"] .panel{display:flex;min-height:0;height:100%;flex:1;flex-direction:column;overflow:hidden;padding:clamp(10px,2.3dvh,16px);border-radius:12px}
+body[data-device-mode="mobile"] .panel{display:flex;flex:1 0 auto;flex-direction:column;padding:clamp(10px,2.3dvh,16px);border-radius:12px}
 body[data-device-mode="mobile"] h1{font-size:clamp(25px,7vw,34px);letter-spacing:-1.2px}
 body[data-device-mode="mobile"] h2{font-size:20px}
 body[data-device-mode="mobile"] .muted{font-size:11px;line-height:1.35;margin-top:5px;margin-bottom:8px}
@@ -135,7 +135,7 @@ body[data-device-mode="mobile"] .actions{gap:8px}
 body[data-device-mode="mobile"] .actions button{min-height:42px;padding:0 12px;font-size:12px}
 body[data-device-mode="mobile"] .lobby-header{margin-bottom:8px}
 body[data-device-mode="mobile"] .lobby-header .muted{margin-bottom:4px}
-body[data-device-mode="mobile"] .lobby-grid{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;flex:1;gap:7px}
+body[data-device-mode="mobile"] .lobby-grid{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;flex:1 0 auto;gap:7px}
 body[data-device-mode="mobile"] .qr-area{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;padding:0;border:0;background:transparent;text-align:right}
 body[data-device-mode="mobile"] .qr-area h3,body[data-device-mode="mobile"] #qr-container,body[data-device-mode="mobile"] .qr-area .muted{display:none}
 body[data-device-mode="mobile"] #copy-link{min-height:34px;padding:0 10px;font-size:10px}
@@ -156,7 +156,7 @@ body[data-device-mode="mobile"] .error{font-size:10px;margin:4px 0 0}
 body[data-device-mode="mobile"] .starting-panel{justify-content:center}
 body[data-device-mode="mobile"] .starting-copy h1{font-size:clamp(25px,7vw,36px)}
 body[data-device-mode="mobile"] .games-intro{display:block}
-body[data-device-mode="mobile"] .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;min-height:0;flex:1}
+body[data-device-mode="mobile"] .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;flex:1 0 auto}
 body[data-device-mode="mobile"] .game-card{min-height:0;padding:10px;gap:5px}
 body[data-device-mode="mobile"] .game-number{font-size:9px}
 body[data-device-mode="mobile"] .game-card h3{font-size:clamp(15px,4vw,19px);line-height:1.1}
@@ -180,7 +180,7 @@ body[data-device-mode="mobile"] .target-value{font-size:clamp(43px,12vw,60px)}
 body[data-device-mode="mobile"] .tv-status{font-size:11px}
 body[data-device-mode="mobile"] .results-panel{margin-top:8px;padding:10px}
 body[data-device-mode="mobile"] .result-row{padding:7px;gap:6px}
-body[data-device-mode="mobile"] .phone-game{display:flex;min-height:0;height:100%;flex-direction:column;justify-content:space-between}
+body[data-device-mode="mobile"] .phone-game{display:flex;flex:1 0 auto;flex-direction:column;justify-content:space-between}
 body[data-device-mode="mobile"] .phone-game .character-lineup{margin:5px 0}
 body[data-device-mode="mobile"] .phone-game .character-art{width:58px;height:58px}
 body[data-device-mode="mobile"] .phone-instruction{margin:6px 0;font-size:12px;line-height:1.35}
@@ -200,11 +200,21 @@ body[data-device-mode="tv"] .character-art{width:clamp(90px,8vw,150px);height:cl
 body[data-device-mode="tv"] .character-name{font-size:clamp(15px,1.2vw,22px)}
 body[data-device-mode="tv"] .tv-status{font-size:clamp(16px,1.4vw,25px)}
 body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
+.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#leave-button{margin-left:auto;min-height:32px;padding:0 10px;font-size:11px;letter-spacing:0}
+.notice{margin:0 0 10px;padding:10px 12px;border:1px solid #7a6330;border-radius:8px;background:#2b2415;color:#f0d28a;font-size:13px}
+.character-card.offline,.player-row.offline{opacity:.4}
+.result-who{display:flex;min-width:0;align-items:center;gap:10px}
+.result-who .character-art,body .result-who .character-art,body[data-device-mode] .result-who .character-art{width:34px;height:34px;flex:0 0 34px}
+.player-ball .character-art,body[data-device-mode] .player-ball .character-art{width:100%;height:100%}
+#back-to-games{display:block;margin:16px auto 0}
+.hold-button{-webkit-touch-callout:none}
 </style>
 </head>
 <body>
 <main class="app">
-  <div class="brand">juegos en sala <span id="mode-label">· detectando dispositivo</span></div>
+  <div class="brand">juegos en sala <span id="mode-label">· detectando dispositivo</span><button id="leave-button" class="secondary hidden" type="button">salir</button></div>
+  <p id="notice" class="notice hidden" aria-live="polite"></p>
 
   <section id="home-screen" class="screen panel">
     <h1>¿cómo quieres jugar?</h1>
@@ -268,6 +278,7 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
       <div id="game-characters" class="character-lineup"></div>
       <div id="round-results-panel" class="results-panel hidden"><h3>resultado de la ronda</h3><div id="round-results" class="result-list"></div></div>
       <div id="final-score-panel" class="results-panel final-score hidden"><h3>puntuación acumulada</h3><div id="final-score-list" class="score-list"></div></div>
+      <button id="back-to-games" type="button" class="hidden">volver a los juegos</button>
     </div>
 
     <div id="game-phone-view" class="phone-game hidden">
@@ -282,7 +293,7 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
   </section>
 
   <section id="closed-screen" class="screen panel closed-panel hidden">
-    <h2>la sala se ha cerrado</h2><p class="muted">el host ha salido de la partida.</p><button id="return-home" type="button">volver al inicio</button>
+    <h2>la sala se ha cerrado</h2><p class="muted">el host ha cerrado la partida.</p><button id="return-home" type="button">volver al inicio</button>
   </section>
 </main>
 
@@ -290,11 +301,14 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getDatabase, ref, get, set, update, onValue, onDisconnect, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCLkEL9efULMiiMasM5OW0UkT6lBR4ls6E",
   authDomain: "asdasdasd123-7fa6d.firebaseapp.com",
+  // comprueba esta url en la consola de firebase > realtime database.
+  // si la base no está en ee. uu., tiene otro formato.
+  databaseURL: "https://asdasdasd123-7fa6d-default-rtdb.firebaseio.com",
   projectId: "asdasdasd123-7fa6d",
   storageBucket: "asdasdasd123-7fa6d.firebasestorage.app",
   messagingSenderId: "96619385200",
@@ -338,7 +352,9 @@ const gameList = [
 
 const screenIds = ["home-screen", "host-form-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "game-screen", "closed-screen"];
 const $ = id => document.getElementById(id);
-const palette = ["#ee7979", "#72a9e8", "#e7bd68", "#9a83d7", "#68b99b", "#df8bc2", "#83b7bd", "#c18b68", "#a4b86e", "#d58a73"];
+const palette = ["#ff6b6b", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ff922b", "#f783ac", "#3bc9db", "#a9e34b", "#d0a17a", "#91a7ff", "#e9ecef"];
+const RECONNECT_GRACE_MS = 20000;
+const SESSION_KEY = "juegos-en-sala";
 const isConfigured = Object.values(firebaseConfig).every(value => typeof value === "string" && value.length > 0 && !value.includes("TU_"));
 
 let database = null;
@@ -353,6 +369,12 @@ let advanceTimer = null;
 let pressStartedAt = null;
 let submittedRound = null;
 let activePointerId = null;
+let pressedRoundKey = null;
+let presenceUnsubscribe = null;
+let presenceRefs = [];
+let graceTimer = null;
+let serverOffset = 0;
+let isOnline = true;
 
 function showScreen(id) {
   screenIds.forEach(screenId => $(screenId).classList.toggle("hidden", screenId !== id));
@@ -404,6 +426,7 @@ if (isConfigured) {
   const app = initializeApp(firebaseConfig);
   const auth = getAuth(app);
   database = getDatabase(app);
+  onValue(ref(database, ".info/serverTimeOffset"), snapshot => { serverOffset = snapshot.val() || 0; });
   authReady = new Promise((resolve, reject) => {
     let unsubscribe = () => {};
     unsubscribe = onAuthStateChanged(auth, async user => {
@@ -465,6 +488,62 @@ function makeJoinUrl(code) {
   return url.toString();
 }
 
+function saveSession(code) {
+  try { code ? localStorage.setItem(SESSION_KEY, code) : localStorage.removeItem(SESSION_KEY); } catch {}
+}
+
+function savedSession() {
+  try { return localStorage.getItem(SESSION_KEY); } catch { return null; }
+}
+
+function playerReference(code) {
+  return ref(database, `rooms/${code}/players/${authUser.uid}`);
+}
+
+// al perder la conexión no se borra nada: solo se marca como desconectado.
+function startPresence(code, isHost) {
+  stopPresence();
+  const playerRef = playerReference(code);
+  const hostRef = roomReference(code);
+  presenceRefs = isHost ? [playerRef, hostRef] : [playerRef];
+  presenceUnsubscribe = onValue(ref(database, ".info/connected"), async snapshot => {
+    isOnline = snapshot.val() === true;
+    updateNotice();
+    if (!isOnline) return;
+    try {
+      await onDisconnect(playerRef).update({ connected: false, disconnectedAt: serverTimestamp() });
+      if (isHost) await onDisconnect(hostRef).update({ hostConnected: false });
+      // si la sala o el jugador ya no existen, no se vuelven a crear.
+      await runTransaction(playerRef, current => current && { ...current, connected: true, disconnectedAt: null });
+      if (isHost) await runTransaction(hostRef, current => current && { ...current, hostConnected: true });
+    } catch (error) {
+      setError("lobby-error", friendlyError(error));
+    }
+  });
+}
+
+function stopPresence() {
+  if (presenceUnsubscribe) presenceUnsubscribe();
+  presenceUnsubscribe = null;
+  presenceRefs.forEach(reference => onDisconnect(reference).cancel().catch(() => {}));
+  presenceRefs = [];
+  isOnline = true;
+}
+
+function updateNotice() {
+  let message = "";
+  if (currentRoomCode && !isOnline) message = "sin conexión. reconectando...";
+  else if (currentRoom && currentRoom.hostConnected === false && currentRoom.hostUid !== authUser?.uid) message = "el host se desconectó. esperando a que vuelva...";
+  $("notice").textContent = message;
+  $("notice").classList.toggle("hidden", !message);
+}
+
+function freeColor(players) {
+  const used = new Set(Object.values(players || {}).map(player => player.color));
+  const index = palette.findIndex((_, i) => !used.has(i));
+  return index === -1 ? Object.keys(players || {}).length % palette.length : index;
+}
+
 async function createRoom(name) {
   await ensureConnection();
   let code = "";
@@ -473,7 +552,7 @@ async function createRoom(name) {
     code = generateCode();
     const transaction = await runTransaction(roomReference(code), current => {
       if (current !== null) return;
-      return { hostUid: authUser.uid, status: "lobby", games: [], createdAt: Date.now(), players: {} };
+      return { hostUid: authUser.uid, hostConnected: true, status: "lobby", games: [], createdAt: Date.now(), players: {} };
     }, { applyLocally: false });
     if (transaction.committed) {
       roomCreated = true;
@@ -481,10 +560,7 @@ async function createRoom(name) {
     }
   }
   if (!roomCreated) throw new Error("no se pudo generar un código. inténtalo otra vez.");
-  const playerReference = ref(database, `rooms/${code}/players/${authUser.uid}`);
-  await onDisconnect(roomReference(code)).remove();
-  await onDisconnect(playerReference).remove();
-  await set(playerReference, { name, isHost: true, ready: false, joinedAt: Date.now() });
+  await set(playerReference(code), { name, isHost: true, ready: false, connected: true, color: 0, joinedAt: Date.now() });
   await openRoom(code);
 }
 
@@ -492,19 +568,55 @@ async function joinRoom(code, name) {
   await ensureConnection();
   const normalizedCode = code.trim().toUpperCase();
   if (!/^[A-Z2-9]{6}$/.test(normalizedCode)) throw new Error("el código debe tener seis caracteres.");
-  const roomRef = roomReference(normalizedCode);
-  const snapshot = await get(roomRef);
-  if (!snapshot.exists()) throw new Error("no existe una sala con ese código.");
+  const snapshot = await get(roomReference(normalizedCode));
   const room = snapshot.val();
-  if (room.status !== "lobby") throw new Error("esta partida ya ha comenzado.");
-  const playerRef = ref(database, `rooms/${normalizedCode}/players/${authUser.uid}`);
-  await onDisconnect(playerRef).remove();
-  await set(playerRef, { name, isHost: false, ready: false, joinedAt: Date.now() });
+  if (!room?.hostUid) throw new Error("no existe una sala con ese código.");
+  if (room.hostUid === authUser.uid) throw new Error("este navegador ya es el host de esa sala. usa otro dispositivo o una ventana privada.");
+  const existing = room.players?.[authUser.uid];
+  if (existing) {
+    // vuelve a entrar con su color, puntos y respuestas.
+    await update(playerReference(normalizedCode), { name, connected: true, disconnectedAt: null });
+  } else {
+    if (room.status !== "lobby") throw new Error("esta partida ya ha comenzado.");
+    await set(playerReference(normalizedCode), { name, isHost: false, ready: false, connected: true, color: freeColor(room.players), joinedAt: Date.now() });
+  }
   await openRoom(normalizedCode);
 }
 
+// recupera la sala después de recargar o de cerrar la pestaña.
+async function resumeSession(code) {
+  await ensureConnection();
+  const room = (await get(roomReference(code))).val();
+  if (!room?.hostUid || !room.players?.[authUser.uid]) {
+    saveSession(null);
+    return false;
+  }
+  await openRoom(code);
+  return true;
+}
+
+function resetLocalState() {
+  if (roomUnsubscribe) roomUnsubscribe();
+  roomUnsubscribe = null;
+  stopPresence();
+  clearTimeout(startTimer);
+  clearTimeout(advanceTimer);
+  clearTimeout(graceTimer);
+  startTimer = advanceTimer = graceTimer = null;
+  currentRoom = null;
+  currentRoomCode = null;
+  submittedRound = null;
+  pressStartedAt = null;
+  pressedRoundKey = null;
+  activePointerId = null;
+  $("leave-button").classList.add("hidden");
+  updateNotice();
+}
+
 async function openRoom(code) {
+  resetLocalState();
   currentRoomCode = code;
+  saveSession(code);
   currentJoinUrl = makeJoinUrl(code);
   $("room-code-label").textContent = `código: ${code}`;
   const qrContainer = $("qr-container");
@@ -521,15 +633,23 @@ async function openRoom(code) {
   }
   setError("lobby-error", "");
   showScreen("lobby-screen");
-  if (roomUnsubscribe) roomUnsubscribe();
+  let presenceStarted = false;
   roomUnsubscribe = onValue(roomReference(code), snapshot => {
-    if (!snapshot.exists()) {
-      currentRoom = null;
-      currentRoomCode = null;
+    if (!snapshot.val()?.hostUid) {
+      resetLocalState();
+      saveSession(null);
       showScreen("closed-screen");
       return;
     }
     currentRoom = snapshot.val();
+    const isHost = currentRoom.hostUid === authUser.uid;
+    if (!presenceStarted) {
+      presenceStarted = true;
+      startPresence(code, isHost);
+    }
+    $("leave-button").textContent = isHost ? "cerrar sala" : "salir";
+    $("leave-button").classList.remove("hidden");
+    updateNotice();
     handleRoomState(currentRoom);
   }, error => setError("lobby-error", friendlyError(error)));
 }
@@ -541,36 +661,60 @@ function sortedPlayers(room, includeHost = true) {
     .sort((a, b) => Number(b.isHost) - Number(a.isHost) || (a.joinedAt || 0) - (b.joinedAt || 0) || a.uid.localeCompare(b.uid));
 }
 
+// cada jugador conserva su color; si dos coinciden, el segundo toma uno libre.
+function playerColors(room) {
+  const colors = {};
+  const used = new Set();
+  sortedPlayers(room).forEach((player, position) => {
+    let index = Number.isInteger(player.color) ? player.color : position;
+    if (used.has(index)) {
+      const free = palette.findIndex((_, i) => !used.has(i));
+      index = free === -1 ? position : free;
+    }
+    used.add(index);
+    colors[player.uid] = palette[index % palette.length];
+  });
+  return colors;
+}
+
+function ballElement(color) {
+  const wrapper = document.createElement("span");
+  wrapper.innerHTML = characterSvg(color);
+  return wrapper.firstElementChild;
+}
+
 function renderLobby(room) {
   const players = sortedPlayers(room);
+  const colors = playerColors(room);
   const list = $("player-list");
   list.replaceChildren();
-  players.forEach((player, index) => {
+  players.forEach(player => {
+    const offline = player.connected === false;
     const row = document.createElement("div");
-    row.className = "player-row";
+    row.className = `player-row${offline ? " offline" : ""}`;
     const identity = document.createElement("div");
     identity.className = "player-identity";
     const avatar = document.createElement("span");
     avatar.className = "player-ball";
-    avatar.innerHTML = characterSvg(index, characterColor(index));
+    avatar.append(ballElement(colors[player.uid]));
     const name = document.createElement("span");
     name.className = "player-name";
     name.textContent = player.isHost ? `${player.name} (host)` : player.name;
     identity.append(avatar, name);
     const status = document.createElement("span");
-    status.className = `player-status${player.ready ? " ready" : ""}`;
-    status.textContent = player.ready ? "listo" : "esperando";
+    status.className = `player-status${player.ready && !offline ? " ready" : ""}`;
+    status.textContent = offline ? "desconectado" : player.ready ? "listo" : "esperando";
     row.append(identity, status);
     list.append(row);
   });
   $("player-count").textContent = `${players.length} ${players.length === 1 ? "jugador" : "jugadores"}`;
-  const readyCount = players.filter(player => player.ready).length;
-  $("lobby-message").textContent = `${readyCount} de ${players.length} jugadores listos.`;
+  const active = players.filter(player => player.connected !== false);
+  $("lobby-message").textContent = `${active.filter(player => player.ready).length} de ${active.length} jugadores listos.`;
   const ownPlayer = room.players?.[authUser.uid];
   if (ownPlayer) {
     const readyButton = $("ready-button");
     readyButton.textContent = ownPlayer.ready ? "quitar listo" : "listo";
-    readyButton.classList.toggle("is-ready", ownPlayer.ready);
+    readyButton.classList.toggle("is-ready", Boolean(ownPlayer.ready));
   }
 }
 
@@ -600,18 +744,18 @@ function handleRoomState(room) {
   }
 }
 
+function canStart(room) {
+  const active = Object.values(room.players || {}).filter(player => player.connected !== false);
+  return active.some(player => !player.isHost) && active.every(player => player.ready);
+}
+
 async function tryStartGame(room) {
-  if (startingGame || !authUser || room.hostUid !== authUser.uid || room.status !== "lobby") return;
-  const players = Object.values(room.players || {});
-  const participants = players.filter(player => !player.isHost);
-  if (!participants.length || !players.length || !players.every(player => player.ready)) return;
+  if (startingGame || !authUser || room.hostUid !== authUser.uid || room.status !== "lobby" || !canStart(room)) return;
   startingGame = true;
   try {
     await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current || current.status !== "lobby") return;
-      const currentPlayers = Object.values(current.players || {});
-      const currentParticipants = currentPlayers.filter(player => !player.isHost);
-      if (!currentParticipants.length || !currentPlayers.length || !currentPlayers.every(player => player.ready)) return;
+      if (!current) return current;
+      if (current.status !== "lobby" || !canStart(current)) return;
       const scores = { ...(current.scores || {}) };
       Object.entries(current.players || {}).forEach(([uid, player]) => {
         if (!player.isHost && typeof scores[uid] !== "number") scores[uid] = 0;
@@ -634,7 +778,8 @@ function handleStarting(room) {
     startTimer = null;
     try {
       await runTransaction(roomReference(currentRoomCode), current => {
-        if (!current || current.status !== "starting") return;
+        if (!current) return current;
+        if (current.status !== "starting") return;
         return { ...current, status: "games", selectionReadyAt: Date.now() };
       }, { applyLocally: false });
     } catch (error) {
@@ -643,75 +788,62 @@ function handleStarting(room) {
   }, remaining);
 }
 
-function characterColor(index) {
-  return palette[index % palette.length];
-}
-
 function shiftColor(hex, amount) {
   const value = hex.replace("#", "");
   const channels = [0, 2, 4].map(offset => Math.max(0, Math.min(255, parseInt(value.slice(offset, offset + 2), 16) + amount)));
   return `#${channels.map(channel => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
-function characterSvg(index, color) {
-  const dark = "#17171d";
-  const base = color;
-  const light = shiftColor(color, 48);
-  const shade = shiftColor(color, -42);
-  const eyePixels = new Set();
-  const mouthPixels = new Set();
-  [[6, 8], [15, 8]].forEach(([startX, startY]) => {
-    for (let y = startY; y < startY + 3; y++) {
-      for (let x = startX; x < startX + 3; x++) eyePixels.add(`${x},${y}`);
-    }
-  });
-  [
-    [7, 13], [8, 13], [7, 14], [8, 14],
-    [8, 14], [9, 14], [8, 15], [9, 15],
-    [10, 15], [11, 15], [10, 16], [11, 16],
-    [12, 16], [13, 16], [12, 15], [13, 15],
-    [14, 14], [15, 14], [14, 13], [15, 13],
-    [16, 13], [17, 13]
-  ].forEach(([x, y]) => mouthPixels.add(`${x},${y}`));
-  const highlightPixels = new Set([
-    "8,4", "9,4", "7,5", "8,5", "9,5", "6,6", "7,6"
-  ]);
-  const shadePixels = new Set([
-    "17,16", "18,16", "16,17", "17,17", "15,18", "16,18"
-  ]);
+// cara copiada píxel a píxel de la imagen de referencia (11 x 7).
+const FACE = [
+  "##.......##",
+  "##.......##",
+  "......#....",
+  "...#..#....",
+  "..#..#..#..",
+  "..#..#..#..",
+  "...##.##..."
+];
+
+function characterSvg(color) {
+  const size = 19;
+  const center = size / 2;
+  const light = shiftColor(color, 40);
+  const shade = shiftColor(color, -40);
   const pixels = [];
-  for (let y = 0; y < 24; y++) {
-    for (let x = 0; x < 24; x++) {
-      const distance = Math.hypot(x + 0.5 - 12, y + 0.5 - 12);
-      if (distance > 11.3) continue;
-      const key = `${x},${y}`;
-      let fill = distance > 10.1 ? dark : base;
-      if (distance <= 10.1 && highlightPixels.has(key)) fill = light;
-      if (distance <= 10.1 && shadePixels.has(key)) fill = shade;
-      if (eyePixels.has(key) || mouthPixels.has(key)) fill = "#111116";
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = x + 0.5 - center;
+      const dy = y + 0.5 - center;
+      const distance = Math.hypot(dx, dy);
+      if (distance > 9.5) continue;
+      let fill = color;
+      if (dx + dy < -8.5) fill = light;
+      if (dx + dy > 8.5) fill = shade;
+      if (distance > 8.5) fill = "#17171d";
+      if (FACE[y - 6]?.[x - 4] === "#") fill = "#000000";
       pixels.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`);
     }
   }
-  return `<svg class="character-art" viewBox="0 0 24 24" role="img" aria-label="personaje pixelado" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><g>${pixels.join("")}</g></svg>`;
+  return `<svg class="character-art" viewBox="0 0 ${size} ${size}" role="img" aria-label="bolita pixelada" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${pixels.join("")}</svg>`;
 }
 
-function renderCharacterLineup(containerId, players, small = false, colorPlayers = players) {
+function renderCharacterLineup(containerId, players, colors) {
   const container = $(containerId);
   container.replaceChildren();
   players.forEach(player => {
-    const index = Math.max(0, colorPlayers.findIndex(item => item.uid === player.uid));
     const card = document.createElement("div");
-    card.className = `character-card${small ? " small" : ""}`;
+    card.className = `character-card${player.connected === false ? " offline" : ""}`;
     const name = document.createElement("div");
     name.className = "character-name";
     name.textContent = player.name || "jugador";
-    const art = document.createElement("div");
-    art.innerHTML = characterSvg(index, characterColor(index));
-    const role = document.createElement("div");
-    role.className = "character-role";
-    role.textContent = player.isHost ? "host" : "";
-    card.append(name, art.firstElementChild);
-    if (player.isHost) card.append(role);
+    card.append(name, ballElement(colors[player.uid]));
+    if (player.isHost) {
+      const role = document.createElement("div");
+      role.className = "character-role";
+      role.textContent = "host";
+      card.append(role);
+    }
     container.append(card);
   });
 }
@@ -736,7 +868,7 @@ function renderGames(room) {
     card.append(number, title, description, state);
     grid.append(card);
   });
-  renderCharacterLineup("selection-characters", sortedPlayers(room));
+  renderCharacterLineup("selection-characters", sortedPlayers(room), playerColors(room));
   const isHost = room.hostUid === authUser.uid;
   $("start-chronometer").classList.toggle("hidden", !isHost);
   $("start-chronometer").disabled = !games.some(game => game.id === "chronometer");
@@ -750,13 +882,38 @@ function formatSeconds(value, digits = 2) {
   return Number(value).toLocaleString("es-ES", { minimumFractionDigits: digits, maximumFractionDigits: digits });
 }
 
+function withoutAttempts(players) {
+  return Object.fromEntries(Object.entries(players || {}).map(([uid, player]) => {
+    const { attempts, ...rest } = player;
+    return [uid, rest];
+  }));
+}
+
+async function backToGames() {
+  if (!currentRoomCode) return;
+  try {
+    await runTransaction(roomReference(currentRoomCode), current => {
+      if (!current) return current;
+      if (current.status !== "finished" || current.hostUid !== authUser.uid) return;
+      return { ...current, status: "games", players: withoutAttempts(current.players), gameSession: null };
+    }, { applyLocally: false });
+  } catch (error) {
+    setError("games-error", friendlyError(error));
+  }
+}
+
+function roundKey(session) {
+  return `${currentRoomCode}:${session?.startedAt}:${session?.round}`;
+}
+
 async function startChronometer() {
   if (!currentRoomCode || !currentRoom || currentRoom.hostUid !== authUser.uid) return;
   const button = $("start-chronometer");
   button.disabled = true;
   try {
     const transaction = await runTransaction(roomReference(currentRoomCode), current => {
-      if (!current || current.status !== "games" || current.hostUid !== authUser.uid) return;
+      if (!current) return current;
+      if (current.status !== "games" || current.hostUid !== authUser.uid) return;
       const participants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost);
       if (!participants.length) return;
       const scores = { ...(current.scores || {}) };
@@ -764,9 +921,11 @@ async function startChronometer() {
       return {
         ...current,
         status: "playing",
+        players: withoutAttempts(current.players),
         scores,
         gameSession: {
           id: "chronometer",
+          startedAt: Date.now(),
           phase: "playing",
           round: 1,
           totalRounds: 5,
@@ -790,21 +949,22 @@ function renderGame(room) {
   const isHost = room.hostUid === authUser.uid;
   $("game-tv-view").classList.toggle("hidden", !isHost);
   $("game-phone-view").classList.toggle("hidden", isHost);
-  const allPlayers = sortedPlayers(room);
   const participants = sortedPlayers(room, false);
   const round = session.round || 1;
   const attempts = participants.filter(player => Boolean(player.attempts?.[round]));
   $("tv-round-label").textContent = `ronda ${round} de 5`;
   $("tv-player-progress").textContent = `${attempts.length} de ${participants.length} respuestas`;
   $("target-value").textContent = formatSeconds(session.targetSeconds, 2);
-  renderCharacterLineup("game-characters", allPlayers);
+  const colors = playerColors(room);
+  renderCharacterLineup("game-characters", participants, colors);
+  $("back-to-games").classList.toggle("hidden", session.phase !== "finished");
   $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
   $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
   if (session.phase === "playing") {
     $("tv-status").innerHTML = `<strong>${attempts.length} de ${participants.length}</strong> jugadores han respondido. espera a que todos suelten el botón.`;
   } else if (session.phase === "results") {
     $("tv-status").textContent = "ronda completada. preparando la siguiente...";
-    renderRoundResults(session.results || [], "round-results");
+    renderRoundResults(session.results || [], "round-results", colors);
   } else if (session.phase === "finished") {
     $("tv-status").textContent = "cronómetro terminado. estos son los puntos acumulados.";
     renderScoreboard(room, "final-score-list");
@@ -812,8 +972,9 @@ function renderGame(room) {
   const ownPlayer = room.players?.[authUser.uid];
   if (!isHost && ownPlayer) {
     $("phone-round-label").textContent = `ronda ${round} de 5`;
-    renderCharacterLineup("phone-character", [{ ...ownPlayer, uid: authUser.uid }], false, allPlayers);
-    const alreadySubmitted = Boolean(ownPlayer.attempts?.[round]) || submittedRound === round;
+    renderCharacterLineup("phone-character", [{ ...ownPlayer, uid: authUser.uid, isHost: false }], colors);
+    const alreadySubmitted = Boolean(ownPlayer.attempts?.[round]) || submittedRound === roundKey(session);
+    if (pressStartedAt !== null && (session.phase !== "playing" || pressedRoundKey !== roundKey(session))) cancelHold();
     const isHolding = pressStartedAt !== null;
     const holdButton = $("hold-button");
     holdButton.disabled = session.phase !== "playing" || alreadySubmitted;
@@ -849,68 +1010,86 @@ function renderGame(room) {
   if (isHost && session.phase === "results") scheduleNextRound(room);
 }
 
-function renderRoundResults(results, containerId) {
-  const container = $(containerId);
-  container.replaceChildren();
-  results.forEach((result, index) => {
-    const row = document.createElement("div");
-    row.className = "result-row";
-    const rank = document.createElement("span");
-    rank.className = "result-rank";
-    rank.textContent = `${result.rank || index + 1}.º`;
+function resultRow(rankText, color, nameText, detailText, pointsText) {
+  const row = document.createElement("div");
+  row.className = "result-row";
+  const rank = document.createElement("span");
+  rank.className = "result-rank";
+  rank.textContent = rankText;
+  const who = document.createElement("div");
+  who.className = "result-who";
+  const text = document.createElement("div");
+  const name = document.createElement("div");
+  name.className = "result-name";
+  name.textContent = nameText;
+  text.append(name);
+  if (detailText) {
     const detail = document.createElement("div");
-    const name = document.createElement("div");
-    name.className = "result-name";
-    name.textContent = result.name;
-    const times = document.createElement("div");
-    times.className = "result-detail";
-    times.textContent = `${formatSeconds(result.elapsedSeconds, 3)} s · diferencia ${formatSeconds(result.difference, 3)} s`;
-    detail.append(name, times);
-    const points = document.createElement("span");
-    points.className = "result-points";
-    points.textContent = `+${result.points} pts`;
-    row.append(rank, detail, points);
-    container.append(row);
-  });
+    detail.className = "result-detail";
+    detail.textContent = detailText;
+    text.append(detail);
+  }
+  if (color) who.append(ballElement(color));
+  who.append(text);
+  const points = document.createElement("span");
+  points.className = "result-points";
+  points.textContent = pointsText;
+  row.append(rank, who, points);
+  return row;
+}
+
+function renderRoundResults(results, containerId, colors) {
+  $(containerId).replaceChildren(...results.map((result, index) => resultRow(
+    `${result.rank || index + 1}.º`,
+    colors[result.uid],
+    result.name,
+    `${formatSeconds(result.elapsedSeconds, 3)} s · diferencia ${formatSeconds(result.difference, 3)} s`,
+    `+${result.points} pts`
+  )));
 }
 
 function renderScoreboard(room, containerId) {
-  const container = $(containerId);
-  container.replaceChildren();
+  const colors = playerColors(room);
   const entries = sortedPlayers(room, false).map(player => ({
     uid: player.uid,
     name: player.name,
     score: Number(room.scores?.[player.uid] || 0)
   })).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
-  entries.forEach((entry, index) => {
-    const row = document.createElement("div");
-    row.className = "result-row";
-    const rank = document.createElement("span");
-    rank.className = "result-rank";
-    rank.textContent = `${index + 1}.º`;
-    const name = document.createElement("div");
-    name.className = "result-name";
-    name.textContent = entry.name;
-    const points = document.createElement("span");
-    points.className = "result-points";
-    points.textContent = `${entry.score} pts`;
-    row.append(rank, name, points);
-    container.append(row);
-  });
+  $(containerId).replaceChildren(...entries.map((entry, index) => resultRow(`${index + 1}.º`, colors[entry.uid], entry.name, "", `${entry.score} pts`)));
+}
+
+// a quién falta esperar: conectados sin respuesta, o desconectados hace poco.
+function pendingPlayers(room, round) {
+  const now = Date.now() + serverOffset;
+  return Object.values(room.players || {}).filter(player => !player.isHost && !player.attempts?.[round]
+    && (player.connected !== false || now - (player.disconnectedAt || now) < RECONNECT_GRACE_MS));
+}
+
+function hasAttempts(room, round) {
+  return Object.values(room.players || {}).some(player => !player.isHost && player.attempts?.[round]);
 }
 
 async function checkRoundCompletion(room) {
   if (!currentRoomCode || room.hostUid !== authUser.uid || room.gameSession?.phase !== "playing") return;
   const round = room.gameSession.round;
-  const participants = Object.entries(room.players || {}).filter(([, player]) => !player.isHost);
-  if (!participants.length || !participants.every(([, player]) => Boolean(player.attempts?.[round]))) return;
+  clearTimeout(graceTimer);
+  const pending = pendingPlayers(room, round);
+  if (pending.length) {
+    if (pending.every(player => player.connected === false)) {
+      const now = Date.now() + serverOffset;
+      const wait = Math.max(...pending.map(player => RECONNECT_GRACE_MS - (now - (player.disconnectedAt || now))));
+      graceTimer = setTimeout(() => currentRoom && checkRoundCompletion(currentRoom), Math.max(250, wait + 250));
+    }
+    return;
+  }
+  if (!hasAttempts(room, round)) return;
   try {
     await runTransaction(roomReference(currentRoomCode), current => {
-      const session = current?.gameSession;
-      if (!current || current.status !== "playing" || session?.phase !== "playing" || session.round !== round) return;
+      if (!current) return current;
+      const session = current.gameSession;
+      if (current.status !== "playing" || session?.phase !== "playing" || session.round !== round) return;
       const currentParticipants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost && player.attempts?.[round]);
-      const totalParticipants = Object.entries(current.players || {}).filter(([, player]) => !player.isHost);
-      if (!totalParticipants.length || currentParticipants.length !== totalParticipants.length) return;
+      if (!currentParticipants.length || pendingPlayers(current, round).length) return;
       const results = currentParticipants.map(([uid, player]) => {
         const elapsedSeconds = Number(player.attempts[round].elapsedSeconds);
         return { uid, name: player.name, elapsedSeconds, difference: Math.abs(elapsedSeconds - session.targetSeconds) };
@@ -946,8 +1125,9 @@ function scheduleNextRound(room) {
     advanceTimer = null;
     try {
       await runTransaction(roomReference(currentRoomCode), current => {
-        const currentSession = current?.gameSession;
-        if (!current || current.status !== "playing" || currentSession?.phase !== "results") return;
+        if (!current) return current;
+        const currentSession = current.gameSession;
+        if (current.status !== "playing" || currentSession?.phase !== "results") return;
         if (currentSession.round >= currentSession.totalRounds) {
           return { ...current, status: "finished", gameSession: { ...currentSession, phase: "finished", finishedAt: Date.now() } };
         }
@@ -977,7 +1157,7 @@ async function submitAttempt(elapsedSeconds) {
   if (currentRoom.status !== "playing" || session?.phase !== "playing" || !round) return;
   const player = currentRoom.players?.[authUser.uid];
   if (!player || player.attempts?.[round]) return;
-  submittedRound = round;
+  submittedRound = roundKey(session);
   $("hold-button").disabled = true;
   $("phone-status").textContent = "registrando tu tiempo...";
   try {
@@ -1001,11 +1181,25 @@ function holdStart(event) {
   if (session?.phase !== "playing" || player?.attempts?.[session.round]) return;
   event.preventDefault();
   pressStartedAt = performance.now();
+  pressedRoundKey = roundKey(session);
   activePointerId = event.pointerId;
   $("hold-button").classList.add("pressed");
   $("hold-button").textContent = "suelta para registrar";
   $("phone-status").textContent = "contando...";
   try { $("hold-button").setPointerCapture(event.pointerId); } catch {}
+}
+
+// si el sistema interrumpe la pulsación (llamada, bloqueo), no cuenta.
+function cancelHold() {
+  pressStartedAt = null;
+  activePointerId = null;
+  $("hold-button").classList.remove("pressed");
+}
+
+function holdCancel() {
+  if (pressStartedAt === null) return;
+  cancelHold();
+  if (currentRoom) renderGame(currentRoom);
 }
 
 function holdEnd(event) {
@@ -1084,28 +1278,40 @@ $("copy-link").addEventListener("click", async () => {
 $("start-chronometer").addEventListener("click", startChronometer);
 $("hold-button").addEventListener("pointerdown", holdStart);
 $("hold-button").addEventListener("pointerup", holdEnd);
-$("hold-button").addEventListener("pointercancel", holdEnd);
+$("hold-button").addEventListener("pointercancel", holdCancel);
+$("back-to-games").addEventListener("click", backToGames);
 $("hold-button").addEventListener("contextmenu", event => event.preventDefault());
 
-$("return-home").addEventListener("click", () => {
-  if (roomUnsubscribe) {
-    roomUnsubscribe();
-    roomUnsubscribe = null;
-  }
-  if (startTimer) clearTimeout(startTimer);
-  if (advanceTimer) clearTimeout(advanceTimer);
-  startTimer = null;
-  advanceTimer = null;
-  currentRoom = null;
-  currentRoomCode = null;
+function goHome() {
+  resetLocalState();
+  saveSession(null);
   window.history.replaceState({}, "", window.location.pathname);
   showScreen("home-screen");
+}
+
+$("leave-button").addEventListener("click", async () => {
+  if (!currentRoomCode || !currentRoom) return;
+  const code = currentRoomCode;
+  const isHost = currentRoom.hostUid === authUser.uid;
+  if (!window.confirm(isHost ? "¿cerrar la sala para todos?" : "¿salir de la sala?")) return;
+  goHome();
+  try {
+    await remove(isHost ? roomReference(code) : playerReference(code));
+  } catch (error) {
+    $("connection-status").textContent = friendlyError(error);
+  }
 });
 
-const initialRoom = new URLSearchParams(window.location.search).get("room");
+$("return-home").addEventListener("click", goHome);
+
+const initialRoom = new URLSearchParams(window.location.search).get("room")?.toUpperCase();
 if (initialRoom) {
-  $("room-code-input").value = initialRoom.toUpperCase();
+  $("room-code-input").value = initialRoom;
   showScreen("player-form-screen");
+}
+const previousRoom = savedSession();
+if (previousRoom && (!initialRoom || initialRoom === previousRoom)) {
+  resumeSession(previousRoom).catch(error => { $("connection-status").textContent = friendlyError(error); });
 }
 </script>
 </body>
