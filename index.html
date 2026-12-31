@@ -200,6 +200,7 @@ body[data-device-mode="tv"] .character-art{width:clamp(90px,8vw,150px);height:cl
 body[data-device-mode="tv"] .character-name{font-size:clamp(15px,1.2vw,22px)}
 body[data-device-mode="tv"] .tv-status{font-size:clamp(16px,1.4vw,25px)}
 body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
+body[data-device-mode="tv"] #leave-button{display:none}
 .brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 #leave-button{margin-left:auto;min-height:32px;padding:0 10px;font-size:11px;letter-spacing:0}
 .notice{margin:0 0 10px;padding:10px 12px;border:1px solid #7a6330;border-radius:8px;background:#2b2415;color:#f0d28a;font-size:13px}
@@ -389,8 +390,6 @@ import { getDatabase, ref, get, set, update, remove, onValue, onDisconnect, runT
 const firebaseConfig = {
   apiKey: "AIzaSyCLkEL9efULMiiMasM5OW0UkT6lBR4ls6E",
   authDomain: "asdasdasd123-7fa6d.firebaseapp.com",
-  // comprueba esta url en la consola de firebase > realtime database.
-  // si la base no está en ee. uu., tiene otro formato.
   databaseURL: "https://asdasdasd123-7fa6d-default-rtdb.firebaseio.com",
   projectId: "asdasdasd123-7fa6d",
   storageBucket: "asdasdasd123-7fa6d.firebasestorage.app",
@@ -404,6 +403,8 @@ const $ = id => document.getElementById(id);
 const palette = ["#ff6b6b", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ff922b", "#f783ac", "#3bc9db", "#a9e34b", "#d0a17a", "#91a7ff", "#e9ecef"];
 const RECONNECT_GRACE_MS = 20000;
 const SESSION_KEY = "juegos-en-sala";
+const TOTAL_ROUNDS = 6;
+const FINISHED_WAIT_MS = 1500;
 const isConfigured = Object.values(firebaseConfig).every(value => typeof value === "string" && value.length > 0 && !value.includes("TU_"));
 
 let database = null;
@@ -535,7 +536,6 @@ function playerReference(code) {
   return ref(database, `rooms/${code}/players/${authUser.uid}`);
 }
 
-// al perder la conexión no se borra nada: solo se marca como desconectado.
 function startPresence(code, isHost) {
   stopPresence();
   const playerRef = playerReference(code);
@@ -548,7 +548,6 @@ function startPresence(code, isHost) {
     try {
       await onDisconnect(playerRef).update({ connected: false, disconnectedAt: serverTimestamp() });
       if (isHost) await onDisconnect(hostRef).update({ hostConnected: false });
-      // si la sala o el jugador ya no existen, no se vuelven a crear.
       await runTransaction(playerRef, current => current && { ...current, connected: true, disconnectedAt: null });
       if (isHost) await runTransaction(hostRef, current => current && { ...current, hostConnected: true });
     } catch (error) {
@@ -609,7 +608,6 @@ async function joinRoom(code, name) {
   if (room.hostUid === authUser.uid) throw new Error("este navegador ya es el host de esa sala. usa otro dispositivo o una ventana privada.");
   const existing = room.players?.[authUser.uid];
   if (existing) {
-    // vuelve a entrar con su color, puntos y respuestas.
     await update(playerReference(normalizedCode), { name, connected: true, disconnectedAt: null });
   } else {
     if (room.status !== "lobby") throw new Error("esta partida ya ha comenzado.");
@@ -618,7 +616,6 @@ async function joinRoom(code, name) {
   await openRoom(normalizedCode);
 }
 
-// recupera la sala después de recargar o de cerrar la pestaña.
 async function resumeSession(code) {
   await ensureConnection();
   const room = (await get(roomReference(code))).val();
@@ -699,7 +696,6 @@ function sortedPlayers(room, includeHost = true) {
     .sort((a, b) => Number(b.isHost) - Number(a.isHost) || (a.joinedAt || 0) - (b.joinedAt || 0) || a.uid.localeCompare(b.uid));
 }
 
-// cada jugador conserva su color; si dos coinciden, el segundo toma uno libre.
 function playerColors(room) {
   const colors = {};
   const used = new Set();
@@ -763,7 +759,6 @@ function shiftColor(hex, amount) {
   return `#${channels.map(channel => channel.toString(16).padStart(2, "0")).join("")}`;
 }
 
-// cara copiada píxel a píxel de la imagen de referencia (11 x 7).
 const FACE = [
   "##.......##",
   "##.......##",
@@ -888,10 +883,8 @@ $("copy-link").addEventListener("click", async () => {
   }, 1800);
 });
 
-$("back-to-games").addEventListener("click", backToVote);
 setInterval(hostTick, 300);
 
-// ---------- utilidades de los juegos ----------
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -900,7 +893,6 @@ function el(tag, className, text) {
   return node;
 }
 
-// generador con semilla: todos los celulares reciben exactamente el mismo desafío.
 function randomFrom(seed) {
   let state = seed >>> 0;
   return () => {
@@ -916,7 +908,6 @@ function hashText(text) {
   return [...text].reduce((hash, char) => (Math.imul(hash, 31) + char.charCodeAt(0)) >>> 0, 7);
 }
 
-// agrupa temporizadores y eventos para apagarlos de una vez al terminar la ronda.
 function createScope() {
   const cleanups = [];
   let alive = true;
@@ -967,7 +958,6 @@ function timerLabel(g, limitMs, onEnd) {
   return label;
 }
 
-// dibujos pixelados para los canvas y las casillas.
 const STAR = ["...#...", "..###..", "#######", ".#####.", "..###..", ".##.##.", ".#...#."];
 const BOMB = ["....#o.", "...#...", ".####..", "######.", "######.", "######.", ".####.."];
 
@@ -1007,8 +997,8 @@ function gameCanvas(width, height) {
 
 function cupsPlan(rng, round) {
   const ballCup = Math.floor(rng() * 3);
-  const count = [6, 9, 12][round - 1] || 12;
-  const duration = [560, 430, 330][round - 1] || 330;
+  const count = [6, 9, 12, 12, 15, 15][round - 1] || 15;
+  const duration = [560, 430, 330, 310, 290, 270][round - 1] || 270;
   const slots = [0, 1, 2];
   const swaps = [];
   for (let i = 0; i < count; i++) {
@@ -1027,14 +1017,12 @@ function applySwap(slots, [first, second]) {
   });
 }
 
-// ---------- los diez juegos ----------
-// cada juego entrega: puntaje (más alto es mejor), texto para mostrar y "out" (sin puntos).
 const GAMES = {
   chronometer: {
     name: "cronómetro",
     summary: "suelta el botón justo a tiempo.",
     how: ["en la tele aparece un tiempo objetivo.", "mantén pulsado el botón y cuenta en tu cabeza.", "suelta cuando creas que pasó ese tiempo. gana el más cercano."],
-    rounds: 5, countdown: 0, limitMs: 60000,
+    rounds: TOTAL_ROUNDS, countdown: 0, limitMs: 60000,
     target: rng => Math.round((2 + rng() * 11) * 100) / 100,
     play(g) {
       const target = this.target(g.rng);
@@ -1061,7 +1049,6 @@ const GAMES = {
         const difference = Math.abs(elapsed - target);
         g.finish({ score: -difference, text: `${decimals(elapsed, 3)} s · diferencia ${decimals(difference, 3)} s` });
       });
-      // si el sistema interrumpe la pulsación (llamada, bloqueo), no cuenta.
       g.on(button, "pointercancel", reset);
       g.stage.append(el("p", "game-hint", "mira el objetivo en la tele."), button);
     },
@@ -1076,7 +1063,7 @@ const GAMES = {
     name: "carrera de bolitas",
     summary: "toca como loco para avanzar.",
     how: ["cuando empiece, toca el botón lo más rápido que puedas.", "cada toque hace avanzar tu bolita en la tele.", "tienes 8 segundos. vale usar los dos pulgares."],
-    rounds: 1, countdown: 3000, limitMs: 8000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 8000,
     play(g) {
       let count = 0;
       const button = el("button", "mash-button", "¡toca!");
@@ -1115,7 +1102,7 @@ const GAMES = {
     name: "semáforo",
     summary: "reacciona apenas se ponga verde.",
     how: ["tu pantalla empieza en rojo.", "apenas se ponga verde, tócala.", "si tocas antes de tiempo, pierdes la ronda."],
-    rounds: 3, countdown: 3000, limitMs: 12000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 12000,
     delay: rng => 2000 + rng() * 4000,
     play(g) {
       const delay = this.delay(g.rng);
@@ -1154,7 +1141,7 @@ const GAMES = {
     name: "caza bolitas",
     summary: "atrapa bolitas, esquiva bombas.",
     how: ["van a aparecer cosas en las casillas.", "toca las bolitas: suman 1 punto.", "no toques las bombas: restan 2."],
-    rounds: 1, countdown: 3000, limitMs: 15000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 15000,
     play(g) {
       const plan = [];
       let cell = 0;
@@ -1202,7 +1189,7 @@ const GAMES = {
     name: "memoria de colores",
     summary: "repite la secuencia sin equivocarte.",
     how: ["mira qué colores se encienden en tu celular.", "después tócalos en el mismo orden.", "cada vez se suma un color. un error y quedas fuera."],
-    rounds: 1, countdown: 3000, limitMs: 45000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 45000,
     play(g) {
       const sequence = Array.from({ length: 60 }, () => Math.floor(g.rng() * 4));
       let level = 0;
@@ -1254,9 +1241,9 @@ const GAMES = {
     name: "tiro al centro",
     summary: "frena la marca justo en el medio.",
     how: ["una marca va y viene por la barra.", "toca el botón para frenarla.", "cuanto más cerca del centro, mejor. cada ronda va más rápido."],
-    rounds: 3, countdown: 3000, limitMs: 10000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 10000,
     play(g) {
-      const speed = [0.7, 1, 1.35][g.round - 1] || 1.35;
+      const speed = [0.7, 1, 1.35, 1.65, 1.95, 2.25][g.round - 1] || 2.25;
       const offset = g.rng() * 2;
       const bar = el("div", "aim-bar");
       const cursor = el("div", "aim-cursor");
@@ -1284,7 +1271,7 @@ const GAMES = {
     name: "lluvia de estrellas",
     summary: "junta estrellas sin tocar bombas.",
     how: ["desliza el dedo para mover tu bolita.", "cada estrella suma 1 punto.", "cada bomba resta 2. tienes 20 segundos."],
-    rounds: 1, countdown: 3000, limitMs: 20000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 20000,
     play(g) {
       const plan = [];
       for (let at = 0; at < 19000; at += 380) {
@@ -1335,9 +1322,8 @@ const GAMES = {
     name: "salta o pierde",
     summary: "esquiva los obstáculos saltando.",
     how: ["toca la pantalla para saltar.", "si chocas un obstáculo, quedas fuera.", "cada vez va más rápido. gana quien aguante más."],
-    rounds: 1, countdown: 3000, limitMs: 30000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 30000,
     play(g) {
-      // distancia recorrida: la velocidad sube de 170 a 350 píxeles por segundo.
       const distance = seconds => 170 * seconds + 3 * seconds * seconds;
       const obstacles = [];
       for (let at = 1.2; at < 30; at += 0.95 + g.rng() * 0.65) {
@@ -1373,7 +1359,6 @@ const GAMES = {
         const now = Math.min(30, g.elapsed() / 1000);
         while (time < now) {
           time += step;
-          // admite el toque un instante antes de aterrizar.
           if (height === 0 && wanted >= 0 && time - wanted < 0.13) {
             velocity = 520;
             wanted = -1;
@@ -1407,7 +1392,7 @@ const GAMES = {
     name: "¿dónde está la bolita?",
     summary: "no pierdas de vista el vaso.",
     how: ["mira la tele: una bolita se esconde en un vaso.", "los vasos se mezclan.", "elige en tu celular dónde quedó. el más rápido gana más."],
-    rounds: 3, countdown: 3000, limitMs: 16000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 16000,
     play(g) {
       const plan = cupsPlan(g.rng, g.round);
       const hint = el("p", "game-hint", "mira la tele...");
@@ -1464,7 +1449,6 @@ const GAMES = {
         cups.forEach((cup, index) => {
           const from = places[slots[index]];
           const to = places[next[index]];
-          // uno pasa por delante y el otro por detrás, para poder seguirlos.
           const depth = from === to ? 0 : Math.sin(Math.PI * progress) * (to > from ? 34 : -34);
           const x = from + (to - from) * eased;
           const lifted = index === plan.ballCup && (g.elapsed() < plan.showMs - 400 || revealed);
@@ -1486,7 +1470,7 @@ const GAMES = {
     name: "el globo",
     summary: "infla todo lo que te animes.",
     how: ["cada toque en «inflar» suma 1 punto.", "el globo revienta en un momento secreto y pierdes todo.", "toca «plantarse» para guardar tus puntos."],
-    rounds: 3, countdown: 3000, limitMs: 15000,
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 15000,
     play(g) {
       const limit = 6 + Math.floor(g.ownRng() * 22);
       let pumps = 0;
@@ -1515,7 +1499,6 @@ const GAMES = {
   }
 };
 
-// ---------- flujo de la partida ----------
 function serverNow() {
   return Date.now() + serverOffset;
 }
@@ -1528,14 +1511,12 @@ function participantsOf(room) {
   return Object.entries(room.players || {}).filter(([, player]) => !player.isHost);
 }
 
-// a quién falta esperar: conectados que no hicieron la acción, o desconectados hace poco.
 function waitingFor(room, done) {
   const now = serverNow();
   return participantsOf(room).filter(([, player]) => !done(player)
     && (player.connected !== false || now - (player.disconnectedAt || now) < RECONNECT_GRACE_MS));
 }
 
-// el host no toca "listo": solo cuentan los jugadores.
 function everyoneReady(room) {
   const active = participantsOf(room).filter(([, player]) => player.connected !== false);
   return active.length > 0 && active.every(([, player]) => player.ready);
@@ -1577,7 +1558,6 @@ function closeRound(room) {
   return { ...room, scores, gameSession: { ...session, phase: "results", results, totals, resultsAt: serverNow() } };
 }
 
-// devuelve el siguiente estado de la sala, o nada si todavía hay que esperar.
 function advance(room) {
   const now = serverNow();
   if (room.status === "lobby") {
@@ -1607,11 +1587,15 @@ function advance(room) {
     return { ...room, status: "intro", players };
   }
   if (room.status === "intro") {
-    // a quien se le bloquea el celular leyendo las reglas también se le espera un momento.
     if (waitingFor(room, player => player.ready).length) return;
     if (!participantsOf(room).some(([, player]) => player.ready)) return;
-    const session = { id: room.winner, startedAt: now, seed: Math.floor(Math.random() * 1e9), totalRounds: GAMES[room.winner].rounds };
+    const session = { id: room.winner, startedAt: now, seed: Math.floor(Math.random() * 1e9), totalRounds: TOTAL_ROUNDS };
     return { ...room, status: "playing", players: cleanPlayers(room.players), gameSession: newRound(session, 1) };
+  }
+  if (room.status === "finished") {
+    const finishedAt = room.finishedAt ?? room.gameSession?.finishedAt ?? now;
+    if (now - finishedAt < FINISHED_WAIT_MS) return;
+    return { ...room, status: "games", games: chooseGames(room.gameSession?.id), winner: null, tie: false, finishedAt: null, gameSession: null, players: cleanPlayers(room.players) };
   }
   if (room.status !== "playing") return;
   const session = room.gameSession;
@@ -1624,7 +1608,9 @@ function advance(room) {
   }
   if (session.phase === "results") {
     if (now - session.resultsAt < 5000) return;
-    if (session.round >= session.totalRounds) return { ...room, status: "finished", gameSession: { ...session, phase: "finished" } };
+    if (session.round >= session.totalRounds) {
+      return { ...room, status: "finished", finishedAt: now, gameSession: { ...session, phase: "finished", finishedAt: now } };
+    }
     const players = Object.fromEntries(Object.entries(room.players || {}).map(([uid, player]) => {
       const { live, ...rest } = player;
       return [uid, rest];
@@ -1643,24 +1629,15 @@ async function hostTransaction(change) {
       return change(current);
     }, { applyLocally: false });
   } catch (error) {
-    // si el propio host escribió a la vez, se reintenta en el siguiente ciclo.
     if (/permission/i.test(error?.message || "")) setError("lobby-error", friendlyError(error));
   } finally {
     hostBusy = false;
   }
 }
 
-// solo el dispositivo del host mueve la partida de un paso al siguiente.
 function hostTick() {
   if (!currentRoom || !authUser || currentRoom.hostUid !== authUser.uid || !isOnline) return;
   if (advance(currentRoom)) hostTransaction(advance);
-}
-
-function backToVote() {
-  hostTransaction(room => {
-    if (room.status !== "finished") return;
-    return { ...room, status: "games", games: chooseGames(room.gameSession.id), winner: null, gameSession: null, players: cleanPlayers(room.players) };
-  });
 }
 
 function handleRoomState(room) {
@@ -1683,7 +1660,6 @@ function handleRoomState(room) {
   hostTick();
 }
 
-// ---------- votación y reglas ----------
 function renderVote(room) {
   const isHost = room.hostUid === authUser.uid;
   const colors = playerColors(room);
@@ -1755,7 +1731,6 @@ function updateReadyButton(button, room) {
   button.classList.toggle("is-ready", Boolean(own.ready));
 }
 
-// ---------- pantalla de juego ----------
 function destroyStages() {
   [phoneStage, tvStage].forEach(stage => stage?.scope.destroy());
   phoneStage = tvStage = null;
@@ -1883,7 +1858,7 @@ function renderPhone(room, game, label) {
     const result = (session.results || []).find(item => item.uid === authUser.uid);
     showPhoneMessage(result ? `+${result.points} puntos` : "sin respuesta", result ? `${result.text} · puesto ${result.rank}.º` : "esta ronda no sumas.");
   } else {
-    showPhoneMessage(`sumaste ${Number(session.totals?.[authUser.uid] || 0)} puntos`, `total de la noche: ${Number(room.scores?.[authUser.uid] || 0)}. mira la tele.`);
+    showPhoneMessage(`sumaste ${Number(session.totals?.[authUser.uid] || 0)} puntos`, `total de la noche: ${Number(room.scores?.[authUser.uid] || 0)}. volviendo a votar...`);
   }
 }
 
@@ -1917,11 +1892,9 @@ function renderTv(room, game, label) {
     }
   }
   updateTvStage(room);
-  // en los resultados solo se mantiene el escenario que revela la respuesta.
   stage.classList.toggle("hidden", session.phase === "results" && session.id !== "cups" && session.id !== "chronometer");
   $("game-characters").classList.toggle("hidden", session.phase !== "playing");
 
-  // bolitas con el nombre arriba y el marcador en vivo debajo.
   const signature = participants.map(player => `${player.uid}:${player.name}:${colors[player.uid]}:${player.connected !== false}`).join();
   const lineup = $("game-characters");
   if (lineup.dataset.key !== signature) {
@@ -1937,7 +1910,7 @@ function renderTv(room, game, label) {
 
   $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
   $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
-  $("back-to-games").classList.toggle("hidden", session.phase !== "finished");
+  $("back-to-games").classList.add("hidden");
   if (session.phase === "playing") {
     $("tv-status").textContent = "";
   } else if (session.phase === "results") {
@@ -1945,7 +1918,7 @@ function renderTv(room, game, label) {
     $("round-results").replaceChildren(...(session.results || []).map(result =>
       resultRow(`${result.rank}.º`, colors[result.uid], result.name, result.text, `+${result.points} pts`)));
   } else {
-    $("tv-status").textContent = `${game.name}: terminado.`;
+    $("tv-status").textContent = `${game.name}: terminado. volviendo a votar...`;
     renderScoreboard(room, "final-score-list");
   }
 }
@@ -1969,7 +1942,6 @@ function podium(room, participants, colors) {
   [1, 0, 2].filter(place => ranking[place]).forEach(place => {
     const player = ranking[place];
     const points = totals[player.uid] || 0;
-    // con empate, ambos comparten puesto y altura.
     const rank = 1 + participants.filter(other => (totals[other.uid] || 0) > points).length;
     const column = el("div", "podium-column");
     column.append(el("div", "character-name", player.name), ballElement(colors[player.uid]),
