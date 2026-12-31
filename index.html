@@ -55,7 +55,7 @@ p{line-height:1.55}
 .player-status{color:#85858e;font-size:11px;white-space:nowrap}
 .player-status.ready{color:#69df9a;font-weight:700}
 .player-identity{display:flex;min-width:0;align-items:center;gap:9px}
-.player-ball{display:block;width:34px;height:34px;flex:0 0 34px;image-rendering:pixelated}
+.player-ball{display:block;width:40px;height:40px;flex:0 0 40px;image-rendering:pixelated}
 .lobby-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
 .lobby-message{margin:0;color:#9999a1;font-size:13px}
 .ready-button{min-width:160px;border-color:#45454e;background:#28282e;color:#f1f1f1}
@@ -145,7 +145,8 @@ body[data-device-mode="mobile"] .player-heading h3{font-size:14px}
 body[data-device-mode="mobile"] .player-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
 body[data-device-mode="mobile"] .player-row{min-height:35px;gap:5px;padding:3px 6px}
 body[data-device-mode="mobile"] .player-identity{gap:5px}
-body[data-device-mode="mobile"] .player-ball{width:25px;height:25px;flex-basis:25px}
+body[data-device-mode="mobile"] .player-ball{width:32px;height:32px;flex-basis:32px}
+body[data-device-mode="mobile"] .player-row{min-height:40px}
 body[data-device-mode="mobile"] .player-name{font-size:10px}
 body[data-device-mode="mobile"] .player-status{font-size:9px}
 body[data-device-mode="mobile"] .lobby-footer{flex:0 0 auto;align-items:center;flex-direction:row;gap:8px;margin-top:8px}
@@ -210,7 +211,7 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
     <p class="muted">crea una sala o únete a una partida existente.</p>
     <div class="choice-grid">
       <button class="choice" id="host-choice"><strong>ser host</strong><span>crear una nueva partida</span></button>
-      <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a una partida</span></button>
+      <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a una partida existente</span></button>
     </div>
     <p id="connection-status" class="status-line">inicializando conexión...</p>
   </section>
@@ -284,6 +285,7 @@ body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
     <h2>la sala se ha cerrado</h2><p class="muted">el host ha salido de la partida.</p><button id="return-home" type="button">volver al inicio</button>
   </section>
 </main>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
@@ -645,39 +647,54 @@ function characterColor(index) {
   return palette[index % palette.length];
 }
 
-function characterSvg(index, color) {
-  const silhouette = [
-    "......1111......",
-    "....11111111....",
-    "...1111111111...",
-    "..111111111111..",
-    ".11111111111111.",
-    ".11111111111111.",
-    ".11111111111111.",
-    ".11111111111111.",
-    ".11111111111111.",
-    ".11111111111111.",
-    "..111111111111..",
-    "...1111111111...",
-    "....11111111....",
-    "......1111......",
-    "................",
-    "................"
-  ];
-  const pixels = [];
-  silhouette.forEach((row, y) => {
-    [...row].forEach((cell, x) => {
-      if (cell === "1") pixels.push(`<rect x="${x}" y="${y}" width="1" height="1"/>`);
-    });
-  });
-  const face = [
-    [4,5],[5,5],[4,6],[5,6],
-    [10,5],[11,5],[10,6],[11,6],
-    [5,10],[10,10],[6,11],[9,11],[7,12],[8,12]
-  ].map(([x,y]) => `<rect x="${x}" y="${y}" width="1" height="1"/>`).join("");
-  const highlight = `<rect x="4" y="3" width="1" height="1" fill="#ffffff" opacity=".34"/><rect x="3" y="4" width="1" height="2" fill="#ffffff" opacity=".2"/>`;
-  return `<svg class="character-art" viewBox="0 0 16 16" role="img" aria-label="bolita pixelada" shape-rendering="crispEdges"><g fill="${color}" stroke="#17171b" stroke-width=".35">${pixels.join("")}</g><g>${highlight}</g><g fill="#101014">${face}</g></svg>`;
+function shiftColor(hex, amount) {
+  const value = hex.replace("#", "");
+  const channels = [0, 2, 4].map(offset => Math.max(0, Math.min(255, parseInt(value.slice(offset, offset + 2), 16) + amount)));
+  return `#${channels.map(channel => channel.toString(16).padStart(2, "0")).join("")}`;
 }
+
+function characterSvg(index, color) {
+  const dark = "#17171d";
+  const base = color;
+  const light = shiftColor(color, 48);
+  const shade = shiftColor(color, -42);
+  const eyePixels = new Set();
+  const mouthPixels = new Set();
+  [[6, 8], [15, 8]].forEach(([startX, startY]) => {
+    for (let y = startY; y < startY + 3; y++) {
+      for (let x = startX; x < startX + 3; x++) eyePixels.add(`${x},${y}`);
+    }
+  });
+  [
+    [7, 13], [8, 13], [7, 14], [8, 14],
+    [8, 14], [9, 14], [8, 15], [9, 15],
+    [10, 15], [11, 15], [10, 16], [11, 16],
+    [12, 16], [13, 16], [12, 15], [13, 15],
+    [14, 14], [15, 14], [14, 13], [15, 13],
+    [16, 13], [17, 13]
+  ].forEach(([x, y]) => mouthPixels.add(`${x},${y}`));
+  const highlightPixels = new Set([
+    "8,4", "9,4", "7,5", "8,5", "9,5", "6,6", "7,6"
+  ]);
+  const shadePixels = new Set([
+    "17,16", "18,16", "16,17", "17,17", "15,18", "16,18"
+  ]);
+  const pixels = [];
+  for (let y = 0; y < 24; y++) {
+    for (let x = 0; x < 24; x++) {
+      const distance = Math.hypot(x + 0.5 - 12, y + 0.5 - 12);
+      if (distance > 11.3) continue;
+      const key = `${x},${y}`;
+      let fill = distance > 10.1 ? dark : base;
+      if (distance <= 10.1 && highlightPixels.has(key)) fill = light;
+      if (distance <= 10.1 && shadePixels.has(key)) fill = shade;
+      if (eyePixels.has(key) || mouthPixels.has(key)) fill = "#111116";
+      pixels.push(`<rect x="${x}" y="${y}" width="1" height="1" fill="${fill}"/>`);
+    }
+  }
+  return `<svg class="character-art" viewBox="0 0 24 24" role="img" aria-label="personaje pixelado" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><g>${pixels.join("")}</g></svg>`;
+}
+
 function renderCharacterLineup(containerId, players, small = false, colorPlayers = players) {
   const container = $(containerId);
   container.replaceChildren();
@@ -978,7 +995,7 @@ async function submitAttempt(elapsedSeconds) {
 }
 
 function holdStart(event) {
-  if ($( "hold-button").disabled || !currentRoom || currentRoom.hostUid === authUser.uid) return;
+  if ($("hold-button").disabled || !currentRoom || currentRoom.hostUid === authUser.uid) return;
   const session = currentRoom.gameSession;
   const player = currentRoom.players?.[authUser.uid];
   if (session?.phase !== "playing" || player?.attempts?.[session.round]) return;
@@ -1011,9 +1028,13 @@ $("host-form").addEventListener("submit", async event => {
   if (!name) return;
   button.disabled = true;
   setError("host-error", "");
-  try { await createRoom(name); }
-  catch (error) { setError("host-error", friendlyError(error)); }
-  finally { button.disabled = false; }
+  try {
+    await createRoom(name);
+  } catch (error) {
+    setError("host-error", friendlyError(error));
+  } finally {
+    button.disabled = false;
+  }
 });
 
 $("player-form").addEventListener("submit", async event => {
@@ -1024,9 +1045,13 @@ $("player-form").addEventListener("submit", async event => {
   if (!name || !code) return;
   button.disabled = true;
   setError("player-error", "");
-  try { await joinRoom(code, name); }
-  catch (error) { setError("player-error", friendlyError(error)); }
-  finally { button.disabled = false; }
+  try {
+    await joinRoom(code, name);
+  } catch (error) {
+    setError("player-error", friendlyError(error));
+  } finally {
+    button.disabled = false;
+  }
 });
 
 $("ready-button").addEventListener("click", async () => {
@@ -1051,7 +1076,9 @@ $("copy-link").addEventListener("click", async () => {
   } catch {
     $("copy-link").textContent = "no se pudo copiar";
   }
-  setTimeout(() => { $("copy-link").textContent = "copiar enlace"; }, 1800);
+  setTimeout(() => {
+    $("copy-link").textContent = "copiar enlace";
+  }, 1800);
 });
 
 $("start-chronometer").addEventListener("click", startChronometer);
@@ -1061,7 +1088,10 @@ $("hold-button").addEventListener("pointercancel", holdEnd);
 $("hold-button").addEventListener("contextmenu", event => event.preventDefault());
 
 $("return-home").addEventListener("click", () => {
-  if (roomUnsubscribe) { roomUnsubscribe(); roomUnsubscribe = null; }
+  if (roomUnsubscribe) {
+    roomUnsubscribe();
+    roomUnsubscribe = null;
+  }
   if (startTimer) clearTimeout(startTimer);
   if (advanceTimer) clearTimeout(advanceTimer);
   startTimer = null;
