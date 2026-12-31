@@ -733,13 +733,14 @@ function renderLobby(room) {
     identity.append(avatar, name);
     const status = document.createElement("span");
     status.className = `player-status${player.ready && !offline ? " ready" : ""}`;
-    status.textContent = offline ? "desconectado" : player.ready ? "listo" : "esperando";
+    status.textContent = offline ? "desconectado" : player.isHost ? "" : player.ready ? "listo" : "esperando";
     row.append(identity, status);
     list.append(row);
   });
   $("player-count").textContent = `${players.length} ${players.length === 1 ? "jugador" : "jugadores"}`;
-  const active = players.filter(player => player.connected !== false);
+  const active = players.filter(player => !player.isHost && player.connected !== false);
   $("lobby-message").textContent = `${active.filter(player => player.ready).length} de ${active.length} jugadores listos.`;
+  $("ready-button").classList.toggle("hidden", room.hostUid === authUser.uid);
   const ownPlayer = room.players?.[authUser.uid];
   if (ownPlayer) {
     const readyButton = $("ready-button");
@@ -1526,9 +1527,10 @@ function waitingFor(room, done) {
     && (player.connected !== false || now - (player.disconnectedAt || now) < RECONNECT_GRACE_MS));
 }
 
+// el host no toca "listo": solo cuentan los jugadores.
 function everyoneReady(room) {
-  const active = Object.values(room.players || {}).filter(player => player.connected !== false);
-  return active.some(player => !player.isHost) && active.every(player => player.ready);
+  const active = participantsOf(room).filter(([, player]) => player.connected !== false);
+  return active.length > 0 && active.every(([, player]) => player.ready);
 }
 
 function cleanPlayers(players) {
@@ -1598,8 +1600,7 @@ function advance(room) {
   }
   if (room.status === "intro") {
     // a quien se le bloquea el celular leyendo las reglas también se le espera un momento.
-    const host = Object.values(room.players || {}).find(player => player.isHost);
-    if (!host?.ready || waitingFor(room, player => player.ready).length) return;
+    if (waitingFor(room, player => player.ready).length) return;
     if (!participantsOf(room).some(([, player]) => player.ready)) return;
     const session = { id: room.winner, startedAt: now, seed: Math.floor(Math.random() * 1e9), totalRounds: GAMES[room.winner].rounds };
     return { ...room, status: "playing", players: cleanPlayers(room.players), gameSession: newRound(session, 1) };
@@ -1732,10 +1733,11 @@ function renderIntro(room) {
     const offline = player.connected === false;
     const card = el("div", `character-card${offline ? " offline" : ""}`);
     card.append(el("div", "character-name", player.isHost ? `${player.name} (host)` : player.name), ballElement(colors[player.uid]),
-      el("div", `player-status${player.ready ? " ready" : ""}`, offline ? "desconectado" : player.ready ? "listo" : "esperando"));
+      el("div", `player-status${player.ready ? " ready" : ""}`, offline ? "desconectado" : player.isHost ? "" : player.ready ? "listo" : "esperando"));
     return card;
   }));
   updateReadyButton($("intro-ready"), room);
+  $("intro-ready").classList.toggle("hidden", room.hostUid === authUser.uid);
 }
 
 function updateReadyButton(button, room) {
