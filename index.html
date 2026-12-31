@@ -17,7 +17,7 @@ button:focus-visible{outline:2px solid #9aa7ff;outline-offset:3px}
 input{width:100%;min-height:48px;padding:0 14px;border:1px solid #36363d;border-radius:9px;outline:none;background:#202024;color:#fff}
 input:focus{border-color:#aaa}
 .app{width:min(100% - 32px,1120px);margin:auto;padding:38px 0}
-.brand{margin-bottom:35px;color:#85858e;font-size:12px;letter-spacing:3px}
+.brand{margin-bottom:20px;min-height:32px;display:flex;align-items:center;justify-content:flex-end}
 .screen{display:block}
 .hidden{display:none!important}
 .panel{padding:32px;border:1px solid #2c2c32;border-radius:16px;background:#19191d}
@@ -44,7 +44,7 @@ p{line-height:1.55}
 .room-code{display:inline-block;margin-top:9px;padding:8px 13px;border:1px solid #393940;border-radius:7px;background:#232327;color:#fff;font-size:13px;letter-spacing:2px}
 .lobby-grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px}
 .subpanel{min-width:0;padding:22px;border:1px solid #303036;border-radius:12px;background:#202024}
-.qr-area{display:flex;flex-direction:column;align-items:center;gap:13px;text-align:center}
+.qr-area{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;text-align:center}
 #qr-container{display:grid;width:224px;min-height:224px;padding:10px;place-items:center;border-radius:9px;background:#fff}
 #qr-container img,#qr-container canvas{display:block;max-width:100%;height:auto}
 .player-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
@@ -60,8 +60,6 @@ p{line-height:1.55}
 .lobby-message{margin:0;color:#9999a1;font-size:13px}
 .ready-button{min-width:160px;border-color:#45454e;background:#28282e;color:#f1f1f1}
 .ready-button.is-ready{border-color:#36c979;background:#18834b;color:#fff;box-shadow:0 0 0 2px #18834b33}
-#start-chronometer{border-color:#557fe0;background:#355fc4;color:#fff}
-#start-chronometer:hover{background:#4774dc}
 .starting-panel{min-height:330px;display:grid;place-items:center;text-align:center}
 .starting-copy{animation:startingPulse .7s ease-in-out infinite alternate}
 .starting-copy h1{font-size:clamp(32px,6vw,58px);letter-spacing:-1.8px}
@@ -69,33 +67,20 @@ p{line-height:1.55}
 @keyframes startingPulse{from{opacity:.62;transform:scale(.99)}to{opacity:1;transform:scale(1.01)}}
 .games-intro{display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
 .games-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
-.game-card{display:flex;min-height:160px;flex-direction:column;justify-content:space-between;padding:22px;border:1px solid #36363c;border-radius:11px;background:#222226}
-.game-number{color:#81818a;font-size:11px}
-.game-card h3{font-size:clamp(22px,3vw,27px);letter-spacing:-.6px}
-.game-card p{margin:10px 0 0;color:#9999a1;font-size:13px}
-.game-state{display:inline-flex;align-self:flex-start;margin-top:14px;padding:5px 9px;border:1px solid #3c3c43;border-radius:6px;color:#bdbdc4;font-size:11px}
-.game-state.available{border-color:#64646c;color:#fff}
 .selection-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:22px}
 .selection-footer p{margin:0;color:#92929b;font-size:13px}
 .character-lineup{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:18px;margin:24px 0 10px}
 .character-card{display:flex;width:112px;flex-direction:column;align-items:center;gap:6px;text-align:center}
 .character-name{max-width:112px;overflow-wrap:anywhere;color:#f1f1f1;font-size:13px;font-weight:650;line-height:1.25}
-.character-role{color:#8f8f99;font-size:10px}
 .character-art{display:block;width:82px;height:82px;overflow:visible;image-rendering:pixelated;shape-rendering:crispEdges}
-.character-card.small{width:76px;gap:4px}
-.character-card.small .character-art{width:58px;height:58px}
-.character-card.small .character-name{max-width:76px;font-size:11px}
 .closed-panel{max-width:520px;margin:auto;text-align:center}
 .game-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
 .game-topline{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#92929b;font-size:13px}
-.game-heading{text-align:center;margin:16px 0 10px}
-.game-heading h1{font-size:clamp(34px,6vw,58px);letter-spacing:-1.8px}
 .target-box{width:min(100%,540px);margin:22px auto;padding:28px 20px;border:1px solid #494950;border-radius:16px;background:#222226;text-align:center}
 .target-label{color:#a4a4ad;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}
 .target-value{margin-top:8px;font-size:clamp(48px,9vw,82px);font-weight:750;line-height:1;letter-spacing:-3px;font-variant-numeric:tabular-nums}
 .target-unit{margin-top:7px;color:#aaaab2;font-size:16px}
 .tv-status{text-align:center;color:#b1b1b9;font-size:14px}
-.tv-status strong{color:#fff}
 .results-panel{margin-top:24px;padding:20px;border:1px solid #33333a;border-radius:12px;background:#202024}
 .results-panel h3{margin-bottom:14px}
 .result-list,.score-list{display:grid;gap:9px}
@@ -106,18 +91,16 @@ p{line-height:1.55}
 .result-points{font-size:14px;font-weight:700;white-space:nowrap}
 .phone-game{max-width:520px;margin:0 auto;text-align:center}
 .phone-game .character-lineup{margin:10px 0 20px}
-.phone-instruction{margin:20px 0;color:#b2b2ba;font-size:14px}
 .hold-button{width:min(100%,360px);min-height:150px;margin:12px auto;border:1px solid #6a6a73;border-radius:20px;background:#e9e9eb;color:#111;font-size:25px;font-weight:750;touch-action:none;user-select:none;-webkit-user-select:none}
 .hold-button:active,.hold-button.pressed{background:#18834b;border-color:#39cc7c;color:#fff;transform:scale(.99)}
 .hold-button:disabled{opacity:.45}
 .phone-status{min-height:44px;margin:18px 0;color:#bdbdc5;font-size:14px}
-.phone-small{color:#85858e;font-size:12px}
 .final-score{margin-top:24px}
-@media(min-width:1100px){.app{padding-top:55px}.panel{padding:40px}.brand{font-size:14px}.lobby-grid{grid-template-columns:360px minmax(0,1fr)}.player-row{min-height:62px}.player-name{font-size:16px}}
-@media(max-width:700px){.app{width:min(100% - 22px,520px);padding:24px 0}.panel{padding:21px}.choice-grid,.lobby-grid,.games-grid{grid-template-columns:1fr}.choice{min-height:100px}.player-list{grid-template-columns:1fr}.lobby-footer{align-items:stretch;flex-direction:column}.ready-button{width:100%}#qr-container{width:210px;min-height:210px}.games-intro,.selection-footer{align-items:stretch;flex-direction:column}.selection-footer button{width:100%}.character-lineup{gap:12px}.character-card{width:88px}.character-name{max-width:88px}.game-card{min-height:140px}.target-box{padding:24px 14px}.result-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.hold-button{min-height:140px}}
+@media(min-width:1100px){.app{padding-top:44px}.panel{padding:40px}.lobby-grid{grid-template-columns:360px minmax(0,1fr)}.player-row{min-height:62px}.player-name{font-size:16px}}
+@media(max-width:700px){.app{width:min(100% - 22px,520px);padding:20px 0}.panel{padding:21px}.choice-grid,.lobby-grid,.games-grid{grid-template-columns:1fr}.choice{min-height:100px}.player-list{grid-template-columns:1fr}.lobby-footer{align-items:stretch;flex-direction:column}.ready-button{width:100%}#qr-container{width:210px;min-height:210px}.games-intro,.selection-footer{align-items:stretch;flex-direction:column}.character-lineup{gap:12px}.character-card{width:88px}.character-name{max-width:88px}.target-box{padding:24px 14px}.result-row{grid-template-columns:34px minmax(0,1fr) auto;gap:8px}.hold-button{min-height:140px}}
 body[data-device-mode="mobile"]{width:100%;min-height:100vh;min-height:100dvh;overflow-x:hidden;overflow-y:auto}
 body[data-device-mode="mobile"] .app{display:flex;width:100%;min-height:100vh;min-height:100dvh;flex-direction:column;margin:0;padding:max(env(safe-area-inset-top),7px) 9px max(env(safe-area-inset-bottom),7px)}
-body[data-device-mode="mobile"] .brand{flex:0 0 auto;margin:0 0 7px 3px;font-size:9px;letter-spacing:1.8px}
+body[data-device-mode="mobile"] .brand{flex:0 0 auto;margin:0 0 7px;min-height:28px}
 body[data-device-mode="mobile"] .panel{display:flex;flex:1 0 auto;flex-direction:column;padding:clamp(10px,2.3dvh,16px);border-radius:12px}
 body[data-device-mode="mobile"] h1{font-size:clamp(25px,7vw,34px);letter-spacing:-1.2px}
 body[data-device-mode="mobile"] h2{font-size:20px}
@@ -134,19 +117,17 @@ body[data-device-mode="mobile"] input{min-height:42px;font-size:14px}
 body[data-device-mode="mobile"] .actions{gap:8px}
 body[data-device-mode="mobile"] .actions button{min-height:42px;padding:0 12px;font-size:12px}
 body[data-device-mode="mobile"] .lobby-header{margin-bottom:8px}
-body[data-device-mode="mobile"] .lobby-header .muted{margin-bottom:4px}
 body[data-device-mode="mobile"] .lobby-grid{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;flex:1 0 auto;gap:7px}
 body[data-device-mode="mobile"] .qr-area{display:flex;flex-direction:row;align-items:center;justify-content:flex-end;gap:6px;padding:0;border:0;background:transparent;text-align:right}
-body[data-device-mode="mobile"] .qr-area h3,body[data-device-mode="mobile"] #qr-container,body[data-device-mode="mobile"] .qr-area .muted{display:none}
+body[data-device-mode="mobile"] #qr-container{display:none}
 body[data-device-mode="mobile"] #copy-link{min-height:34px;padding:0 10px;font-size:10px}
 body[data-device-mode="mobile"] .subpanel{padding:10px}
 body[data-device-mode="mobile"] .player-heading{margin-bottom:7px}
 body[data-device-mode="mobile"] .player-heading h3{font-size:14px}
 body[data-device-mode="mobile"] .player-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
-body[data-device-mode="mobile"] .player-row{min-height:35px;gap:5px;padding:3px 6px}
+body[data-device-mode="mobile"] .player-row{min-height:40px;gap:5px;padding:3px 6px}
 body[data-device-mode="mobile"] .player-identity{gap:5px}
 body[data-device-mode="mobile"] .player-ball{width:32px;height:32px;flex-basis:32px}
-body[data-device-mode="mobile"] .player-row{min-height:40px}
 body[data-device-mode="mobile"] .player-name{font-size:10px}
 body[data-device-mode="mobile"] .player-status{font-size:9px}
 body[data-device-mode="mobile"] .lobby-footer{flex:0 0 auto;align-items:center;flex-direction:row;gap:8px;margin-top:8px}
@@ -157,23 +138,14 @@ body[data-device-mode="mobile"] .starting-panel{justify-content:center}
 body[data-device-mode="mobile"] .starting-copy h1{font-size:clamp(25px,7vw,36px)}
 body[data-device-mode="mobile"] .games-intro{display:block}
 body[data-device-mode="mobile"] .games-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:8px;flex:1 0 auto}
-body[data-device-mode="mobile"] .game-card{min-height:0;padding:10px;gap:5px}
-body[data-device-mode="mobile"] .game-number{font-size:9px}
-body[data-device-mode="mobile"] .game-card h3{font-size:clamp(15px,4vw,19px);line-height:1.1}
-body[data-device-mode="mobile"] .game-card p{margin:4px 0 0;font-size:10px;line-height:1.25}
-body[data-device-mode="mobile"] .game-state{margin-top:5px;padding:3px 6px;font-size:9px}
 body[data-device-mode="mobile"] .character-lineup{gap:7px;margin:7px 0}
 body[data-device-mode="mobile"] .character-card{width:56px;gap:2px}
 body[data-device-mode="mobile"] .character-name{max-width:56px;font-size:9px;line-height:1.1}
 body[data-device-mode="mobile"] .character-art{width:42px;height:42px}
-body[data-device-mode="mobile"] .character-role{font-size:8px}
 body[data-device-mode="mobile"] .selection-footer{flex:0 0 auto;align-items:stretch;gap:7px;margin-top:8px}
 body[data-device-mode="mobile"] .selection-footer p{font-size:10px;line-height:1.25}
-body[data-device-mode="mobile"] .selection-footer button{min-height:42px;font-size:12px}
 body[data-device-mode="mobile"] .game-layout{min-height:0;gap:7px}
 body[data-device-mode="mobile"] .game-topline{font-size:10px}
-body[data-device-mode="mobile"] .game-heading{margin:5px 0}
-body[data-device-mode="mobile"] .game-heading h1{font-size:30px}
 body[data-device-mode="mobile"] .target-box{width:100%;margin:8px auto;padding:14px}
 body[data-device-mode="mobile"] .target-label{font-size:10px}
 body[data-device-mode="mobile"] .target-value{font-size:clamp(43px,12vw,60px)}
@@ -183,32 +155,25 @@ body[data-device-mode="mobile"] .result-row{padding:7px;gap:6px}
 body[data-device-mode="mobile"] .phone-game{display:flex;flex:1 0 auto;flex-direction:column;justify-content:space-between}
 body[data-device-mode="mobile"] .phone-game .character-lineup{margin:5px 0}
 body[data-device-mode="mobile"] .phone-game .character-art{width:58px;height:58px}
-body[data-device-mode="mobile"] .phone-instruction{margin:6px 0;font-size:12px;line-height:1.35}
 body[data-device-mode="mobile"] .hold-button{width:100%;min-height:clamp(92px,19dvh,132px);margin:6px 0;border-radius:15px;font-size:21px}
 body[data-device-mode="mobile"] .phone-status{min-height:28px;margin:5px 0;font-size:11px}
-body[data-device-mode="mobile"] .phone-small{font-size:10px}
 body[data-device-mode="mobile"] .closed-panel{justify-content:center;text-align:center}
 body[data-device-mode="tv"] .app{width:min(96vw,1800px);padding:2.5vh 0}
-body[data-device-mode="tv"] .brand{margin-bottom:2vh;font-size:clamp(13px,1.1vw,20px)}
+body[data-device-mode="tv"] .brand{display:none}
 body[data-device-mode="tv"] .panel{padding:clamp(28px,3vw,64px);border-radius:22px}
 body[data-device-mode="tv"] h1{font-size:clamp(48px,5vw,90px)}
 body[data-device-mode="tv"] h2{font-size:clamp(30px,2.5vw,44px)}
-body[data-device-mode="tv"] .game-heading h1{font-size:clamp(60px,6vw,110px)}
 body[data-device-mode="tv"] .target-value{font-size:clamp(100px,13vw,220px)}
 body[data-device-mode="tv"] .target-box{width:min(70vw,1000px);padding:4vh 3vw}
 body[data-device-mode="tv"] .character-art{width:clamp(90px,8vw,150px);height:clamp(90px,8vw,150px)}
 body[data-device-mode="tv"] .character-name{font-size:clamp(15px,1.2vw,22px)}
 body[data-device-mode="tv"] .tv-status{font-size:clamp(16px,1.4vw,25px)}
-body[data-device-mode="tv"] .game-card h3{font-size:clamp(28px,2.4vw,44px)}
-body[data-device-mode="tv"] #leave-button{display:none}
-.brand{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-#leave-button{margin-left:auto;min-height:32px;padding:0 10px;font-size:11px;letter-spacing:0}
+#leave-button{min-height:32px;padding:0 10px;font-size:11px}
 .notice{margin:0 0 10px;padding:10px 12px;border:1px solid #7a6330;border-radius:8px;background:#2b2415;color:#f0d28a;font-size:13px}
 .character-card.offline,.player-row.offline{opacity:.4}
 .result-who{display:flex;min-width:0;align-items:center;gap:10px}
 .result-who .character-art,body .result-who .character-art,body[data-device-mode] .result-who .character-art{width:34px;height:34px;flex:0 0 34px}
 .player-ball .character-art,body[data-device-mode] .player-ball .character-art{width:100%;height:100%}
-#back-to-games{display:block;margin:16px auto 0}
 .hold-button{-webkit-touch-callout:none}
 .vote-card{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:8px;min-height:150px;padding:18px;border:2px solid #36363c;background:#222226;color:#f1f1f1;text-align:left}
 .vote-card:hover{background:#2a2a30}
@@ -292,45 +257,34 @@ body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1v
 </head>
 <body>
 <main class="app">
-  <div class="brand">juegos en sala <span id="mode-label">· detectando dispositivo</span><button id="leave-button" class="secondary hidden" type="button">salir</button></div>
+  <div class="brand"><button id="leave-button" class="secondary hidden" type="button">salir</button></div>
   <p id="notice" class="notice hidden" aria-live="polite"></p>
 
   <section id="home-screen" class="screen panel">
     <h1>¿cómo quieres jugar?</h1>
-    <p class="muted">crea una sala o únete a una partida existente.</p>
     <div class="choice-grid">
-      <button class="choice" id="host-choice"><strong>ser host</strong><span>crear una nueva partida</span></button>
-      <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a una partida existente</span></button>
+      <button class="choice" id="host-choice"><strong>ser host</strong><span>crear sala</span></button>
+      <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a sala</span></button>
     </div>
     <button id="resume-button" class="secondary hidden" type="button" style="width:100%;margin-top:14px"></button>
-    <p id="connection-status" class="status-line">inicializando conexión...</p>
-  </section>
-
-  <section id="host-form-screen" class="screen panel form-panel hidden">
-    <h2>crear una partida</h2>
-    <p class="muted">elige el nombre que verán los demás.</p>
-    <form id="host-form">
-      <div class="field"><label for="host-name">tu nombre</label><input id="host-name" maxlength="20" placeholder="escribe tu nombre" required></div>
-      <div class="actions"><button class="secondary" type="button" data-home>volver</button><button type="submit">crear sala</button></div>
-      <p id="host-error" class="error" aria-live="polite"></p>
-    </form>
+    <p id="home-error" class="error" aria-live="polite"></p>
+    <p id="connection-status" class="status-line">conectando...</p>
   </section>
 
   <section id="player-form-screen" class="screen panel form-panel hidden">
-    <h2>unirse a una partida</h2>
-    <p class="muted">introduce el código de la sala y tu nombre.</p>
+    <h2>unirse a sala</h2>
     <form id="player-form">
       <div class="field"><label for="room-code-input">código de sala</label><input id="room-code-input" maxlength="6" placeholder="ej. a8k2p4" required></div>
       <div class="field"><label for="player-name">tu nombre</label><input id="player-name" maxlength="20" placeholder="escribe tu nombre" required></div>
-      <div class="actions"><button class="secondary" type="button" data-home>volver</button><button type="submit">entrar a la sala</button></div>
+      <div class="actions"><button class="secondary" type="button" data-home>volver</button><button type="submit">entrar</button></div>
       <p id="player-error" class="error" aria-live="polite"></p>
     </form>
   </section>
 
   <section id="lobby-screen" class="screen panel hidden">
-    <div class="lobby-header"><div><h2>esperando jugadores</h2><p class="muted">escanea el qr o comparte el código para invitar.</p><span id="room-code-label" class="room-code"></span></div></div>
+    <div class="lobby-header"><div><span id="room-code-label" class="room-code"></span></div></div>
     <div class="lobby-grid">
-      <div class="subpanel qr-area"><h3>qr de la sala</h3><div id="qr-container"></div><p class="muted">escanea para entrar a esta partida.</p><button class="secondary" id="copy-link" type="button">copiar enlace</button></div>
+      <div class="subpanel qr-area"><div id="qr-container"></div><button class="secondary" id="copy-link" type="button">copiar enlace</button></div>
       <div class="subpanel"><div class="player-heading"><h3>jugadores</h3><span id="player-count" class="player-count">0 jugadores</span></div><div id="player-list" class="player-list"></div></div>
     </div>
     <div class="lobby-footer"><p id="lobby-message" class="lobby-message">esperando jugadores...</p><button id="ready-button" class="ready-button" type="button">listo</button></div>
@@ -338,11 +292,11 @@ body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1v
   </section>
 
   <section id="starting-screen" class="screen panel starting-panel hidden">
-    <div class="starting-copy"><h1>empezando partida...</h1><p>preparando los juegos</p></div>
+    <div class="starting-copy"><h1>empezando...</h1></div>
   </section>
 
   <section id="games-screen" class="screen panel hidden">
-    <div class="games-intro"><div><h2>vota el próximo juego</h2><p class="muted">si hay empate, se sortea entre los más votados.</p></div></div>
+    <div class="games-intro"><div><h2>vota el próximo juego</h2></div></div>
     <div id="games-grid" class="games-grid"></div>
     <div class="selection-footer"><p id="selection-message"></p></div>
     <p id="games-error" class="error" aria-live="polite"></p>
@@ -365,7 +319,6 @@ body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1v
       <div id="game-characters" class="character-lineup"></div>
       <div id="round-results-panel" class="results-panel hidden"><h3>resultado de la ronda</h3><div id="round-results" class="result-list"></div></div>
       <div id="final-score-panel" class="results-panel final-score hidden"><h3>puntuación acumulada</h3><div id="final-score-list" class="score-list"></div></div>
-      <button id="back-to-games" type="button" class="hidden">votar otro juego</button>
     </div>
 
     <div id="game-phone-view" class="phone-game hidden">
@@ -377,7 +330,7 @@ body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1v
   </section>
 
   <section id="closed-screen" class="screen panel closed-panel hidden">
-    <h2>la sala se ha cerrado</h2><p class="muted">el host ha cerrado la partida.</p><button id="return-home" type="button">volver al inicio</button>
+    <h2>la sala se ha cerrado</h2><button id="return-home" type="button">volver al inicio</button>
   </section>
 </main>
 
@@ -398,7 +351,7 @@ const firebaseConfig = {
   measurementId: "G-W0NDKZVEWN"
 };
 
-const screenIds = ["home-screen", "host-form-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "intro-screen", "game-screen", "closed-screen"];
+const screenIds = ["home-screen", "player-form-screen", "lobby-screen", "starting-screen", "games-screen", "intro-screen", "game-screen", "closed-screen"];
 const $ = id => document.getElementById(id);
 const palette = ["#ff6b6b", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ff922b", "#f783ac", "#3bc9db", "#a9e34b", "#d0a17a", "#91a7ff", "#e9ecef"];
 const RECONNECT_GRACE_MS = 20000;
@@ -441,10 +394,7 @@ function detectDeviceMode() {
 }
 
 function applyDeviceMode() {
-  const mode = detectDeviceMode();
-  document.body.dataset.deviceMode = mode;
-  const labels = { mobile: "modo celular", tv: "modo tv", pc: "modo pc" };
-  $("mode-label").textContent = `· ${labels[mode]}`;
+  document.body.dataset.deviceMode = detectDeviceMode();
 }
 
 applyDeviceMode();
@@ -538,18 +488,21 @@ function playerReference(code) {
 
 function startPresence(code, isHost) {
   stopPresence();
-  const playerRef = playerReference(code);
   const hostRef = roomReference(code);
-  presenceRefs = isHost ? [playerRef, hostRef] : [playerRef];
+  const playerRef = playerReference(code);
+  presenceRefs = isHost ? [hostRef] : [playerRef];
   presenceUnsubscribe = onValue(ref(database, ".info/connected"), async snapshot => {
     isOnline = snapshot.val() === true;
     updateNotice();
     if (!isOnline) return;
     try {
-      await onDisconnect(playerRef).update({ connected: false, disconnectedAt: serverTimestamp() });
-      if (isHost) await onDisconnect(hostRef).update({ hostConnected: false });
-      await runTransaction(playerRef, current => current && { ...current, connected: true, disconnectedAt: null });
-      if (isHost) await runTransaction(hostRef, current => current && { ...current, hostConnected: true });
+      if (isHost) {
+        await onDisconnect(hostRef).update({ hostConnected: false });
+        await runTransaction(hostRef, current => current && { ...current, hostConnected: true });
+      } else {
+        await onDisconnect(playerRef).update({ connected: false, disconnectedAt: serverTimestamp() });
+        await runTransaction(playerRef, current => current && { ...current, connected: true, disconnectedAt: null });
+      }
     } catch (error) {
       setError("lobby-error", friendlyError(error));
     }
@@ -567,7 +520,7 @@ function stopPresence() {
 function updateNotice() {
   let message = "";
   if (currentRoomCode && !isOnline) message = "sin conexión. reconectando...";
-  else if (currentRoom && currentRoom.hostConnected === false && currentRoom.hostUid !== authUser?.uid) message = "el host se desconectó. esperando a que vuelva...";
+  else if (currentRoom && currentRoom.hostConnected === false && currentRoom.hostUid !== authUser?.uid) message = "el host se desconectó. esperando...";
   $("notice").textContent = message;
   $("notice").classList.toggle("hidden", !message);
 }
@@ -578,7 +531,7 @@ function freeColor(players) {
   return index === -1 ? Object.keys(players || {}).length % palette.length : index;
 }
 
-async function createRoom(name) {
+async function createRoom() {
   await ensureConnection();
   let code = "";
   let roomCreated = false;
@@ -594,7 +547,6 @@ async function createRoom(name) {
     }
   }
   if (!roomCreated) throw new Error("no se pudo generar un código. inténtalo otra vez.");
-  await set(playerReference(code), { name, isHost: true, ready: false, connected: true, color: 0, joinedAt: Date.now() });
   await openRoom(code);
 }
 
@@ -605,7 +557,7 @@ async function joinRoom(code, name) {
   const snapshot = await get(roomReference(normalizedCode));
   const room = snapshot.val();
   if (!room?.hostUid) throw new Error("no existe una sala con ese código.");
-  if (room.hostUid === authUser.uid) throw new Error("este navegador ya es el host de esa sala. usa otro dispositivo o una ventana privada.");
+  if (room.hostUid === authUser.uid) throw new Error("este navegador ya es el host de esa sala.");
   const existing = room.players?.[authUser.uid];
   if (existing) {
     await update(playerReference(normalizedCode), { name, connected: true, disconnectedAt: null });
@@ -619,12 +571,13 @@ async function joinRoom(code, name) {
 async function resumeSession(code) {
   await ensureConnection();
   const room = (await get(roomReference(code))).val();
-  if (!room?.hostUid || !room.players?.[authUser.uid]) {
+  const isHost = room?.hostUid === authUser.uid;
+  if (!room?.hostUid || (!isHost && !room.players?.[authUser.uid])) {
     saveSession(null);
     return false;
   }
   const open = () => openRoom(code).then(() => $("resume-button").classList.add("hidden"));
-  if (room.hostUid !== authUser.uid) {
+  if (!isHost) {
     await open();
   } else {
     $("resume-button").textContent = `volver a mi sala ${code}`;
@@ -653,7 +606,7 @@ async function openRoom(code) {
   currentRoomCode = code;
   saveSession(code);
   currentJoinUrl = makeJoinUrl(code);
-  $("room-code-label").textContent = `código: ${code}`;
+  $("room-code-label").textContent = code;
   const qrContainer = $("qr-container");
   qrContainer.replaceChildren();
   if (window.QRCode) {
@@ -689,11 +642,11 @@ async function openRoom(code) {
   }, error => setError("lobby-error", friendlyError(error)));
 }
 
-function sortedPlayers(room, includeHost = true) {
+function sortedPlayers(room) {
   return Object.entries(room.players || {})
     .map(([uid, player]) => ({ uid, ...player }))
-    .filter(player => includeHost || !player.isHost)
-    .sort((a, b) => Number(b.isHost) - Number(a.isHost) || (a.joinedAt || 0) - (b.joinedAt || 0) || a.uid.localeCompare(b.uid));
+    .filter(player => !player.isHost && player.uid !== room.hostUid)
+    .sort((a, b) => (a.joinedAt || 0) - (b.joinedAt || 0) || a.uid.localeCompare(b.uid));
 }
 
 function playerColors(room) {
@@ -733,17 +686,17 @@ function renderLobby(room) {
     avatar.append(ballElement(colors[player.uid]));
     const name = document.createElement("span");
     name.className = "player-name";
-    name.textContent = player.isHost ? `${player.name} (host)` : player.name;
+    name.textContent = player.name;
     identity.append(avatar, name);
     const status = document.createElement("span");
     status.className = `player-status${player.ready && !offline ? " ready" : ""}`;
-    status.textContent = offline ? "desconectado" : player.isHost ? "" : player.ready ? "listo" : "esperando";
+    status.textContent = offline ? "desconectado" : player.ready ? "listo" : "esperando";
     row.append(identity, status);
     list.append(row);
   });
   $("player-count").textContent = `${players.length} ${players.length === 1 ? "jugador" : "jugadores"}`;
-  const active = players.filter(player => !player.isHost && player.connected !== false);
-  $("lobby-message").textContent = `${active.filter(player => player.ready).length} de ${active.length} jugadores listos.`;
+  const active = players.filter(player => player.connected !== false);
+  $("lobby-message").textContent = `${active.filter(player => player.ready).length} de ${active.length} listos`;
   $("ready-button").classList.toggle("hidden", room.hostUid === authUser.uid);
   const ownPlayer = room.players?.[authUser.uid];
   if (ownPlayer) {
@@ -807,35 +760,25 @@ function renderCharacterLineup(containerId, players, colors) {
     name.className = "character-name";
     name.textContent = player.name || "jugador";
     card.append(name, ballElement(colors[player.uid]));
-    if (player.isHost) {
-      const role = document.createElement("div");
-      role.className = "character-role";
-      role.textContent = "host";
-      card.append(role);
-    }
     container.append(card);
   });
 }
 
-$("host-choice").addEventListener("click", () => { setError("host-error", ""); showScreen("host-form-screen"); });
-$("player-choice").addEventListener("click", () => { setError("player-error", ""); showScreen("player-form-screen"); });
-document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => showScreen("home-screen")));
-
-$("host-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  const button = event.submitter;
-  const name = $("host-name").value.trim();
-  if (!name) return;
+$("host-choice").addEventListener("click", async event => {
+  const button = event.currentTarget;
   button.disabled = true;
-  setError("host-error", "");
+  setError("home-error", "");
   try {
-    await createRoom(name);
+    await createRoom();
   } catch (error) {
-    setError("host-error", friendlyError(error));
+    setError("home-error", friendlyError(error));
   } finally {
     button.disabled = false;
   }
 });
+
+$("player-choice").addEventListener("click", () => { setError("player-error", ""); showScreen("player-form-screen"); });
+document.querySelectorAll("[data-home]").forEach(button => button.addEventListener("click", () => showScreen("home-screen")));
 
 $("player-form").addEventListener("submit", async event => {
   event.preventDefault();
@@ -856,7 +799,7 @@ $("player-form").addEventListener("submit", async event => {
 
 async function toggleReady(event) {
   const player = currentRoom?.players?.[authUser.uid];
-  if (!player || (currentRoom.status !== "lobby" && currentRoom.status !== "intro")) return;
+  if (!player || currentRoom.hostUid === authUser.uid || (currentRoom.status !== "lobby" && currentRoom.status !== "intro")) return;
   const button = event.currentTarget;
   button.disabled = true;
   try {
@@ -1508,7 +1451,7 @@ function chooseGames(previous) {
 }
 
 function participantsOf(room) {
-  return Object.entries(room.players || {}).filter(([, player]) => !player.isHost);
+  return Object.entries(room.players || {}).filter(([uid, player]) => !player.isHost && uid !== room.hostUid);
 }
 
 function waitingFor(room, done) {
@@ -1683,7 +1626,7 @@ function renderVote(room) {
     card.classList.toggle("mine", own?.vote === id);
     card.classList.toggle("winner", voted && room.winner === id);
     card.classList.toggle("loser", voted && room.winner !== id);
-    card.querySelector(".voters").replaceChildren(...sortedPlayers(room, false)
+    card.querySelector(".voters").replaceChildren(...sortedPlayers(room)
       .filter(player => player.vote === id)
       .map(player => {
         const ball = ballElement(colors[player.uid]);
@@ -1716,8 +1659,8 @@ function renderIntro(room) {
   $("intro-players").replaceChildren(...sortedPlayers(room).map(player => {
     const offline = player.connected === false;
     const card = el("div", `character-card${offline ? " offline" : ""}`);
-    card.append(el("div", "character-name", player.isHost ? `${player.name} (host)` : player.name), ballElement(colors[player.uid]),
-      el("div", `player-status${player.ready ? " ready" : ""}`, offline ? "desconectado" : player.isHost ? "" : player.ready ? "listo" : "esperando"));
+    card.append(el("div", "character-name", player.name), ballElement(colors[player.uid]),
+      el("div", `player-status${player.ready ? " ready" : ""}`, offline ? "desconectado" : player.ready ? "listo" : "esperando"));
     return card;
   }));
   updateReadyButton($("intro-ready"), room);
@@ -1754,7 +1697,7 @@ function gameContext(scope, stage, room) {
     elapsed: () => serverNow() - session.startAt,
     colors: playerColors(room),
     color: playerColors(room)[authUser.uid],
-    participants: sortedPlayers(room, false)
+    participants: sortedPlayers(room)
   };
 }
 
@@ -1864,7 +1807,7 @@ function renderPhone(room, game, label) {
 
 function renderTv(room, game, label) {
   const session = room.gameSession;
-  const participants = sortedPlayers(room, false);
+  const participants = sortedPlayers(room);
   const colors = playerColors(room);
   const round = session.round;
   const answered = participants.filter(player => player.attempts?.[round]);
@@ -1910,7 +1853,6 @@ function renderTv(room, game, label) {
 
   $("round-results-panel").classList.toggle("hidden", session.phase !== "results");
   $("final-score-panel").classList.toggle("hidden", session.phase !== "finished");
-  $("back-to-games").classList.add("hidden");
   if (session.phase === "playing") {
     $("tv-status").textContent = "";
   } else if (session.phase === "results") {
@@ -1965,7 +1907,7 @@ function resultRow(rankText, color, nameText, detailText, pointsText) {
 
 function renderScoreboard(room, containerId) {
   const colors = playerColors(room);
-  const entries = sortedPlayers(room, false)
+  const entries = sortedPlayers(room)
     .map(player => ({ uid: player.uid, name: player.name, score: Number(room.scores?.[player.uid] || 0) }))
     .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
   $(containerId).replaceChildren(...entries.map((entry, index) => resultRow(`${index + 1}.º`, colors[entry.uid], entry.name, "", `${entry.score} pts`)));
