@@ -301,6 +301,7 @@ body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1v
       <button class="choice" id="host-choice"><strong>ser host</strong><span>crear una nueva partida</span></button>
       <button class="choice" id="player-choice"><strong>ser jugador</strong><span>unirse a una partida existente</span></button>
     </div>
+    <button id="resume-button" class="secondary hidden" type="button" style="width:100%;margin-top:14px"></button>
     <p id="connection-status" class="status-line">inicializando conexión...</p>
   </section>
 
@@ -625,7 +626,14 @@ async function resumeSession(code) {
     saveSession(null);
     return false;
   }
-  await openRoom(code);
+  const open = () => openRoom(code).then(() => $("resume-button").classList.add("hidden"));
+  if (room.hostUid !== authUser.uid) {
+    await open();
+  } else {
+    $("resume-button").textContent = `volver a mi sala ${code}`;
+    $("resume-button").onclick = open;
+    $("resume-button").classList.remove("hidden");
+  }
   return true;
 }
 
@@ -1994,6 +2002,7 @@ function renderScoreboard(room, containerId) {
 function goHome() {
   resetLocalState();
   saveSession(null);
+  $("resume-button").classList.add("hidden");
   window.history.replaceState({}, "", window.location.pathname);
   showScreen("home-screen");
 }
