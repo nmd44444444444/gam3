@@ -1,1 +1,15 @@
-
+{
+  "name": "juegos-en-sala",
+  "version": "1.0.0",
+  "private": true,
+  "description": "salas multijugador con qr y selección aleatoria de juegos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.1"
+  }
+}
