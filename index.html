@@ -157,7 +157,12 @@ body[data-device-mode="mobile"] .phone-game .character-art{width:58px;height:58p
 body[data-device-mode="mobile"] .hold-button{width:100%;min-height:110px;margin:6px 0;border-radius:15px;font-size:21px}
 body[data-device-mode="mobile"] .phone-status{min-height:28px;margin:5px 0;font-size:11px}
 body[data-device-mode="mobile"] .closed-panel{justify-content:center;text-align:center}
-body[data-device-mode="tv"] .app{width:min(96vw,1800px);padding:2vh 0}
+body[data-device-mode="mobile"] .pulse-ring{width:128px;height:128px;font-size:19px}
+body[data-device-mode="mobile"] .potato-badge{padding:12px 18px;font-size:24px}
+body[data-device-mode="mobile"] .math-q{font-size:26px}
+body[data-device-mode="mobile"] .math-btn{min-height:54px;font-size:20px}
+body[data-device-mode="mobile"] .choice-btn{min-height:60px;font-size:18px}
+body[data-device-mode="tv"] .app{width:min(94vw,1800px);padding:2.5vh 0}
 body[data-device-mode="tv"] .brand{display:none}
 body[data-device-mode="tv"] .panel{padding:3vh 3.5vw;border-radius:20px}
 body[data-device-mode="tv"] h1{font-size:clamp(44px,4.8vw,84px)}
@@ -253,6 +258,18 @@ body[data-device-mode="tv"] #tv-stage .target-value{font-size:clamp(80px,8vw,150
 body[data-device-mode="tv"] #game-tv-view .result-name,body[data-device-mode="tv"] #game-tv-view .result-points{font-size:clamp(16px,1.3vw,26px)}
 body[data-device-mode="tv"] #game-tv-view .result-detail{font-size:clamp(13px,1vw,20px)}
 @media(min-width:900px){#game-tv-view .result-list,#game-tv-view .score-list{grid-template-columns:1fr 1fr}}
+.choice-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:min(100%,380px)}
+.choice-btn{min-height:76px;border:0;border-radius:14px;background:#364fc7;color:#fff;font-size:22px;font-weight:800}
+.tug-meter{width:min(100%,520px);height:28px;border-radius:14px;background:#2b2b31;overflow:hidden;border:2px solid #44444b}
+.tug-fill{height:100%;background:#ffd43b;transition:width .12s linear}
+.pulse-ring{width:170px;height:170px;border-radius:50%;border:10px solid #4dabf7;display:grid;place-items:center;font-size:24px;font-weight:800}
+.pulse-ring.hit{border-color:#2f9e44;background:#18834b}
+.potato-badge{padding:18px 28px;border-radius:18px;background:#c92a2a;color:#fff;font-size:32px;font-weight:800}
+.math-q{font-size:34px;font-weight:800}
+.math-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:min(100%,340px)}
+.math-btn{min-height:68px;border:0;border-radius:14px;background:#2b2b31;color:#fff;font-size:24px;font-weight:800}
+.stair-bar{width:min(100%,360px);height:26px;border-radius:12px;background:#2b2b31;overflow:hidden;border:2px solid #44444b}
+.stair-fill{height:100%;background:#69db7c;transition:width .1s linear}
 </style>
 </head>
 <body>
@@ -357,9 +374,96 @@ const palette = ["#ff6b6b", "#4dabf7", "#ffd43b", "#69db7c", "#b197fc", "#ff922b
 const RECONNECT_GRACE_MS = 20000;
 const SESSION_KEY = "juegos-en-sala";
 const TOTAL_ROUNDS = 6;
-const FINISHED_WAIT_MS = 1500;
+const FINISHED_WAIT_MS = 6600;
+const RESULTS_WAIT_MS = 6600;
 const isConfigured = Object.values(firebaseConfig).every(value => typeof value === "string" && value.length > 0 && !value.includes("TU_"));
 const svgCache = new Map();
+
+function createAudio(src, loop = false, volume = 0.7) {
+  const audio = new Audio(src);
+  audio.loop = loop;
+  audio.preload = "auto";
+  audio.volume = volume;
+  return audio;
+}
+
+const SFX = {
+  valley: createAudio("valley.mp3", true, 0.45),
+  playing: createAudio("playing.mp3", true, 0.55),
+  win: createAudio("win.mp3", false, 0.85),
+  bt: createAudio("bt.mp3", false, 0.65)
+};
+
+let audioUnlocked = false;
+let currentTvLoop = null;
+let lastWinKey = null;
+
+function playLoop(track) {
+  if (currentTvLoop === track) return;
+  [SFX.valley, SFX.playing].forEach(audio => {
+    if (audio !== track) {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  });
+  currentTvLoop = track;
+  if (!track || !audioUnlocked) return;
+  track.play().catch(() => {});
+}
+
+function playWin(key) {
+  if (!audioUnlocked || lastWinKey === key) return;
+  lastWinKey = key;
+  SFX.win.currentTime = 0;
+  SFX.win.play().catch(() => {});
+}
+
+function playButtonSound() {
+  if (!audioUnlocked) return;
+  const clip = SFX.bt.cloneNode();
+  clip.volume = SFX.bt.volume;
+  clip.play().catch(() => {});
+}
+
+function isTvHost() {
+  return Boolean(currentRoom && authUser && currentRoom.hostUid === authUser.uid);
+}
+
+function syncTvAudio(screenId, room) {
+  if (!isTvHost()) {
+    playLoop(null);
+    lastWinKey = null;
+    return;
+  }
+  if (screenId === "game-screen" && room?.gameSession) {
+    const session = room.gameSession;
+    if (session.phase === "results" || session.phase === "finished" || room.status === "finished") {
+      playLoop(null);
+      playWin(`${session.startedAt}:${session.round}:${session.phase}`);
+      return;
+    }
+    lastWinKey = null;
+    playLoop(SFX.playing);
+    return;
+  }
+  lastWinKey = null;
+  playLoop(SFX.valley);
+}
+
+function unlockAudio() {
+  audioUnlocked = true;
+  if (currentTvLoop && currentTvLoop.paused) {
+    currentTvLoop.play().catch(() => {});
+  }
+}
+
+document.addEventListener("pointerdown", event => {
+  unlockAudio();
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  if (button.classList.contains("hold-button") || button.classList.contains("mash-button") || button.classList.contains("lamp") || button.classList.contains("mole-cell") || button.classList.contains("pad") || button.classList.contains("cup-choice")) return;
+  playButtonSound();
+}, { passive: true });
 
 let database = null;
 let authUser = null;
@@ -379,6 +483,7 @@ let wakeLock = null;
 
 function showScreen(id) {
   screenIds.forEach(screenId => $(screenId).classList.toggle("hidden", screenId !== id));
+  syncTvAudio(id, currentRoom);
 }
 
 function detectDeviceMode() {
@@ -402,7 +507,10 @@ function applyDeviceMode() {
 applyDeviceMode();
 window.addEventListener("resize", applyDeviceMode, { passive: true });
 document.addEventListener("visibilitychange", () => {
-  if (!document.hidden) hostTick();
+  if (!document.hidden) {
+    hostTick();
+    if (audioUnlocked && currentTvLoop && currentTvLoop.paused) currentTvLoop.play().catch(() => {});
+  }
 });
 
 async function requestWakeLock() {
@@ -415,6 +523,7 @@ async function requestWakeLock() {
 }
 
 window.addEventListener("keydown", event => {
+  unlockAudio();
   if (!$("home-screen").classList.contains("hidden")) {
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
       event.preventDefault();
@@ -622,6 +731,8 @@ function resetLocalState() {
   currentRoom = null;
   currentRoomCode = null;
   doneKey = null;
+  lastWinKey = null;
+  playLoop(null);
   ["games-grid", "game-characters", "phone-character"].forEach(id => { delete $(id).dataset.key; });
   $("leave-button").classList.add("hidden");
   updateNotice();
@@ -1003,6 +1114,18 @@ function applySwap(slots, [first, second]) {
   });
 }
 
+function countPlan(seed, round) {
+  const rng = randomFrom(seed + round * 997);
+  const total = 5 + Math.floor(rng() * 8);
+  const items = Array.from({ length: total }, (_, i) => ({
+    at: 600 + i * 750 + rng() * 250,
+    x: 40 + rng() * 520,
+    y: 40 + rng() * 160,
+    color: palette[i % palette.length]
+  }));
+  return { total, items, endMs: 600 + total * 800 + 900 };
+}
+
 const GAMES = {
   chronometer: {
     name: "cronómetro",
@@ -1015,11 +1138,7 @@ const GAMES = {
       const button = el("button", "hold-button", "mantén pulsado");
       let startedAt = null;
       let pointer = null;
-      const reset = () => {
-        startedAt = pointer = null;
-        button.classList.remove("pressed");
-        button.textContent = "mantén pulsado";
-      };
+      const reset = () => { startedAt = pointer = null; button.classList.remove("pressed"); button.textContent = "mantén pulsado"; };
       g.on(button, "pointerdown", event => {
         event.preventDefault();
         if (startedAt !== null) return;
@@ -1182,47 +1301,37 @@ const GAMES = {
     rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 45000,
     play(g) {
       const sequence = Array.from({ length: 60 }, () => Math.floor(g.rng() * 4));
-      let level = 0;
-      let position = 0;
-      let accepting = false;
-      const done = () => g.finish({ score: level, text: amount(level, "secuencia", "secuencias"), out: level === 0 });
+      let level = 0, position = 0, accepting = false, done = false;
+      const finishOnce = () => {
+        if (done) return;
+        done = true;
+        g.finish({ score: level, text: amount(level, "secuencia", "secuencias"), out: level === 0 });
+      };
       const hint = el("p", "game-hint", "mira...");
       const board = el("div", "pads");
-      const light = (pad, ms) => {
-        pad.classList.add("lit");
-        g.after(ms, () => pad.classList.remove("lit"));
-      };
+      const light = (pad, ms) => { pad.classList.add("lit"); g.after(ms, () => pad.classList.remove("lit")); };
       const pads = ["#e03131", "#1c7ed6", "#f08c00", "#2f9e44"].map((color, index) => {
         const pad = el("button", "pad");
         pad.style.background = color;
-        pad.setAttribute("aria-label", ["rojo", "azul", "naranja", "verde"][index]);
         g.on(pad, "pointerdown", event => {
           event.preventDefault();
-          if (!accepting) return;
+          if (!accepting || done) return;
           light(pad, 180);
-          if (sequence[position] !== index) return done();
+          if (sequence[position] !== index) return finishOnce();
           if (++position < level + 2) return;
-          accepting = false;
-          level++;
-          g.progress(level);
-          hint.textContent = "¡bien!";
-          g.after(600, show);
+          accepting = false; level++; g.progress(level); hint.textContent = "¡bien!"; g.after(600, show);
         });
         board.append(pad);
         return pad;
       });
       const show = () => {
-        position = 0;
-        hint.textContent = "mira...";
-        const step = Math.max(320, 600 - level * 35);
-        const length = level + 2;
+        if (done) return;
+        position = 0; hint.textContent = "mira...";
+        const step = Math.max(320, 600 - level * 35), length = level + 2;
         for (let i = 0; i < length; i++) g.after(400 + i * step, () => light(pads[sequence[i]], step * 0.65));
-        g.after(400 + length * step, () => {
-          accepting = true;
-          hint.textContent = "tu turno";
-        });
+        g.after(400 + length * step, () => { if (!done) { accepting = true; hint.textContent = "tu turno"; } });
       };
-      g.stage.append(timerLabel(g, this.limitMs, done), hint, board);
+      g.stage.append(timerLabel(g, this.limitMs, finishOnce), hint, board);
       show();
     }
   },
@@ -1246,8 +1355,7 @@ const GAMES = {
         cursor.style.left = `${position * 100}%`;
         return true;
       };
-      move();
-      g.frame(move);
+      move(); g.frame(move);
       g.on(button, "pointerdown", event => {
         event.preventDefault();
         const accuracy = 100 - Math.abs(position - 0.5) * 200;
@@ -1264,46 +1372,33 @@ const GAMES = {
     rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 20000,
     play(g) {
       const plan = [];
-      for (let at = 0; at < 19000; at += 380) {
-        plan.push({ at, x: 20 + g.rng() * 260, speed: 140 + g.rng() * 110 + at * 0.004, bomb: g.rng() < 0.25, taken: false });
-      }
+      for (let at = 0; at < 19000; at += 380) plan.push({ at, x: 20 + g.rng() * 260, speed: 140 + g.rng() * 110 + at * 0.004, bomb: g.rng() < 0.25, taken: false });
       const { canvas, context } = gameCanvas(300, 380);
-      let ballX = 150;
-      let score = 0;
+      let ballX = 150, score = 0;
       const move = event => {
         event.preventDefault();
         const box = canvas.getBoundingClientRect();
         ballX = Math.max(19, Math.min(281, (event.clientX - box.left) / box.width * 300));
       };
-      g.on(canvas, "pointerdown", event => {
-        try { canvas.setPointerCapture(event.pointerId); } catch {}
-        move(event);
-      });
+      g.on(canvas, "pointerdown", event => { try { canvas.setPointerCapture(event.pointerId); } catch {} move(event); });
       g.on(canvas, "pointermove", move);
       const draw = () => {
-        context.fillStyle = "#111118";
-        context.fillRect(0, 0, 300, 380);
+        context.fillStyle = "#111118"; context.fillRect(0, 0, 300, 380);
         plan.forEach(item => {
           const age = (g.elapsed() - item.at) / 1000;
           if (item.taken || age < 0) return;
           const y = -20 + item.speed * age;
           if (y > 400) return;
           if (Math.abs(item.x - ballX) < 27 && Math.abs(y - 340) < 24) {
-            item.taken = true;
-            score = Math.max(0, score + (item.bomb ? -2 : 1));
-            g.progress(score);
-            return;
+            item.taken = true; score = Math.max(0, score + (item.bomb ? -2 : 1)); g.progress(score); return;
           }
           drawRows(context, item.bomb ? BOMB : STAR, item.bomb ? BOMB_COLORS : { "#": "#ffd43b" }, item.x - 10, y - 10, 3);
         });
         drawBall(context, g.color, ballX - 19, 321, 2);
-        context.fillStyle = "#ffffff";
-        context.font = "bold 20px system-ui";
-        context.fillText(`★ ${score}`, 10, 26);
+        context.fillStyle = "#ffffff"; context.font = "bold 20px system-ui"; context.fillText(`★ ${score}`, 10, 26);
         return true;
       };
-      draw();
-      g.frame(draw);
+      draw(); g.frame(draw);
       g.stage.append(timerLabel(g, this.limitMs, () => g.finish({ score, text: amount(score, "estrella", "estrellas"), out: score === 0 })), canvas);
     }
   },
@@ -1316,65 +1411,39 @@ const GAMES = {
     play(g) {
       const distance = seconds => 170 * seconds + 3 * seconds * seconds;
       const obstacles = [];
-      for (let at = 1.2; at < 30; at += 0.95 + g.rng() * 0.65) {
-        obstacles.push({ at, width: 14 + g.rng() * 10, height: 22 + g.rng() * 18 });
-      }
+      for (let at = 1.2; at < 30; at += 0.95 + g.rng() * 0.65) obstacles.push({ at, width: 14 + g.rng() * 10, height: 22 + g.rng() * 18 });
       const { canvas, context } = gameCanvas(320, 200);
       const step = 1 / 120;
-      let time = 0;
-      let height = 0;
-      let velocity = 0;
-      let wanted = -1;
-      const end = seconds => g.finish({ score: Math.round(seconds * 10) / 10, text: seconds >= 30 ? "¡llegaste al final!" : `aguantaste ${decimals(seconds)} s` });
-      g.on(g.stage, "pointerdown", event => {
-        event.preventDefault();
-        wanted = time;
-      });
+      let time = 0, height = 0, velocity = 0, wanted = -1, ended = false;
+      const end = seconds => {
+        if (ended) return;
+        ended = true;
+        g.finish({ score: Math.round(seconds * 10) / 10, text: seconds >= 30 ? "¡llegaste al final!" : `aguantaste ${decimals(seconds)} s` });
+      };
+      g.on(g.stage, "pointerdown", event => { event.preventDefault(); wanted = time; });
       const draw = () => {
-        context.fillStyle = "#111118";
-        context.fillRect(0, 0, 320, 200);
-        context.fillStyle = "#495057";
-        context.fillRect(0, 170, 320, 4);
+        context.fillStyle = "#111118"; context.fillRect(0, 0, 320, 200);
+        context.fillStyle = "#495057"; context.fillRect(0, 170, 320, 4);
         context.fillStyle = "#ff922b";
-        obstacles.forEach(obstacle => {
-          const x = 330 - (distance(time) - distance(obstacle.at));
-          if (time >= obstacle.at && x > -40) context.fillRect(x, 170 - obstacle.height, obstacle.width, obstacle.height);
-        });
+        obstacles.forEach(o => { const x = 330 - (distance(time) - distance(o.at)); if (time >= o.at && x > -40) context.fillRect(x, 170 - o.height, o.width, o.height); });
         drawBall(context, g.color, 40, 132 - height, 2);
-        context.fillStyle = "#ffffff";
-        context.font = "bold 18px system-ui";
-        context.fillText(`${decimals(time)} s`, 10, 26);
+        context.fillStyle = "#ffffff"; context.font = "bold 18px system-ui"; context.fillText(`${decimals(time)} s`, 10, 26);
       };
       const run = () => {
+        if (ended) return false;
         const now = Math.min(30, g.elapsed() / 1000);
         while (time < now) {
           time += step;
-          if (height === 0 && wanted >= 0 && time - wanted < 0.13) {
-            velocity = 520;
-            wanted = -1;
-          }
-          velocity -= 1600 * step;
-          height = Math.max(0, height + velocity * step);
-          if (height === 0) velocity = 0;
-          const crashed = obstacles.some(obstacle => {
-            if (time < obstacle.at) return false;
-            const x = 330 - (distance(time) - distance(obstacle.at));
-            return x < 72 && x + obstacle.width > 46 && height < obstacle.height - 5;
-          });
-          if (crashed) {
-            draw();
-            end(time);
-            return false;
-          }
+          if (height === 0 && wanted >= 0 && time - wanted < 0.13) { velocity = 520; wanted = -1; }
+          velocity -= 1600 * step; height = Math.max(0, height + velocity * step); if (height === 0) velocity = 0;
+          const crashed = obstacles.some(o => time >= o.at && (330 - (distance(time) - distance(o.at))) < 72 && (330 - (distance(time) - distance(o.at))) + o.width > 46 && height < o.height - 5);
+          if (crashed) { draw(); end(time); return false; }
         }
         draw();
         if (time < 30) return true;
-        end(30);
-        return false;
+        end(30); return false;
       };
-      draw();
-      g.stage.append(el("p", "game-hint", "toca para saltar"), canvas);
-      g.frame(run);
+      draw(); g.stage.append(el("p", "game-hint", "toca para saltar"), canvas); g.frame(run);
     }
   },
 
@@ -1394,6 +1463,7 @@ const GAMES = {
         g.on(button, "pointerdown", event => {
           event.preventDefault();
           if (openedAt === null) return;
+          buttons.forEach(b => { b.disabled = true; });
           if (slot !== plan.answer) return g.finish({ score: 0, text: "vaso equivocado", out: true });
           const seconds = (performance.now() - openedAt) / 1000;
           g.finish({ score: -seconds, text: `acertaste en ${decimals(seconds, 2)} s` });
@@ -1403,10 +1473,7 @@ const GAMES = {
       });
       g.frame(() => {
         if (g.elapsed() < plan.endMs) return true;
-        openedAt = performance.now();
-        hint.textContent = "¿dónde quedó?";
-        buttons.forEach(button => { button.disabled = false; });
-        return false;
+        openedAt = performance.now(); hint.textContent = "¿dónde quedó?"; buttons.forEach(b => { b.disabled = false; }); return false;
       });
       g.after(plan.endMs + 8000 - g.elapsed(), () => g.finish({ score: 0, text: "no elegiste", out: true }));
       g.stage.append(hint, choices);
@@ -1414,17 +1481,11 @@ const GAMES = {
     tv(stage, g) {
       const plan = cupsPlan(g.rng, g.round);
       const table = el("div", "cups");
-      const ball = el("div", "cup-ball");
-      ball.append(ballElement("#ff6b6b"));
+      const ball = el("div", "cup-ball"); ball.append(ballElement("#ff6b6b"));
       const cups = [0, 1, 2].map(() => el("div", "cup"));
       const places = [18, 50, 82];
-      ["izquierda", "centro", "derecha"].forEach((label, slot) => {
-        const name = el("span", "cup-label", label);
-        name.style.left = `${places[slot]}%`;
-        table.append(name);
-      });
-      table.append(ball, ...cups);
-      stage.append(table);
+      ["izquierda", "centro", "derecha"].forEach((label, slot) => { const n = el("span", "cup-label", label); n.style.left = `${places[slot]}%`; table.append(n); });
+      table.append(ball, ...cups); stage.append(table);
       let revealed = false;
       g.frame(() => {
         const time = g.elapsed() - plan.showMs;
@@ -1433,22 +1494,15 @@ const GAMES = {
         const slots = [0, 1, 2];
         plan.swaps.slice(0, Math.max(0, current)).forEach(swap => applySwap(slots, swap));
         const next = [...slots];
-        const moving = current >= 0 && current < plan.swaps.length;
-        if (moving) applySwap(next, plan.swaps[current]);
+        if (current >= 0 && current < plan.swaps.length) applySwap(next, plan.swaps[current]);
         const eased = progress * progress * (3 - 2 * progress);
         cups.forEach((cup, index) => {
-          const from = places[slots[index]];
-          const to = places[next[index]];
+          const from = places[slots[index]], to = places[next[index]];
           const depth = from === to ? 0 : Math.sin(Math.PI * progress) * (to > from ? 34 : -34);
           const x = from + (to - from) * eased;
           const lifted = index === plan.ballCup && (g.elapsed() < plan.showMs - 400 || revealed);
-          cup.style.left = `${x}%`;
-          cup.style.transform = `translate3d(-50%,${depth - (lifted ? 80 : 0)}px,0)`;
-          cup.style.zIndex = depth > 0 ? 4 : 2;
-          if (index === plan.ballCup) {
-            ball.style.left = `${x}%`;
-            ball.style.visibility = lifted ? "visible" : "hidden";
-          }
+          cup.style.left = `${x}%`; cup.style.transform = `translate3d(-50%,${depth - (lifted ? 80 : 0)}px,0)`; cup.style.zIndex = depth > 0 ? 4 : 2;
+          if (index === plan.ballCup) { ball.style.left = `${x}%`; ball.style.visibility = lifted ? "visible" : "hidden"; }
         });
         return true;
       });
@@ -1463,28 +1517,423 @@ const GAMES = {
     rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 15000,
     play(g) {
       const limit = 6 + Math.floor(g.ownRng() * 22);
-      let pumps = 0;
-      const balloon = el("div", "balloon");
-      balloon.style.background = g.color;
+      let pumps = 0, settled = false;
+      const balloon = el("div", "balloon"); balloon.style.background = g.color;
       const count = el("div", "game-score", "0 infladas");
       const pump = el("button", "mash-button", "inflar");
       const bank = el("button", "bank-button", "plantarse");
-      const keep = () => g.finish({ score: pumps, text: amount(pumps, "inflada", "infladas"), out: pumps === 0 });
+      const keep = () => {
+        if (settled) return;
+        settled = true;
+        pump.disabled = bank.disabled = true;
+        g.finish({ score: pumps, text: amount(pumps, "inflada", "infladas"), out: pumps === 0 });
+      };
       g.on(pump, "pointerdown", event => {
         event.preventDefault();
+        if (settled) return;
         pumps++;
-        if (pumps >= limit) return g.finish({ score: 0, text: `¡pum! reventó en ${pumps}`, out: true });
-        balloon.style.transform = `scale(${1 + pumps * 0.045})`;
-        count.textContent = amount(pumps, "inflada", "infladas");
-        g.progress(pumps);
+        if (pumps >= limit) {
+          settled = true;
+          pump.disabled = bank.disabled = true;
+          return g.finish({ score: 0, text: `¡pum! reventó en ${pumps}`, out: true });
+        }
+        balloon.style.transform = `scale(${1 + pumps * 0.045})`; count.textContent = amount(pumps, "inflada", "infladas"); g.progress(pumps);
       });
-      g.on(bank, "pointerdown", event => {
-        event.preventDefault();
-        keep();
-      });
-      const holder = el("div", "balloon-holder");
-      holder.append(balloon);
+      g.on(bank, "pointerdown", event => { event.preventDefault(); keep(); });
+      const holder = el("div", "balloon-holder"); holder.append(balloon);
       g.stage.append(timerLabel(g, this.limitMs, keep), holder, count, pump, bank);
+    }
+  },
+
+  roulette: {
+    name: "ruleta de la suerte",
+    summary: "frena el cursor en el multiplicador más alto.",
+    how: ["una barra de premios rebota de lado a lado.", "toca «frenar» cuando creas que está en el pico.", "gana quien consiga el mayor puntaje."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 9000,
+    play(g) {
+      const speed = 1.25 + g.round * 0.22;
+      const offset = g.rng() * 2;
+      const bar = el("div", "aim-bar");
+      const cursor = el("div", "aim-cursor");
+      bar.append(el("div", "aim-center"), cursor);
+      const btn = el("button", "mash-button", "¡frenar!");
+      let pos = 0, settled = false;
+      const tick = () => {
+        const p = (g.elapsed() / 1000 * speed + offset) % 2;
+        pos = p <= 1 ? p : 2 - p;
+        cursor.style.left = `${pos * 100}%`;
+        return !settled;
+      };
+      tick(); g.frame(tick);
+      g.on(btn, "pointerdown", e => {
+        e.preventDefault();
+        if (settled) return;
+        settled = true;
+        btn.disabled = true;
+        const pts = Math.max(0, Math.round((1 - Math.abs(pos - 0.5) * 2) * 100));
+        g.finish({ score: pts, text: `${pts} pts`, out: pts === 0 });
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (settled) return;
+        settled = true;
+        btn.disabled = true;
+        g.finish({ score: 0, text: "sin tiro", out: true });
+      }), bar, btn);
+    }
+  },
+
+  tug: {
+    name: "duelo de pulso",
+    summary: "toca rápido para llenar tu barra antes de 7 s.",
+    how: ["toca el botón sin parar.", "cada toque sube tu barra en la tele.", "gana quien alcance el mayor impulso."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 7000,
+    play(g) {
+      let taps = 0;
+      const btn = el("button", "mash-button", "¡tira!");
+      g.on(btn, "pointerdown", e => {
+        e.preventDefault();
+        if (g.elapsed() >= this.limitMs) return;
+        taps++; btn.textContent = taps; g.progress(taps);
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => { btn.disabled = true; g.finish({ score: taps, text: amount(taps, "tirón", "tirones"), out: taps === 0 }); }), btn);
+    },
+    tv(stage, g) {
+      const track = el("div", "race");
+      const bars = g.participants.map(player => {
+        const lane = el("div", "race-lane");
+        const meter = el("div", "tug-meter");
+        const fill = el("div", "tug-fill");
+        fill.style.background = g.colors[player.uid];
+        meter.append(fill);
+        lane.append(el("span", "race-name", player.name), meter);
+        track.append(lane);
+        return { uid: player.uid, fill };
+      });
+      stage.append(timerLabel(g, this.limitMs), track);
+      return {
+        update(values) {
+          const goal = Math.max(45, ...Object.values(values));
+          bars.forEach(({ uid, fill }) => {
+            fill.style.width = `${Math.min(100, ((values[uid] || 0) / goal) * 100)}%`;
+          });
+        }
+      };
+    }
+  },
+
+  count: {
+    name: "conteo relámpago",
+    summary: "cuenta cuántas bolitas aparecen en la tele.",
+    how: ["mira la tele y cuenta las bolitas que salen.", "cuando termine el desfile, elige el número exacto.", "acertar suma 100 pts; los cercanos suman menos."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 16000,
+    play(g) {
+      const plan = countPlan(g.seed, g.round);
+      const hint = el("p", "game-hint", "cuenta en la tele...");
+      const grid = el("div", "choice-grid-3");
+      const candidates = [plan.total - 2, plan.total - 1, plan.total, plan.total + 1, plan.total + 2, plan.total + 3];
+      const unique = [...new Set(candidates.filter(n => n > 0))];
+      for (let n = plan.total + 4; unique.length < 6; n++) unique.push(n);
+      let settled = false;
+      const buttons = shuffle(unique).slice(0, 6).map(n => {
+        const b = el("button", "choice-btn", String(n));
+        b.disabled = true;
+        g.on(b, "click", () => {
+          if (settled) return;
+          settled = true;
+          buttons.forEach(btn => { btn.disabled = true; });
+          const diff = Math.abs(n - plan.total);
+          const score = diff === 0 ? 100 : Math.max(0, 60 - diff * 20);
+          g.finish({ score, text: `dijiste ${n} (eran ${plan.total})` });
+        });
+        grid.append(b);
+        return b;
+      });
+      g.frame(() => {
+        if (settled) return false;
+        if (g.elapsed() < plan.endMs) return true;
+        hint.textContent = "¿cuántas bolitas eran?";
+        buttons.forEach(b => { b.disabled = false; });
+        return false;
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (settled) return;
+        settled = true;
+        buttons.forEach(btn => { btn.disabled = true; });
+        g.finish({ score: 0, text: "no respondiste", out: true });
+      }), hint, grid);
+    },
+    tv(stage, g) {
+      const plan = countPlan(g.seed, g.round);
+      const { canvas, context } = gameCanvas(600, 240);
+      stage.append(canvas);
+      const draw = () => {
+        context.fillStyle = "#111118"; context.fillRect(0, 0, 600, 240);
+        const now = g.elapsed();
+        plan.items.forEach(item => {
+          if (now >= item.at && now <= item.at + 750) drawBall(context, item.color, item.x, item.y, 2);
+        });
+        return true;
+      };
+      draw(); g.frame(draw);
+    }
+  },
+
+  dodge: {
+    name: "esquiva láser",
+    summary: "cambia de carril para esquivar bloques.",
+    how: ["toca izquierda o derecha para cambiar de carril.", "si te golpea un bloque, quedas fuera.", "aguanta hasta los 18 segundos."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 18000,
+    play(g) {
+      const waves = [];
+      for (let at = 1.1; at < 18; at += 0.9 - Math.min(0.35, g.round * 0.05)) {
+        const safe = Math.floor(g.rng() * 3);
+        waves.push({ at, safe });
+      }
+      const { canvas, context } = gameCanvas(300, 280);
+      let lane = 1, ended = false;
+      const lanes = [50, 150, 250];
+      const left = el("button", "cup-choice", "◀ izq");
+      const right = el("button", "cup-choice", "der ▶");
+      const row = el("div", "pads"); row.append(left, right);
+      const finishOnce = (score, text, out = false) => {
+        if (ended) return;
+        ended = true;
+        left.disabled = right.disabled = true;
+        g.finish({ score, text, out });
+      };
+      g.on(left, "pointerdown", e => { e.preventDefault(); if (!ended) lane = Math.max(0, lane - 1); });
+      g.on(right, "pointerdown", e => { e.preventDefault(); if (!ended) lane = Math.min(2, lane + 1); });
+      const draw = () => {
+        if (ended) return false;
+        const t = g.elapsed() / 1000;
+        context.fillStyle = "#111118"; context.fillRect(0, 0, 300, 280);
+        lanes.forEach(x => { context.strokeStyle = "#2c2c32"; context.beginPath(); context.moveTo(x, 0); context.lineTo(x, 280); context.stroke(); });
+        for (const w of waves) {
+          const y = (t - w.at) * 260;
+          if (y < -30 || y > 310) continue;
+          [0, 1, 2].forEach(c => {
+            if (c === w.safe) return;
+            context.fillStyle = "#e03131";
+            context.fillRect(lanes[c] - 32, y, 64, 24);
+          });
+          if (y > 205 && y < 255 && lane !== w.safe) {
+            finishOnce(Math.round(t * 10) / 10, `aguantaste ${decimals(t)} s`, t < 1);
+            return false;
+          }
+        }
+        drawBall(context, g.color, lanes[lane] - 19, 220, 2);
+        return true;
+      };
+      draw(); g.frame(draw);
+      g.stage.append(timerLabel(g, this.limitMs, () => finishOnce(18, "¡sobreviviste!")), canvas, row);
+    }
+  },
+
+  rhythm: {
+    name: "ritmo en el compás",
+    summary: "toca cuando el anillo esté en verde.",
+    how: ["el pulso sube y baja cada segundo.", "toca en el momento justo para sumar puntos.", "tienes 12 segundos."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 12000,
+    play(g) {
+      let score = 0, lastHit = -1, ended = false;
+      const ring = el("div", "pulse-ring", "espera");
+      const btn = el("button", "mash-button", "¡golpe!");
+      const phase = () => (g.elapsed() % 1100) / 1100;
+      g.frame(() => {
+        if (ended) return false;
+        const p = phase();
+        const good = p > 0.35 && p < 0.65;
+        ring.classList.toggle("hit", good);
+        ring.textContent = good ? "¡YA!" : "·";
+        return true;
+      });
+      g.on(btn, "pointerdown", e => {
+        e.preventDefault();
+        if (ended) return;
+        const beat = Math.floor(g.elapsed() / 1100);
+        if (beat === lastHit) return;
+        lastHit = beat;
+        const p = phase();
+        if (p > 0.3 && p < 0.7) { score += 10; g.progress(score); }
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (ended) return;
+        ended = true;
+        btn.disabled = true;
+        g.finish({ score, text: `${score} pts`, out: score === 0 });
+      }), ring, btn);
+    }
+  },
+
+  hotpotato: {
+    name: "bomba caliente",
+    summary: "descarga presión antes de que estalle.",
+    how: ["cada toque descarga 1 nivel de presión.", "llega a 15 descargas antes de los 9 segundos.", "si no lo logras, quedas fuera."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 9000,
+    play(g) {
+      const goal = 15;
+      let left = goal, settled = false;
+      const badge = el("div", "potato-badge", `💣 ${left}`);
+      const btn = el("button", "mash-button", "¡descargar!");
+      g.on(btn, "pointerdown", e => {
+        e.preventDefault();
+        if (settled || left <= 0) return;
+        left--; badge.textContent = `💣 ${left}`; g.progress(goal - left);
+        if (left === 0) {
+          settled = true;
+          btn.disabled = true;
+          g.finish({ score: Math.max(1, Math.round(9000 - g.elapsed())), text: `¡listo en ${decimals(g.elapsed() / 1000, 2)} s!` });
+        }
+      });
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (settled) return;
+        settled = true;
+        btn.disabled = true;
+        g.finish({ score: 0, text: `¡boom! te faltaron ${left}`, out: true });
+      }), badge, btn);
+    }
+  },
+
+  mathrush: {
+    name: "suma exprés",
+    summary: "resuelve operaciones rápidas.",
+    how: ["responde tantas sumas o restas como puedas.", "tienes 14 segundos.", "cada acierto suma 1 punto."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 14000,
+    play(g) {
+      let score = 0, answer = 0, ended = false;
+      const q = el("div", "math-q");
+      const grid = el("div", "math-grid");
+      const btns = Array.from({ length: 4 }, () => el("button", "math-btn"));
+      const nextQ = () => {
+        const a = 2 + Math.floor(g.rng() * 14);
+        const b = 1 + Math.floor(g.rng() * 12);
+        const sub = g.rng() < 0.35 && a > b;
+        answer = sub ? a - b : a + b;
+        q.textContent = `${a} ${sub ? "-" : "+"} ${b} = ?`;
+        const choices = shuffle([answer, answer + 1, Math.max(0, answer - 1), answer + 2]);
+        btns.forEach((btn, i) => { btn.textContent = String(choices[i]); btn.dataset.val = String(choices[i]); });
+      };
+      btns.forEach(btn => g.on(btn, "click", () => {
+        if (ended) return;
+        if (Number(btn.dataset.val) === answer) { score++; g.progress(score); }
+        nextQ();
+      }));
+      nextQ();
+      grid.append(...btns);
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (ended) return;
+        ended = true;
+        btns.forEach(b => { b.disabled = true; });
+        g.finish({ score, text: amount(score, "acierto", "aciertos"), out: score === 0 });
+      }), q, grid);
+    }
+  },
+
+  revmemory: {
+    name: "memoria inversa",
+    summary: "repite la secuencia al revés.",
+    how: ["mira los colores que se iluminan.", "tócalos desde el ÚLTIMO hasta el primero.", "un error y quedas fuera."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 45000,
+    play(g) {
+      const seq = Array.from({ length: 40 }, () => Math.floor(g.rng() * 4));
+      let level = 0, pos = 0, accepting = false, done = false;
+      const finishOnce = () => {
+        if (done) return;
+        done = true;
+        g.finish({ score: level, text: amount(level, "ronda", "rondas"), out: level === 0 });
+      };
+      const hint = el("p", "game-hint", "mira...");
+      const board = el("div", "pads");
+      const light = (pad, ms) => { pad.classList.add("lit"); g.after(ms, () => pad.classList.remove("lit")); };
+      const pads = ["#e03131", "#1c7ed6", "#f08c00", "#2f9e44"].map((color, idx) => {
+        const pad = el("button", "pad"); pad.style.background = color;
+        g.on(pad, "pointerdown", e => {
+          e.preventDefault();
+          if (!accepting || done) return;
+          light(pad, 180);
+          const expected = seq.slice(0, level + 2).reverse()[pos];
+          if (expected !== idx) return finishOnce();
+          if (++pos < level + 2) return;
+          accepting = false; level++; g.progress(level); hint.textContent = "¡bien!"; g.after(600, show);
+        });
+        board.append(pad); return pad;
+      });
+      const show = () => {
+        if (done) return;
+        pos = 0; hint.textContent = "mira...";
+        const len = level + 2;
+        for (let i = 0; i < len; i++) g.after(400 + i * 520, () => light(pads[seq[i]], 340));
+        g.after(400 + len * 520, () => { if (!done) { accepting = true; hint.textContent = "al revés"; } });
+      };
+      g.stage.append(timerLabel(g, this.limitMs, finishOnce), hint, board);
+      show();
+    }
+  },
+
+  stairclimber: {
+    name: "escalera de precisión",
+    summary: "sube hasta 100 sin pasarte.",
+    how: ["cada toque sube entre 6 y 14 peldaños.", "llega lo más cerca posible de 100.", "si pasas de 100, quedas fuera."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 12000,
+    play(g) {
+      let step = 0, settled = false;
+      const bar = el("div", "stair-bar");
+      const fill = el("div", "stair-fill");
+      bar.append(fill);
+      const label = el("div", "game-score", "0 / 100");
+      const climb = el("button", "mash-button", "subir");
+      const stop = el("button", "bank-button", "quedarme aquí");
+      const finishOnce = () => {
+        if (settled) return;
+        settled = true;
+        climb.disabled = stop.disabled = true;
+        g.finish({ score: step > 100 ? 0 : step, text: step > 100 ? `te pasaste (${step})` : `${step} / 100`, out: step > 100 || step === 0 });
+      };
+      g.on(climb, "pointerdown", e => {
+        e.preventDefault();
+        if (settled) return;
+        step += 6 + Math.floor(g.rng() * 9);
+        fill.style.width = `${Math.min(100, step)}%`;
+        label.textContent = `${step} / 100`;
+        g.progress(step);
+        if (step > 100) finishOnce();
+      });
+      g.on(stop, "pointerdown", e => { e.preventDefault(); finishOnce(); });
+      g.stage.append(timerLabel(g, this.limitMs, finishOnce), bar, label, climb, stop);
+    }
+  },
+
+  harvest: {
+    name: "cosecha dorada",
+    summary: "toca las estrellas doradas, evita las oscuras.",
+    how: ["las estrellas doradas suman 1 punto.", "si el botón se pone oscuro (✕), no lo toques: resta 2.", "tienes 10 segundos."],
+    rounds: TOTAL_ROUNDS, countdown: 3000, limitMs: 10000,
+    play(g) {
+      let score = 0, isDark = false, ended = false;
+      const label = el("div", "game-score", "0 cosechas");
+      const btn = el("button", "mash-button", "★ cosechar");
+      const cycle = () => {
+        if (ended) return;
+        isDark = g.rng() < 0.35;
+        btn.style.background = isDark ? "#2b2b31" : "#ffd43b";
+        btn.style.color = isDark ? "#f1f1f1" : "#111";
+        btn.textContent = isDark ? "✕ oscuro" : "★ cosechar";
+        g.after(550 + g.rng() * 450, cycle);
+      };
+      g.on(btn, "pointerdown", e => {
+        e.preventDefault();
+        if (ended) return;
+        score = Math.max(0, score + (isDark ? -2 : 1));
+        label.textContent = amount(score, "cosecha", "cosechas");
+        g.progress(score);
+      });
+      cycle();
+      g.stage.append(timerLabel(g, this.limitMs, () => {
+        if (ended) return;
+        ended = true;
+        btn.disabled = true;
+        g.finish({ score, text: amount(score, "cosecha", "cosechas"), out: score === 0 });
+      }), label, btn);
     }
   }
 };
@@ -1597,7 +2046,7 @@ function advance(room) {
     return closeRound(room);
   }
   if (session.phase === "results") {
-    if (now - session.resultsAt < 5000) return;
+    if (now - session.resultsAt < RESULTS_WAIT_MS) return;
     if (session.round >= session.totalRounds) {
       return { ...room, status: "finished", finishedAt: now, gameSession: { ...session, phase: "finished", finishedAt: now } };
     }
@@ -1738,6 +2187,7 @@ function gameContext(scope, stage, room) {
     ...scope,
     stage,
     round: session.round,
+    seed: session.seed,
     rng: randomFrom(seed),
     ownRng: randomFrom(seed + hashText(authUser.uid)),
     elapsed: () => serverNow() - session.startAt,
@@ -1754,15 +2204,10 @@ function afterCountdown(scope, stage, startAt, run) {
     const left = startAt - serverNow();
     if (left > 0) {
       const value = String(Math.min(3, Math.ceil(left / 1000)));
-      if (value !== last) {
-        last = value;
-        number.textContent = value;
-      }
+      if (value !== last) { last = value; number.textContent = value; }
       return true;
     }
-    stage.replaceChildren();
-    run();
-    return false;
+    stage.replaceChildren(); run(); return false;
   };
   stage.replaceChildren(number);
   if (tick()) scope.frame(tick);
@@ -1777,16 +2222,12 @@ function mountPhone(room) {
   const view = { key, scope };
   phoneStage = view;
   const context = gameContext(scope, stage, room);
-  let latest = null;
-  let scheduled = false;
+  let latest = null, scheduled = false;
   context.progress = value => {
     latest = value;
     if (scheduled) return;
     scheduled = true;
-    scope.after(250, () => {
-      scheduled = false;
-      update(playerReference(code), { live: latest }).catch(() => {});
-    });
+    scope.after(250, () => { scheduled = false; update(playerReference(code), { live: latest }).catch(() => {}); });
   };
   context.finish = result => submitResult(key, session.round, result);
   afterCountdown(scope, stage, session.startAt, () => GAMES[session.id].play(context));
@@ -1800,9 +2241,7 @@ async function submitResult(key, round, { score, text, out = false }) {
   try {
     await set(ref(database, `rooms/${currentRoomCode}/players/${authUser.uid}/attempts/${round}`), { score, text, out });
   } catch (error) {
-    doneKey = null;
-    phoneStage = null;
-    $("phone-status").textContent = friendlyError(error);
+    doneKey = null; phoneStage = null; $("phone-status").textContent = friendlyError(error);
   }
 }
 
@@ -1828,6 +2267,7 @@ function renderGame(room) {
   const label = `ronda ${session.round} de ${session.totalRounds}`;
   if (isHost) renderTv(room, game, label);
   else renderPhone(room, game, label);
+  syncTvAudio("game-screen", room);
 }
 
 function renderPhone(room, game, label) {
@@ -1878,12 +2318,16 @@ function renderTv(room, game, label) {
       stage.append(podium(room, participants, colors));
     } else {
       afterCountdown(scope, stage, session.startAt, () => {
-        const context = gameContext(scope, stage, currentRoom);
+        const context = gameContext(scope, stage, room);
         if (game.tv) view.api = game.tv(stage, context);
         else stage.append(el("p", "tv-big", "¡a jugar! miren sus celulares."), timerLabel(context, game.limitMs));
-        updateTvStage(currentRoom);
+        updateTvStage(currentRoom || room);
       });
     }
+  }
+  if (session.phase === "results" && session.id !== "cups" && session.id !== "chronometer") {
+    tvStage?.scope.destroy();
+    tvStage = null;
   }
   updateTvStage(room);
   stage.classList.toggle("hidden", session.phase === "results" && session.id !== "cups" && session.id !== "chronometer");
